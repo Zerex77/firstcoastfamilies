@@ -3423,6 +3423,1386 @@
    "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
    "auto": false,
    "source": "sweep"
+  },
+  {
+   "id": "st-augustine-christmas-parade-2026",
+   "kind": "event",
+   "name": "St. Augustine Christmas Parade",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Starts at Mission Nombre de Dios, 27 Ocean Ave, St. Augustine, FL 32084; ends near 10 W Castillo Dr",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "time": "9:00–10:30 am",
+   "desc": "The 68th annual morning parade of floats, bands and costumed marchers rolls south through downtown; afterward Santa poses for photos with kids at Plaza de la Constitución. Roads close from 8:15 am, so arrive early.",
+   "tags": [
+    "Holiday",
+    "Free",
+    "Show"
+   ],
+   "url": "https://www.visitstaugustine.com/event/christmas-parade",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "orange-park-hometown-holiday-in-the-park-2026",
+   "kind": "event",
+   "name": "Hometown Holiday in the Park",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Clarke House Park, 1039 Kingsley Ave, Orange Park, FL 32073",
+   "price": 0,
+   "priceDetail": "Free admission, hay and train rides; Santa digital photo $20",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "2:00–9:00 pm",
+   "desc": "The Town of Orange Park's holiday festival has free hay and train rides through a lighted trail, a makers' village, live music, Clarke House tours and Santa photos. Park at First Baptist Church across Kingsley Ave; officers help you cross.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://www.townoforangepark.com/p/residents/special-events2/hometown-holiday-in-the-park",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "christmas-in-motion-thrasher-horne-2026",
+   "kind": "event",
+   "name": "Christmas in Motion",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Thrasher-Horne Center, 2900 Thrasher Horne Ave, Orange Park, FL 32065",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "7:30–9:00 pm",
+   "desc": "More than 80 dancers from Wehner's School of the Arts do a holiday kick-line show with a live band. Buy tickets through the Thrasher-Horne Center.",
+   "tags": [
+    "Holiday",
+    "Show"
+   ],
+   "url": "https://www.townoforangepark.com/events/2026/christmas-in-motion",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "fernandina-lighted-christmas-parade-2026",
+   "kind": "event",
+   "name": "Fernandina Beach Lighted Christmas Parade",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Starts at Central Park, Fernandina Beach, FL 32034 (S. 3rd St. between Centre and Ash)",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "time": "4:00–6:00 pm",
+   "desc": "Lighted floats, bands and dancers parade from Central Park through downtown Fernandina. Listings give different start times (one says 6 pm), so check before you go.",
+   "tags": [
+    "Holiday",
+    "Free",
+    "Show"
+   ],
+   "url": "https://www.ameliaisland.com/activity/lighted-christmas-parade/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "fernandina-tidings-and-twinkle-2026",
+   "kind": "event",
+   "name": "Tidings and Twinkle Community Holiday Celebration",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Amelia River Waterfront Park, 123 S Front St, Fernandina Beach, FL 32034",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-10",
+   "end": "2026-12-10",
+   "time": "5:00–7:00 pm",
+   "desc": "A free waterfront evening with storytelling, music, performances and a small market. A free trolley runs from Central Park from 5 to 7:30 pm, which saves you hunting for parking downtown.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://www.ameliaisland.com/activity/tidings-and-twinkle-a-community-holiday-celebration/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "fernandina-shrimp-drop-nye-2026",
+   "kind": "event",
+   "name": "New Year's Eve Shrimp Drop",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Downtown riverfront near Fernandina Harbor Marina, Fernandina Beach, FL 32034",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "time": "5:00–8:00 pm",
+   "desc": "A giant lit-up shrimp drops on the downtown riverfront to ring in the new year early, with fireworks. Its early-evening timing suits families with younger kids.",
+   "tags": [
+    "Holiday",
+    "Show"
+   ],
+   "url": "https://www.ameliaisland.com/festivals-events/shrimp-drop/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "ritz-amelia-santas-storybook-tea-2026",
+   "kind": "event",
+   "name": "Santa's Storybook Tea at The Ritz-Carlton",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "The Ritz-Carlton, Amelia Island, 4750 Amelia Island Pkwy, Amelia Island, FL 32034",
+   "price": 79,
+   "priceDetail": "Ages 4–9 $79, ages 10+ $89",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-05",
+   "end": "2026-12-19",
+   "time": "12:00–1:30 pm",
+   "desc": "A holiday tea in the Lobby Lounge with a Santa storytime, held only on Dec 5 and Dec 19. Reservations needed.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://www.ameliaisland.com/activity/santas-storybook-tea-2-2/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "riverside-avondale-luminaria-2026",
+   "kind": "event",
+   "name": "Riverside Avondale Luminaria",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Riverside Avondale historic district, Jacksonville, FL 32204",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "time": "5:00–8:00 pm",
+   "desc": "For the 42nd year, thousands of candle luminaries line the streets of the historic neighborhood. It is a free, stroller-friendly evening walk, and you can buy luminary kits to light your own.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://riversideavondale.org/event/luminaria-2026/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "north-florida-school-holiday-on-the-farm-2026",
+   "kind": "event",
+   "name": "Holiday on the Farm",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "North Florida School of Special Education, 223 Mill Creek Rd, Jacksonville, FL 32211",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-04",
+   "end": "2026-12-05",
+   "time": "Fri 4:00–7:00 pm; Sat 10:00 am–1:00 pm",
+   "desc": "Visit therapy horses, see Santa, hear student carolers and shop student-run businesses at the school's equestrian center. Saturday adds a pancake breakfast you can buy when you arrive.",
+   "tags": [
+    "Holiday",
+    "Animals"
+   ],
+   "url": "https://northfloridaschool.org/holidayonthefarm/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "congaree-and-penn-santa-brunch-2026",
+   "kind": "event",
+   "name": "Santa Brunch at Congaree and Penn",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Congaree and Penn, 11830 Old Kings Rd, Jacksonville, FL 32219",
+   "price": 55,
+   "priceDetail": "Ages 0–2 $30, 3–12 $55, 13+ $75 (plus fees)",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "time": "11:00 am–2:00 pm",
+   "desc": "A family-style farm brunch with Santa visits, wagon 'sleigh' rides, farm animals and a bounce house. Buy tickets ahead and bring the kids' wish lists.",
+   "tags": [
+    "Holiday",
+    "Animals"
+   ],
+   "url": "https://www.congareeandpenn.com/santa",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "mandarin-community-tree-lighting-2026",
+   "kind": "event",
+   "name": "Mandarin Community Christmas Tree Lighting",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Mandarin Community Club, 12447 Mandarin Rd, Jacksonville, FL 32223",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-04",
+   "end": "2026-12-04",
+   "time": "5:00–8:00 pm",
+   "desc": "Mandarin's tree lighting has live music, Santa visits and food trucks at the historic community club.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://www.visitjacksonville.com/events/mandarin-community-christmas-tree-lighting",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "springfield-tree-lighting-lantern-parade-2026",
+   "kind": "event",
+   "name": "Historic Springfield Tree Lighting & Lantern Parade",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Sesquicentennial Park, 1527 N Main St, Jacksonville, FL 32206",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "time": "4:00–8:00 pm",
+   "desc": "Families walk with lanterns through Springfield, then watch the tree lighting and a visit from the North Pole. There is also live music, food trucks, an artists' market and kids' activities.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventdetail/463541/-/historic-springfield-tree-lighting-ceremony-and-lantern-parade",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "beaches-town-center-tree-lighting-2026",
+   "kind": "event",
+   "name": "Beaches Town Center Holiday Celebration & Tree Lighting",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Town Center, 117 Atlantic Blvd, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "time": "3:00–7:00 pm",
+   "desc": "At the beach end of Atlantic Blvd there are hayrides, make-and-take crafts and local performers, then the mayors light the tree and kids can meet Santa.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventdetail/462626/-/beaches-town-center-holiday-celebration-and-tree-lighting",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "neptune-beach-christmas-in-the-park-2026",
+   "kind": "event",
+   "name": "Neptune Beach Christmas in the Park",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "510 Florida Blvd, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-04",
+   "end": "2026-12-04",
+   "time": "6:00–8:00 pm",
+   "desc": "A free evening holiday gathering in the park by Neptune Beach City Hall. Only a third-party listing confirms it, so check the city's channels before you go.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Holiday-Lights-and-Displays/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "fernandina-christmas-in-the-park-2026",
+   "kind": "event",
+   "name": "Christmas in the Park (Fernandina)",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Central Park, 1200 Atlantic Ave, Fernandina Beach, FL 32034",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "10:00 am–4:00 pm",
+   "desc": "A daytime park festival with free kids' crafts from The Arc Nassau and pet adoptions by the Nassau Humane Society.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventdetail/481636/-/christmas-in-the-park",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "green-cove-christmas-on-walnut-parade-2026",
+   "kind": "event",
+   "name": "Christmas on Walnut Street & Green Cove Springs Christmas Parade",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Spring Park, 200 Spring St, Green Cove Springs, FL 32043 (Walnut St village; parade on US 17)",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "time": "10:00 am–9:00 pm (parade 6 pm, tree lighting 8 pm)",
+   "desc": "The day includes a free fun run at 11 am, Santa visits from 3 to 5:30 pm at the Spring Park pool pavilion, a holiday village, live music and a nighttime parade on US 17, ending with the city tree lighting. US 17 closes at 5 pm, and it is an alcohol-free event.",
+   "tags": [
+    "Holiday",
+    "Free",
+    "Show"
+   ],
+   "url": "https://www.greencovesprings.com/285/Christmas-on-Walnut-Street",
+   "image": "https://exploreclay.com/wp-content/uploads/2023/07/Christmas-on-Walnut-e1694550296195.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "camp-chowenwaw-big-cabin-holiday-open-house-2026",
+   "kind": "event",
+   "name": "Big Cabin Holiday Open House",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Camp Chowenwaw Park, 1517 Ball Rd, Green Cove Springs, FL 32043",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "time": "10:00 am–2:00 pm",
+   "desc": "The park's historic Big Cabin is decorated for the holidays, with crafts, treats and family photos. Photos need advance registration.",
+   "tags": [
+    "Holiday",
+    "Nature"
+   ],
+   "url": "https://exploreclay.com/event/big-cabin-holiday-open-house-2026/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "callahan-christmas-parade-craft-fair-2026",
+   "kind": "event",
+   "name": "Callahan Christmas Parade & Craft Fair",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Historic Callahan Depot grounds, 45383 Dixie Ave, Callahan, FL 32011",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "time": "Craft fair 9:00 am–3:00 pm; parade 10:45 am",
+   "desc": "West Nassau Historical Society's 53rd parade heads south on US 1 from Dixie Ave, and a craft fair runs at the depot grounds. This year's theme is Christmas recipes.",
+   "tags": [
+    "Holiday",
+    "Free",
+    "Show"
+   ],
+   "url": "https://www.zeffy.com/en-US/ticketing/2026-christmas-parade-and-craft-fair",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "yulee-christmas-parade-festival-2026",
+   "kind": "event",
+   "name": "Yulee Christmas Parade and Festival",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "86142 Goodbread Rd, Yulee, FL 32097",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "10:00 am–4:00 pm",
+   "desc": "Yulee's yearly Christmas parade with an all-day community festival.",
+   "tags": [
+    "Holiday",
+    "Show"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Holiday-Parades/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "mandarin-christmas-parade-2026",
+   "kind": "event",
+   "name": "Mandarin Christmas Parade",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "2955 Orange Picker Rd, Jacksonville, FL 32223",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "6:00–8:00 pm",
+   "desc": "An evening neighborhood Christmas parade in Mandarin.",
+   "tags": [
+    "Holiday",
+    "Free",
+    "Show"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Holiday-Parades/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "st-augustine-regatta-of-lights-2026",
+   "kind": "event",
+   "name": "Regatta of Lights",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "St. Augustine bayfront between Vilano Beach Pier and the Bridge of Lions, St. Augustine, FL 32084",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "6:00–7:30 pm",
+   "desc": "The St. Augustine Yacht Club's parade of light-covered boats runs between Vilano and the Bridge of Lions. Construction limits bayfront space, so try the Vilano pier or the seawall.",
+   "tags": [
+    "Holiday",
+    "Free",
+    "Show"
+   ],
+   "url": "https://www.visitstaugustine.com/event/regatta-lights",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "st-augustine-colonial-night-watch-2026",
+   "kind": "event",
+   "name": "Colonial Night Watch & Encampment",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Oldest House Museum, 14 St. Francis St, St. Augustine, FL 32084 (parade from Visitor Information Center)",
+   "price": 0,
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-04",
+   "end": "2026-12-05",
+   "time": "Encampment 10:00 am–4:00 pm; torch-lit parade Sat 7:00 pm",
+   "desc": "Reenactors set up a colonial camp with demonstrations, and on Saturday night a torch-lit procession goes through the City Gate to the Plaza for musket volleys and a carol sing. The Oldest House Museum is free both days.",
+   "tags": [
+    "Holiday",
+    "Free",
+    "Museum"
+   ],
+   "url": "https://www.visitstaugustine.com/event/colonial-night-watch",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "st-augustine-beach-nye-fireworks-2026",
+   "kind": "event",
+   "name": "Light Up the Night! New Year's Eve Beach Fireworks",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "St. Augustine Beach Pier, 350 A1A Beach Blvd, St. Augustine, FL 32080",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "time": "8:30–9:00 pm",
+   "desc": "An early beach fireworks show you can watch from the pier, A Street or 10th Street. A shuttle runs from Anastasia Baptist Church from 5 to 10 pm.",
+   "tags": [
+    "Holiday",
+    "Free",
+    "Show"
+   ],
+   "url": "https://www.visitstaugustine.com/event/light-night-new-years-eve-fireworks-show",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jumbo-shrimp-very-shrimpy-christmas-2026",
+   "kind": "event",
+   "name": "A Very Shrimpy Christmas",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "VyStar Ballpark, 301 A. Philip Randolph Blvd, Jacksonville, FL 32202",
+   "price": 1,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "time": "4:00–7:00 pm",
+   "desc": "For $1 a person, kids get free Santa photos (first come, first served), write letters to Santa, decorate cookies and watch a Christmas movie on the videoboard at 5 pm. Parking in Lot P is free; no outside food.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://www.milb.com/jacksonville/news/very-shrimpy-christmas-features-opportunity-for-photo-with-santa-christmas-movie-cookie-decorating-station-letter-workshop",
+   "image": "https://img.mlbstatic.com/milb-images/image/upload/t_2x1/t_w1536/milb/p7dzdxhtuusnpi2ehp44.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "avenues-mall-caring-santa-2026",
+   "kind": "event",
+   "name": "Caring Santa at The Avenues",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "The Avenues, Center Court, 10300 Southside Blvd, Jacksonville, FL 32256",
+   "priceNote": "Photos for purchase",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-06",
+   "end": "2026-12-06",
+   "time": "8:30–10:30 am",
+   "desc": "A calm, sensory-friendly Santa visit before the mall opens, for children with special needs and their families. Reservations are required.",
+   "tags": [
+    "Holiday",
+    "Sensory-friendly"
+   ],
+   "url": "https://www.simon.com/mall/the-avenues/stores/santa-photo-experience/stream/a-special-visit-with-caring-santa-6289483",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "avenues-mall-santa-photos-2026",
+   "kind": "event",
+   "name": "Santa Photo Experience at The Avenues",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "The Avenues, Center Court, 10300 Southside Blvd, Jacksonville, FL 32256",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2026-12-24",
+   "time": "Hours vary (mostly late morning–7 pm)",
+   "desc": "Santa poses for photos at Center Court daily through Christmas Eve, and hours change by day. Book a time online to skip the line.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://www.simon.com/mall/the-avenues/stores/santa-photo-experience/stream/santa-photos-6289470",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ancient-city-farmstead-christmas-experience-2026",
+   "kind": "event",
+   "name": "Christmas Experience at Ancient City Farmstead",
+   "county": "St. Johns",
+   "area": "wgv",
+   "venue": "Ancient City Farmstead, 395 St. Marks Pond Blvd, St. Augustine, FL 32095",
+   "price": 12.41,
+   "priceDetail": "Ages 3–15 $12.41, adults $22.76, under 3 free",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-22",
+   "time": "4:30–9:00 pm (tree lighting & fireworks 6:15 pm)",
+   "desc": "Open only Dec 12–13 and Dec 18–22, with outdoor ice skating, Santa's Workshop, reindeer games, a bounce house and a nightly tree lighting with fireworks. Buy tickets online.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://www.visitstaugustine.com/event/christmas-experience-ancient-city-farmstead",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-zoo-winter-break-camp-2026",
+   "kind": "event",
+   "name": "Jacksonville Zoo Winter Break Camp",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jacksonville Zoo and Gardens, 370 Zoo Pkwy, Jacksonville, FL 32218",
+   "price": 75,
+   "priceDetail": "$75/day non-members, $70 members; extended care extra",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-28",
+   "end": "2027-01-01",
+   "time": "9:00 am–4:00 pm",
+   "desc": "A day camp for ages 5–12 during winter break, sold by the day. Extended care (8–9 am, 4–5 pm) is available. Confirm dates with the zoo before registering.",
+   "tags": [
+    "Class",
+    "Animals"
+   ],
+   "url": "https://fun4firstcoastkids.com/Camps/Winter-Break-Camps/Jacksonville-Zoo-Winter-Break-Camp/View-details",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "durbin-park-north-pole-2026",
+   "kind": "event",
+   "name": "UF Health Durbin Park's North Pole",
+   "county": "St. Johns",
+   "area": "wgv",
+   "venue": "100 Flagler Health Way, St. Johns, FL 32259",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-16",
+   "end": "2026-12-16",
+   "time": "5:00–7:00 pm",
+   "desc": "A free evening holiday event for families in Durbin Park.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Winter-Fun/Holiday-Events/Visit",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "sensory-towne-caring-santa-breakfast-2026",
+   "kind": "event",
+   "name": "Breakfast with Caring Santa at Sensory Towne",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "8380 Baymeadows Rd, Suite 6, Jacksonville, FL 32256",
+   "price": 40,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "time": "10:30 am–12:30 pm",
+   "desc": "A sensory-friendly Santa breakfast in a calm, kid-focused space. Price is per child; register ahead.",
+   "tags": [
+    "Holiday",
+    "Sensory-friendly"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Winter-Fun/Santa-Sightings/Visit",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "florida-theatre-nutcracker-magical-christmas-ballet-2026-12-31",
+   "kind": "event",
+   "name": "NUTCRACKER! Magical Christmas Ballet",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Florida Theatre, 128 E. Forsyth St., Suite 300, Jacksonville, FL 32202",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "time": "2:00 pm (doors 1:00 pm)",
+   "desc": "A touring New Year's Eve matinee of the Nutcracker, with international dancers, acrobatics and oversized puppets set to Tchaikovsky's music. Because it's an afternoon show, families can go and still be home before midnight.",
+   "tags": [
+    "Show",
+    "Holiday"
+   ],
+   "url": "https://www.floridatheatre.com/events/detail/nutcracker-magical-christmas-ballet-3",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "florida-theatre-mutts-gone-nuts-2027-01-17",
+   "kind": "event",
+   "name": "Mutts Gone Nuts – Unleashed",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Florida Theatre, 128 E. Forsyth St., Suite 300, Jacksonville, FL 32202",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "time": "2:00 pm (doors 1:00 pm)",
+   "desc": "A Sunday-afternoon comedy show starring trick-performing dogs, including a Guinness record holder and an America's Got Talent favorite. Animal-loving kids should enjoy it.",
+   "tags": [
+    "Show",
+    "Animals"
+   ],
+   "url": "https://www.floridatheatre.com/events/detail/mutts-gone-nuts-1",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "florida-theatreworks-magic-school-bus-2027-01-21",
+   "kind": "event",
+   "name": "Theatreworks: The Magic School Bus – Lost in the Solar System",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Florida Theatre, 128 E. Forsyth St., Suite 300, Jacksonville, FL 32202",
+   "price": 12.5,
+   "priceDetail": "Individuals & homeschool groups $12.50; school groups $8.50",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2027-01-21",
+   "end": "2027-01-21",
+   "time": "10:30 am",
+   "desc": "A weekday-morning musical in the Florida Theatre's Theatreworks series. It's mostly for school groups, but individuals and homeschool families can also buy seats through the box office at (904) 355-2787.",
+   "tags": [
+    "Show"
+   ],
+   "url": "https://floridatheatre.com/theatreworks",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "florida-theatreworks-step-afrika-2027-01-25",
+   "kind": "event",
+   "name": "Theatreworks: Step Afrika!",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Florida Theatre, 128 E. Forsyth St., Suite 300, Jacksonville, FL 32202",
+   "price": 12.5,
+   "priceDetail": "Individuals & homeschool groups $12.50; school groups $8.50",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2027-01-25",
+   "end": "2027-01-25",
+   "time": "10:30 am",
+   "desc": "A morning step-dance performance in the Theatreworks series. Homeschool families and individuals can reserve seats alongside school groups by calling the box office at (904) 355-2787 or booking online.",
+   "tags": [
+    "Show"
+   ],
+   "url": "https://floridatheatre.com/theatreworks",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "florida-theatreworks-peter-pan-2027-01-28",
+   "kind": "event",
+   "name": "Theatreworks: Peter Pan",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Florida Theatre, 128 E. Forsyth St., Suite 300, Jacksonville, FL 32202",
+   "price": 12.5,
+   "priceDetail": "Individuals & homeschool groups $12.50; school groups $8.50",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2027-01-28",
+   "end": "2027-01-28",
+   "time": "10:30 am",
+   "desc": "A weekday-morning Peter Pan staged for young audiences in the Theatreworks series. Homeschoolers and individuals can buy tickets, which makes it a low-cost first trip to the theater.",
+   "tags": [
+    "Show"
+   ],
+   "url": "https://floridatheatre.com/theatreworks",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "florida-ballet-nutcracker-thrasher-horne-2026-12",
+   "kind": "event",
+   "name": "The Florida Ballet's The Nutcracker (Thrasher-Horne)",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Thrasher-Horne Center, 283 College Dr., Orange Park, FL 32065",
+   "priceNote": "See site",
+   "priceDetail": "Tickets from $38 (all-in)",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "time": "Sat 4:30 pm, Sun 2 pm",
+   "desc": "The Florida Ballet's yearly full-length Nutcracker, danced by the professional company, its school and local student dancers. The company describes it as a show for all ages.",
+   "tags": [
+    "Show",
+    "Holiday"
+   ],
+   "url": "https://thcenter.org/events/the-nutcracker/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "florida-ballet-nutcracker-in-a-nutshell-thrasher-horne-2026-12-12",
+   "kind": "event",
+   "name": "Nutcracker in a Nutshell (Thrasher-Horne)",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Thrasher-Horne Center, 283 College Dr., Orange Park, FL 32065",
+   "priceNote": "See site",
+   "priceDetail": "Tickets from $23 (all-in)",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "12:00 pm",
+   "desc": "The Florida Ballet performs Act I of its Nutcracker in a 50-minute version meant to introduce young children to ballet. It suits kids who couldn't sit through the full show.",
+   "tags": [
+    "Show",
+    "Holiday",
+    "Toddlers"
+   ],
+   "url": "https://thcenter.org/events/nutcracker-in-a-nutshell/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "florida-ballet-nutcracker-unf-2026-12",
+   "kind": "event",
+   "name": "The Florida Ballet's The Nutcracker (UNF Fine Arts Center)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "UNF Fine Arts Center, 1 UNF Dr., Jacksonville, FL 32224",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "desc": "The Florida Ballet's second Nutcracker run of the season, staged at UNF. Shorter 'Nutcracker in a Nutshell' shows run Fri Dec 18 at 10:30 am (Act I) and Sat Dec 19 at noon (Act II). Check the ticket link for the full-length show times, which the company page doesn't list.",
+   "tags": [
+    "Show",
+    "Holiday"
+   ],
+   "url": "https://floridaballet.org/season",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "thrasher-horne-we-three-kings-irish-dance-2026-12-20",
+   "kind": "event",
+   "name": "We Three Kings: The Irish Dance Christmas Sensation",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Thrasher-Horne Center, 283 College Dr., Orange Park, FL 32065",
+   "priceNote": "See site",
+   "priceDetail": "Tickets from $37 (all-in)",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "time": "6:00 pm",
+   "desc": "Twenty Irish dancers and musicians tell a holiday story about the Three Magi meeting the Sugar Plum Fairy. The venue bills the staging as designed for the whole family.",
+   "tags": [
+    "Show",
+    "Holiday"
+   ],
+   "url": "https://thcenter.org/events/we-three-kings-the-irish-dance-christmas-sensation/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "thrasher-horne-elmos-got-the-moves-2027-01-31",
+   "kind": "event",
+   "name": "Sesame Street Live! Elmo's Got the Moves",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Thrasher-Horne Center, 283 College Dr., Orange Park, FL 32065",
+   "priceNote": "See site",
+   "priceDetail": "Tickets from $37 (all-in); every child 2 and up needs a ticket",
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2027-01-31",
+   "end": "2027-01-31",
+   "time": "2:00 pm",
+   "desc": "A Sesame Street Live show where Elmo and friends get the audience dancing, stretching and moving along to familiar songs. The venue also sells a separate photo-experience add-on.",
+   "tags": [
+    "Show",
+    "Toddlers"
+   ],
+   "url": "https://thcenter.org/events/elmos-got-the-moves/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "fscj-artist-series-snow-white-ballet-2027-01-10",
+   "kind": "event",
+   "name": "Snow White and the Seven Dwarfs (ballet)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jacksonville Center for the Performing Arts (formerly Times-Union Center), 300 Water St., Jacksonville, FL 32202",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "time": "3:00 pm",
+   "desc": "The FSCJ Artist Series presents the United European Ballet's two-act Snow White, with hand-painted sets and one intermission. The presenter recommends it for ages 2 and up.",
+   "tags": [
+    "Show"
+   ],
+   "url": "https://www.fscjartistseries.org/tickets/snow-white-ballet",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-symphony-first-coast-nutcracker-2026-12",
+   "kind": "event",
+   "name": "First Coast Nutcracker",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Moran Theater, Jacksonville Center for the Performing Arts, 300 Water St., Jacksonville, FL 32202",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "time": "Fri 8 pm, Sat 2 & 8 pm, Sun 2 pm",
+   "desc": "The Jacksonville Symphony plays Tchaikovsky's score live while community dancers and guest artists perform, with a tree that grows to 33 feet. Groups of 10 or more get 20% off.",
+   "tags": [
+    "Show",
+    "Holiday"
+   ],
+   "url": "https://www.jaxsymphony.org/first-coast-nutcracker/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "saint-augustine-ballet-nutcracker-2026-12",
+   "kind": "event",
+   "name": "Saint Augustine Ballet: The Nutcracker",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Flagler College Lewis Auditorium, 14 Granada St., St. Augustine, FL 32084",
+   "priceNote": "See site",
+   "priceDetail": "Seats $35, $45 or $50",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "time": "Fri 7 pm, Sat 1:30 & 7 pm, Sun 2 pm",
+   "desc": "Saint Augustine Ballet's yearly Nutcracker at Flagler College's Lewis Auditorium, across from the Lightner Museum. The Saturday matinee is the easiest pick for little ones.",
+   "tags": [
+    "Show",
+    "Holiday"
+   ],
+   "url": "https://www.visitstaugustine.com/event/st-augustine-ballet-performs-nutcracker-0",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "fscj-artist-series-holiday-traditions-around-the-world-2026-12",
+   "kind": "event",
+   "name": "Holiday Traditions Around the World (school-time show)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "FSCJ Nathan H. Wilson Center for the Arts, 11901 Beach Blvd., Jacksonville, FL 32246",
+   "price": 8.5,
+   "priceDetail": "$8.50 per person; everyone, including babies, needs a ticket",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-09",
+   "end": "2026-12-10",
+   "desc": "A sing-and-clap-along musical tour of Christmas, Hanukkah, Kwanzaa and other holiday customs, aimed at grades K–4. It's open only to school groups, but homeschoolers count, so book as a group through FSCJ Artist Series Group Sales at (904) 632-5050.",
+   "tags": [
+    "Show",
+    "Holiday"
+   ],
+   "url": "https://www.fscjartistseries.org/education/school-performances/holiday-traditions-around-the-world",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "fscj-artist-series-shanghai-circus-school-show-2027-01",
+   "kind": "event",
+   "name": "Shanghai Circus: Amazing Acrobats (school-time show)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "FSCJ Nathan H. Wilson Center for the Arts, 11901 Beach Blvd., Jacksonville, FL 32246",
+   "price": 8.5,
+   "priceDetail": "$8.50 per person; everyone, including babies, needs a ticket",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2027-01-14",
+   "end": "2027-01-15",
+   "desc": "A one-hour show of acrobatics, strength acts and dance, offered during school hours. Groups only, homeschool groups included; reserve through Group Sales at (904) 632-5050.",
+   "tags": [
+    "Show"
+   ],
+   "url": "https://www.fscjartistseries.org/education/school-performances/shanghai-circus",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "fscj-artist-series-lets-go-science-2027-01-29",
+   "kind": "event",
+   "name": "Let's GO Science (school-time show)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "FSCJ Nathan H. Wilson Center for the Arts, 11901 Beach Blvd., Jacksonville, FL 32246",
+   "price": 8.5,
+   "priceDetail": "$8.50 per person; everyone, including babies, needs a ticket",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2027-01-29",
+   "end": "2027-01-29",
+   "desc": "A one-hour comic physics show with live demonstrations and audience participation, for Pre-K through 8th grade. Groups only, homeschoolers included; request tickets through FSCJ Artist Series Group Sales at (904) 632-5050.",
+   "tags": [
+    "Show"
+   ],
+   "url": "https://www.fscjartistseries.org/education/school-performances/lets-go-science",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-volt-adventure-park-jacksonville",
+   "kind": "place",
+   "name": "VOLT Adventure Park",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "9292 Arlington Expressway, Jacksonville, FL 32225",
+   "priceNote": "See site",
+   "priceDetail": "Jump passes $22.99 (60 min) to $29.99 (all day); grip socks $5.99; spectators free with waiver",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Thu 11 am–8 pm, Fri 11 am–10 pm, Sat 9 am–10 pm, Sun 10 am–8 pm",
+   "desc": "An indoor trampoline and adventure park in Arlington, formerly Surge. It runs a $14.99 toddler time on Saturday mornings, quiet sensory sessions, and weekday homeschool recess. Book online and sign the waiver ahead of time.",
+   "tags": [
+    "Toddlers",
+    "Sensory-friendly"
+   ],
+   "url": "https://voltparks.com/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-urban-air-south-jacksonville",
+   "kind": "place",
+   "name": "Urban Air Adventure Park – South Jacksonville",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "9950 Southside Blvd., Jacksonville, FL 32256",
+   "priceNote": "See site",
+   "priceDetail": "Shorty pass (40 in. and under) $14.99; Unlimited Play $29.99; parent tickets $14.99 with a child ticket",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Thu 4–8 pm, Fri 4–9 pm, Sat 10 am–9 pm, Sun 11 am–8 pm",
+   "desc": "A big indoor adventure park with trampolines, an indoor zipline (Sky Rider), climbing walls, a ropes course, bumper cars, go-karts and virtual reality. Kids 40 inches and under get a cheaper Shorty pass. Weekday hours are short, so plan to go after school.",
+   "url": "https://www.urbanair.com/florida-south-jacksonville/",
+   "auto": true,
+   "tags": [],
+   "source": "sweep"
+  },
+  {
+   "id": "place-we-rock-the-spectrum-jacksonville",
+   "kind": "place",
+   "name": "We Rock the Spectrum Kid's Gym – Jacksonville",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "9357 Philips Hwy., Suite 3, Jacksonville, FL 32256",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "hours": "Listed as daily 9 am–6 pm; the gym asks you to check its class schedule or call (904) 330-0362 before visiting",
+   "desc": "A sensory-focused indoor gym built for children with autism and open to all kids. Open play gives access to every piece of equipment plus an arts-and-crafts area, and the gym also runs classes and social-skills programs.",
+   "tags": [
+    "Sensory-friendly",
+    "Toddlers"
+   ],
+   "url": "https://werockthespectrumjacksonville.com/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-cooking-studio-cookies-for-santa-2026-12",
+   "kind": "event",
+   "name": "Cookies for Santa Family Baking Class",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "JAX Cooking Studio, 14035 Beach Blvd. #6, Jacksonville, FL 32224",
+   "price": 70,
+   "priceDetail": "$70 per person; Chef's Kitchen for Two $145",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-23",
+   "end": "2026-12-24",
+   "time": "Dec 23: 9–11 am, 12–2 pm (gluten-free), 3–5 pm; Dec 24: 9–11 am, 12–2 pm",
+   "desc": "Families bake hot chocolate crinkles, snowball cookies and iced sugar cut-outs, then take home plenty to leave out for Santa. Every attendee needs a ticket, and children under 9 must come with a ticketed adult.",
+   "tags": [
+    "Class",
+    "Holiday"
+   ],
+   "url": "https://jaxcookingstudio.com/class/cookies-for-santa-8/",
+   "image": "https://jaxcookingstudio.com/wp-content/uploads/2023/10/Christmas-Sugar-Cookies-by-Angela-IMG_5494-900x675-1.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-cooking-studio-family-holiday-brunch-2026-12",
+   "kind": "event",
+   "name": "Family Holiday Brunch Cooking Class",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "JAX Cooking Studio, 14035 Beach Blvd. #6, Jacksonville, FL 32224",
+   "price": 75,
+   "priceDetail": "$75 per person; Chef's Kitchen for Two $155",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-19",
+   "end": "2026-12-26",
+   "days": [
+    6
+   ],
+   "time": "10:30 am–12:30 pm",
+   "desc": "A hands-on holiday brunch class on Dec 19 and Dec 26: from-scratch sausage, breakfast pizza and French toast. Everyone needs a ticket, children under 9 must come with a ticketed adult, and kids 9–11 can sign up in pairs.",
+   "tags": [
+    "Class",
+    "Holiday"
+   ],
+   "url": "https://jaxcookingstudio.com/class/family-holiday-brunch-5/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-cooking-studio-holiday-treats-family-classes-2026-12",
+   "kind": "event",
+   "name": "Holiday Treat Baking Classes for Families",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "JAX Cooking Studio, 14035 Beach Blvd. #6, Jacksonville, FL 32224",
+   "price": 75,
+   "priceDetail": "$70–$75 per person; Chef's Kitchen for Two $145–$155",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-05",
+   "end": "2026-12-26",
+   "time": "2:00–4:00 pm",
+   "desc": "A string of afternoon family baking classes: Classic Christmas Treats (Dec 5 and 22), Winter Baking Afternoon (Dec 6), Nightmare Before Christmas Treats (Dec 20), Disney-Inspired Holiday Baking (Dec 21) and Festive Holiday Treats (Dec 26). The Dec 13 Grinch Treats class was already sold out. Each attendee needs a ticket, and children under 9 need a ticketed adult with them.",
+   "tags": [
+    "Class",
+    "Holiday"
+   ],
+   "url": "https://jaxcookingstudio.com/classes/category/family/",
+   "auto": true,
+   "source": "sweep"
   }
  ],
  "cancellations": []
