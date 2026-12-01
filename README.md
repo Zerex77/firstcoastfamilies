@@ -94,3 +94,5 @@ Each research run also adds **day camps open to the public** for school breaks: 
 - `booking_url` on a listing: its ticket link (Viator or GetYourGuide page). The partner IDs saved in admin → Money are added automatically. `none` hides the Tickets button. Empty = no button. Viator doesn't sell admission to most local attractions, so only hand-picked tour or ticket pages get one (see supabase/aff-links.sql).
 - `featured_until`: the star comes off by itself after this date (daily job `fcf-expire-featured`).
 - `sponsors`: one live sponsor per spot (`lights`, `home`, `camps`) between its dates. Managed in admin → Money.
+
+**Releasing changes to js/ or css/:** bump the `?v=` number on their `<script>`/`<link>` tags in the four pages, so phones fetch the new files instead of a cached copy.
