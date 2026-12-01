@@ -1,0 +1,14 @@
+{
+  "name": "First Coast Families",
+  "short_name": "First Coast",
+  "description": "What to do with the kids today in Northeast Florida: events, storytimes, shows and places from Jacksonville to St. Augustine.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#E4F1FC",
+  "theme_color": "#2F6FB5",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
