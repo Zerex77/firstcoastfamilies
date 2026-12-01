@@ -449,30 +449,49 @@ function mediaHTML(x){
   const badge=x.kind!=="place"&&d?`<span class="dbadge"><b>${ongoing?"Now":d.toLocaleDateString("en-US",{month:"short"})}</b><i>${d.getDate()}</i></span>`:"";
   return `<div class="cmedia art-${k}" aria-hidden="true">${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<svg class="ico" viewBox="0 0 24 24">${ART[k].svg}</svg>${badge}</div>`;
 }
+function photoHTML(x){
+  const raw=safeUrl(x.image);if(!raw||!/^https:/i.test(raw))return "";
+  const m=/#wm=(.+)$/.exec(raw),src=raw.replace(/#.*$/,"");
+  const credit=m?`<a class="pcredit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(decodeURIComponent(m[1]))}" target="_blank" rel="noopener">Photo: Wikimedia Commons</a>`:"";
+  return `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.closest('.pphoto,.ephoto').classList.add('nophoto');this.remove()">${credit}`;
+}
 function cardHTML(x,opts){
+  opts=opts||{};
   const isSaved=saved.has(x.id), url=safeUrl(x.url), place=x.kind==="place";
-  const facts=[x.venue&&place?["Where",x.venue]:null,x.priceDetail?["Cost",x.priceDetail]:null,x.hours&&!place?["Hours",x.hours]:null,x.tips?["Tip",x.tips]:null].filter(Boolean);
+  const facts=[x.priceDetail?["Cost",x.priceDetail]:null,x.hours?["Hours",x.hours]:null,x.tips?["Tip",x.tips]:null].filter(Boolean);
   const extraTags=[...(x.tags||[])];if(!place&&evening(x)&&!extraTags.includes("Evening"))extraTags.unshift("Evening");
   const areaName=AREAS[areaOf(x)].n;
-  const sub=!place?whenText(x):(x.hours||x.venue||"");
-  return `<article class="card sticker c2${x.sponsored?" sponsored":""}" data-card="${esc(x.id)}">
-    ${mediaHTML(x)}
-    <div class="cbody">
-      <div class="c2top">${place?"":`<span class="kind ${esc(x.kind)}">${KIND_LABEL[x.kind]||"Event"}</span>`}<span class="carea">${esc(areaName)}</span>${x.sponsored?'<span class="spons">★ Featured</span>':""}</div>
-      <h3>${esc(x.name)}</h3>
-      ${sub?`<div class="${place?"venue":"when"} c2sub">${esc(sub)}</div>`:""}
-      <div class="c2meta"><span class="price${x.price===0?" free":""}">${esc(priceText(x))}</span><span>${esc(ageText(x))}</span>${x.io==="in"?"<span>Indoors</span>":""}${x.mi==null?"":`<span class="dist">${x.mi.toFixed(1)} mi</span>`}</div>
-      <p class="c2desc">${esc(x.desc)}</p>
-      <details class="c2more"><summary><span class="sm">Details</span><span class="sl">Show less</span></summary>
-        <p class="c2full">${esc(x.desc)}</p>
-        ${x.venue&&!place?`<div class="venue">${esc(x.venue)}</div>`:""}
-        ${facts.length?`<dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}
-        ${extraTags.length?`<div class="meta">${extraTags.map(tg=>`<span class="tag">${esc(tg)}</span>`).join("")}</div>`:""}
-        <div class="cacts">${hasPlace(x)?`<a class="act" href="${esc(dirUrl(x))}" target="_blank" rel="noopener">Directions</a>`:""}${!place&&x.start?`<button type="button" class="act" data-act="cal" data-id="${esc(x.id)}">Add to calendar</button>`:""}<button type="button" class="act" data-act="share" data-id="${esc(x.id)}">Share</button>${url?`<a class="act" href="${esc(url)}" target="_blank" rel="noopener">Website</a>`:""}</div>
-      </details>
-    </div>
-    <button class="save" type="button" data-id="${esc(x.id)}" aria-pressed="${isSaved}" aria-label="${isSaved?"Remove from saved":"Save"} ${esc(x.name)}">${isSaved?"★":"☆"}</button>
-  </article>`;
+  const photo=photoHTML(x);
+  const body=`
+    ${place?(x.sponsored?'<div class="ctop"><span class="spons">★ Featured</span></div>':""):`<div class="ctop"><span class="kind ${esc(x.kind)}">${KIND_LABEL[x.kind]||"Event"}</span><span class="carea">${esc(areaName)}</span>${x.sponsored?'<span class="spons">★ Featured</span>':""}</div>`}
+    <h3>${esc(x.name)}</h3>
+    ${!place?`<div class="when">${esc(whenText(x))}</div>`:(x.hours?`<div class="venue">${esc(x.hours)}</div>`:"")}
+    ${x.venue&&!place?`<div class="venue">${esc(x.venue)}</div>`:""}
+    <div class="agenote">${esc(ageText(x))}</div>
+    <p>${esc(x.desc)}</p>
+    <div class="meta">${x.io==="in"?'<span class="tag">Indoors</span>':""}${extraTags.map(tg=>`<span class="tag">${esc(tg)}</span>`).join("")}</div>
+    ${facts.length?`<details class="kbyg"><summary>Know before you go</summary><dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl></details>`:""}
+    <div class="cacts">${hasPlace(x)?`<a class="act" href="${esc(dirUrl(x))}" target="_blank" rel="noopener">Directions</a>`:""}${!place&&x.start?`<button type="button" class="act" data-act="cal" data-id="${esc(x.id)}">Add to calendar</button>`:""}<button type="button" class="act" data-act="share" data-id="${esc(x.id)}">Share</button></div>
+    <div class="cfoot"><span class="price${x.price===0?" free":""}">${esc(priceText(x))}</span><span class="dist">${x.mi==null?"":x.mi.toFixed(1)+" mi"}</span>
+      <span class="linky">${url?`<a class="weblink" href="${esc(url)}" target="_blank" rel="noopener">Website</a>`:""}<button class="save" type="button" data-id="${esc(x.id)}" aria-pressed="${isSaved}">${isSaved?"★ Saved":"☆ Save"}</button></span></div>
+    ${isEditor?`<div class="ownerbar"><button class="btn ghost small" type="button" data-feature="${esc(x.id)}">${x.sponsored?"Remove featured":"Make featured"}</button><button class="btn warn small" type="button" data-unpublish="${esc(x.id)}">Unpublish</button></div>`:""}`;
+  if(place){
+    const pt=placeType(x);
+    if(photo)return `<article data-card="${esc(x.id)}" class="card sticker place${x.sponsored?" sponsored":""}">
+      <div class="pphoto">${photo}<span class="parea">${esc(areaName)}</span></div>
+      <div class="cbody">${body}</div></article>`;
+    return `<article data-card="${esc(x.id)}" class="card sticker place${x.sponsored?" sponsored":""}">
+      <div class="pband ${pt}"><span class="picon"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="${PICON[pt]}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="parea">${esc(areaName)}</span></div>
+      <div class="cbody">${body}</div></article>`;
+  }
+  if(opts.tile){
+    const t=today();let d=parse(x.start);if(d<t)d=t;
+    const ongoing=parse(x.start)<t;
+    return `<article data-card="${esc(x.id)}" class="card sticker has-tile${photo?" has-photo":""}${x.sponsored?" sponsored":""}">${photo?`<div class="ephoto">${photo}</div>`:""}
+      <div class="datetile ${esc(x.kind)}" aria-hidden="true"><span class="m">${ongoing?"Now":d.toLocaleDateString("en-US",{month:"short"})}</span><span class="d">${d.getDate()}</span><span class="w">${d.toLocaleDateString("en-US",{weekday:"short"})}</span></div>
+      <div class="cbody">${body}</div></article>`;
+  }
+  return `<article data-card="${esc(x.id)}" class="card sticker${photo?" has-photo":""}${x.sponsored?" sponsored":""}">${photo?`<div class="ephoto">${photo}</div>`:""}${body}</article>`;
 }
 
 /* ---------- list view ---------- */
@@ -511,9 +530,9 @@ document.addEventListener("click",async e=>{if(e.target.id==="signOutBtn"){await
 function renderSaved(){
   const rows=withDistance(LISTINGS.filter(x=>saved.has(x.id)&&(x.kind==="place"||notPast(x))&&matchesQ(x)));
   rows.sort((a,b)=>(a.kind==="place")-(b.kind==="place")||String(a.start||"").localeCompare(String(b.start||""))||String(a.name).localeCompare(b.name));
-  $("#listNote").textContent="Tap ★ on a card to remove it.";
+  $("#listNote").textContent="Tap ★ Saved on a card to remove it.";
   $("#count").textContent=rows.length?rows.length+" saved":"Nothing saved yet";
-  $("#grid").innerHTML=rows.length?rows.map(x=>cardHTML(x,{tile:x.kind!=="place"})).join(""):`<div class="empty"><h3>Your shortlist lives here</h3><p>Tap <b>☆</b> on any event or place and it'll wait for you here, even after you close the site.</p><p style="margin-top:12px"><button type="button" class="btn small" data-goview="list">Browse events</button></p></div>`;
+  $("#grid").innerHTML=rows.length?rows.map(x=>cardHTML(x,{tile:x.kind!=="place"})).join(""):`<div class="empty"><h3>Your shortlist lives here</h3><p>Tap <b>☆ Save</b> on any event or place and it'll wait for you here, even after you close the site.</p><p style="margin-top:12px"><button type="button" class="btn small" data-goview="list">Browse events</button></p></div>`;
 }
 function renderList(){
   if(state.view==="saved")return renderSaved();
@@ -578,7 +597,7 @@ let qT=null;
 let qLog=null;
 $("#q").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>{state.q=e.target.value.trim();render()},120);
   clearTimeout(qLog);const v=e.target.value.trim();if(v.length>=3)qLog=setTimeout(()=>FCF_track("search",v),1500)});
-document.addEventListener("click",e=>{const a=e.target.closest("a.act");if(!a)return;const c=a.closest("[data-card]");const x=c&&LISTINGS.find(l=>l.id===c.dataset.card);
+document.addEventListener("click",e=>{const a=e.target.closest("a.act,a.weblink");if(!a)return;const c=a.closest("[data-card]");const x=c&&LISTINGS.find(l=>l.id===c.dataset.card);
   FCF_track(/directions/i.test(a.textContent)?"directions":"website",x?x.name:a.href)});
 
 /* ---------- calendar view ---------- */
