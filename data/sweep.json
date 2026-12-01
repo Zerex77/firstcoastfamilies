@@ -1,4 +1,585 @@
 {
-  "updated": null,
-  "items": []
+ "updated": "2026-12-01",
+ "items": [
+  {
+   "id": "breakfast-with-santa-new-mount-zion-2026",
+   "kind": "event",
+   "name": "Breakfast with Santa at New Mount Zion",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "New Mount Zion Church at Lonestar, 1238 Ballard Ridge Rd, Jacksonville, FL 32211",
+   "lat": 30.33,
+   "lng": -81.66,
+   "price": 15,
+   "priceNote": null,
+   "priceDetail": "$15",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "time": "8:00–11:00 am",
+   "desc": "A holiday breakfast with a visit from Santa. Bring a camera for photos.",
+   "tags": [
+    "Holiday",
+    "Santa"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/monthcalendar/2026/12/-",
+   "source": "sweep"
+  },
+  {
+   "id": "ritz-amelia-breakfast-santa-2026-12-05",
+   "kind": "event",
+   "name": "Holiday Breakfast with Santa at the Ritz-Carlton",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "The Ritz-Carlton Amelia Island, 4750 Amelia Island Pkwy, Amelia Island, FL 32034",
+   "lat": 30.67,
+   "lng": -81.46,
+   "price": 79,
+   "priceNote": null,
+   "priceDetail": "$89 ages 10+, $79 ages 4–9, 3 and under free",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "time": "8:30–10:30 am",
+   "desc": "A dressed-up holiday breakfast buffet with Santa at the Ritz-Carlton. Reserve ahead.",
+   "tags": [
+    "Holiday",
+    "Santa"
+   ],
+   "url": "https://ritzcarltonameliaisland.ipoolside.com",
+   "source": "sweep"
+  },
+  {
+   "id": "ritz-amelia-breakfast-santa-2026-12-19",
+   "kind": "event",
+   "name": "Holiday Breakfast with Santa at the Ritz-Carlton",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "The Ritz-Carlton Amelia Island, 4750 Amelia Island Pkwy, Amelia Island, FL 32034",
+   "lat": 30.67,
+   "lng": -81.46,
+   "price": 79,
+   "priceNote": null,
+   "priceDetail": "$89 ages 10+, $79 ages 4–9, 3 and under free",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "8:30–10:30 am",
+   "desc": "A second date for the Ritz-Carlton's holiday breakfast with Santa. Reserve ahead.",
+   "tags": [
+    "Holiday",
+    "Santa"
+   ],
+   "url": "https://ritzcarltonameliaisland.ipoolside.com",
+   "source": "sweep"
+  },
+  {
+   "id": "camdens-corner-sunday-with-santa-2026",
+   "kind": "event",
+   "name": "Sunday with Santa at Camden's Corner",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Camden's Corner, 3901 Monument Rd, Jacksonville, FL 32225",
+   "lat": 30.34,
+   "lng": -81.59,
+   "price": null,
+   "priceNote": "Check host",
+   "priceDetail": null,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-06",
+   "end": "2026-12-06",
+   "time": "10:00 am–1:00 pm",
+   "desc": "Santa stops by Camden's Corner's new location for visits and photos.",
+   "tags": [
+    "Holiday",
+    "Santa"
+   ],
+   "url": "https://www.facebook.com/events/1178180134867880",
+   "source": "sweep"
+  },
+  {
+   "id": "jax-zoo-wildlife-conservation-day-2026",
+   "kind": "event",
+   "name": "Wildlife Conservation Day at the Jacksonville Zoo",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jacksonville Zoo and Gardens, 370 Zoo Pkwy, Jacksonville, FL 32218",
+   "lat": 30.33,
+   "lng": -81.66,
+   "price": null,
+   "priceNote": "With zoo admission",
+   "priceDetail": null,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-06",
+   "end": "2026-12-06",
+   "time": "10:00 am–2:00 pm",
+   "desc": "Hands-on stations and keeper talks about protecting wildlife, included with a regular zoo visit.",
+   "tags": [
+    "Animals",
+    "Learning"
+   ],
+   "url": "https://www.jacksonvillezoo.org",
+   "source": "sweep"
+  },
+  {
+   "id": "jax-on-ice-2026",
+   "kind": "event",
+   "name": "Jax On Ice",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "718 Riverside Ave, Jacksonville, FL 32204",
+   "lat": 30.33,
+   "lng": -81.66,
+   "price": 18.5,
+   "priceNote": null,
+   "priceDetail": "$18.50",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-06",
+   "end": "2026-12-27",
+   "time": "Select days; often 10 am–8 pm",
+   "desc": "A winter art walk on ice in Riverside, back for its second season. Check the calendar for open days and times.",
+   "tags": [
+    "Holiday",
+    "Skating"
+   ],
+   "url": "https://jaxonice.com",
+   "source": "sweep"
+  },
+  {
+   "id": "jax-cooking-studio-winter-wonderland-2026",
+   "kind": "event",
+   "name": "Winter Wonderland Cooking Party at Jax Cooking Studio",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Jax Cooking Studio, 14035 Beach Blvd, Jacksonville, FL 32224",
+   "lat": 30.29,
+   "lng": -81.4,
+   "price": 68,
+   "priceNote": null,
+   "priceDetail": "$68",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-07",
+   "end": "2026-12-07",
+   "time": "9:30–11:30 am",
+   "desc": "Kids cook a winter-themed party spread in a hands-on class. Built for homeschool families, open to all.",
+   "tags": [
+    "Class",
+    "Cooking"
+   ],
+   "url": "https://jaxcookingstudio.com",
+   "source": "sweep"
+  },
+  {
+   "id": "dickens-on-centre-snow-globe-2026",
+   "kind": "event",
+   "name": "Dickens on Centre: Enchanted Village Snow Globes",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "S 2nd St, Fernandina Beach, FL 32034",
+   "lat": 30.67,
+   "lng": -81.46,
+   "price": 300,
+   "priceNote": null,
+   "priceDetail": "$300 per globe (private group)",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-11",
+   "end": "2026-12-13",
+   "time": "All day",
+   "desc": "Book a private Victorian-style snow globe for your group during Fernandina's Dickens on Centre festival.",
+   "tags": [
+    "Holiday",
+    "Festival"
+   ],
+   "url": "https://ticketsignup.io",
+   "source": "sweep"
+  },
+  {
+   "id": "claus-cause-5k-elf-dash-2026",
+   "kind": "event",
+   "name": "Claus Cause 5K and Elf Dash Fun Run",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "The Avenues Mall, 10300 Southside Blvd, Jacksonville, FL 32256",
+   "lat": 30.33,
+   "lng": -81.66,
+   "price": null,
+   "priceNote": "Registration",
+   "priceDetail": null,
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "8:00–10:00 am",
+   "desc": "A first-year holiday 5K with a short Elf Dash for kids.",
+   "tags": [
+    "Race",
+    "Holiday"
+   ],
+   "url": "https://theclauscause.itsyourrace.com",
+   "source": "sweep"
+  },
+  {
+   "id": "run-like-the-dickens-2026",
+   "kind": "event",
+   "name": "Run Like the Dickens",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "21910 Atlantic Ave, Fernandina Beach, FL 32034",
+   "lat": 30.67,
+   "lng": -81.46,
+   "price": 30,
+   "priceNote": null,
+   "priceDetail": "$30",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "8:30 am",
+   "desc": "A holiday-themed family run on Amelia Island. Costumes encouraged.",
+   "tags": [
+    "Race",
+    "Holiday"
+   ],
+   "url": "https://ticketsignup.io",
+   "source": "sweep"
+  },
+  {
+   "id": "volt-sensory-quiet-jump-2026-12",
+   "kind": "event",
+   "name": "Sensory-Friendly Quiet Jump at VOLT Adventure Park",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "VOLT Adventure Park, 9292 Arlington Expy, Jacksonville, FL 32225",
+   "lat": 30.34,
+   "lng": -81.59,
+   "price": 14.99,
+   "priceNote": null,
+   "priceDetail": "$14.99 per jumper; one adult or therapist free",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-13",
+   "end": "2026-12-27",
+   "time": "Sundays 10:00–11:30 am",
+   "desc": "Lower music and lights, fewer jumpers. Built for kids who need a calmer play space.",
+   "tags": [
+    "Sensory-friendly",
+    "Indoor play"
+   ],
+   "url": "https://voltparks.com/f4k-sensory",
+   "source": "sweep"
+  },
+  {
+   "id": "volt-toddler-time-2026-12",
+   "kind": "event",
+   "name": "Jumpin' Jax Toddler Time at VOLT Adventure Park",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "VOLT Adventure Park, 9292 Arlington Expy, Jacksonville, FL 32225",
+   "lat": 30.34,
+   "lng": -81.59,
+   "price": 14.99,
+   "priceNote": null,
+   "priceDetail": "$14.99 per session",
+   "ages": [
+    "tot"
+   ],
+   "io": "in",
+   "start": "2026-12-05",
+   "end": "2026-12-26",
+   "time": "Saturdays 9:30–11:00 am",
+   "desc": "A toddler-only jump session with a character meet-and-greet.",
+   "tags": [
+    "Toddlers",
+    "Indoor play"
+   ],
+   "url": "https://voltparks.com/f4k-toddler",
+   "source": "sweep"
+  },
+  {
+   "id": "amelia-river-cruises-cumberland-2026-12",
+   "kind": "event",
+   "name": "Cumberland Island River Cruise",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Amelia River Cruises, 1 N Front St, Ste 3, Fernandina Beach, FL 32034",
+   "lat": 30.67,
+   "lng": -81.46,
+   "price": 29,
+   "priceNote": null,
+   "priceDetail": "Adults $35, children $29",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-14",
+   "end": "2026-12-26",
+   "time": "Select days 10:00 am–12:30 pm",
+   "desc": "A narrated boat tour along Cumberland Island, often with wild horses and dolphins in view.",
+   "tags": [
+    "Boat",
+    "Nature"
+   ],
+   "url": "https://ameliarivercruises.com",
+   "source": "sweep"
+  },
+  {
+   "id": "gtm-beach-exploration-2026-12",
+   "kind": "event",
+   "name": "GTM Reserve Beach Exploration",
+   "county": "St. Johns",
+   "area": "pv",
+   "venue": "GTM Research Reserve, 505 Guana River Rd, Ponte Vedra Beach, FL 32082",
+   "lat": 30.15,
+   "lng": -81.39,
+   "price": 0,
+   "priceNote": null,
+   "priceDetail": "Free",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "9:00–11:00 am",
+   "desc": "A guided beach walk with reserve educators to find shells, birds and coastal critters. Third Saturday each month.",
+   "tags": [
+    "Nature",
+    "Free"
+   ],
+   "url": "https://gtmnerr.org/events",
+   "source": "sweep"
+  },
+  {
+   "id": "heart-to-art-kidz-klub-2026-12",
+   "kind": "event",
+   "name": "Heart to Art Kidz Klub Craft Class",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Heart to Art, 540 Commerce Center Dr, Ste 145, Jacksonville, FL 32225",
+   "lat": 30.34,
+   "lng": -81.59,
+   "price": 0,
+   "priceNote": null,
+   "priceDetail": "Free; sign up online",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-05",
+   "end": "2026-12-26",
+   "time": "Saturdays 9:00–10:00 am",
+   "desc": "A free weekly craft class for ages 5–12. Spots are limited, so sign up ahead.",
+   "tags": [
+    "Crafts",
+    "Free"
+   ],
+   "url": "https://hearttoartjax.net",
+   "source": "sweep"
+  },
+  {
+   "id": "planet-bicycle-luminaria-ride-2026",
+   "kind": "event",
+   "name": "Luminaria Bike Ride with Planet Bicycle",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Planet Bicycle, 3939 Roosevelt Blvd, Jacksonville, FL 32205",
+   "lat": 30.33,
+   "lng": -81.66,
+   "price": 0,
+   "priceNote": null,
+   "priceDetail": "Free",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "time": "Check host for ride time",
+   "desc": "A social holiday bike ride. Check the event page for the meet-up time and route.",
+   "tags": [
+    "Bikes",
+    "Free",
+    "Holiday"
+   ],
+   "url": "https://www.facebook.com/events/2236152727333409",
+   "source": "sweep"
+  },
+  {
+   "id": "crossroad-very-merry-vbs-2026",
+   "kind": "event",
+   "name": "Very Merry Vacation Bible School at Crossroad Church",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Crossroad Church, 10005 Gate Pkwy N, Jacksonville, FL 32246",
+   "lat": 30.33,
+   "lng": -81.66,
+   "price": 15,
+   "priceNote": null,
+   "priceDetail": "$15",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "time": "9:30 am–1:30 pm",
+   "desc": "A one-day Christmas break program with games, crafts and music for kids.",
+   "tags": [
+    "Holiday",
+    "Winter break"
+   ],
+   "url": "https://crossroadchurchjacksonvi.subspla.sh",
+   "source": "sweep"
+  },
+  {
+   "id": "volt-homeschool-recess-2026-12",
+   "kind": "event",
+   "name": "Homeschool Recess at VOLT Adventure Park",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "VOLT Adventure Park, 9292 Arlington Expy, Jacksonville, FL 32225",
+   "lat": 30.34,
+   "lng": -81.59,
+   "price": 14.99,
+   "priceNote": null,
+   "priceDetail": "$14.99 per session",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "time": "Weekdays 11:00 am–1:00 pm",
+   "desc": "Weekday open-jump time for homeschool families.",
+   "tags": [
+    "Homeschool",
+    "Indoor play"
+   ],
+   "url": "https://voltparks.com/f4k-homeschool",
+   "source": "sweep"
+  },
+  {
+   "id": "glowing-gardens-arboretum-2026",
+   "kind": "event",
+   "name": "Glowing Gardens at the Jacksonville Arboretum",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jacksonville Arboretum & Botanical Gardens, 1445 Millcoe Rd, Jacksonville, FL 32225",
+   "lat": 30.34,
+   "lng": -81.59,
+   "price": 20,
+   "priceNote": null,
+   "priceDetail": "Adults $20, ages 3–13 $12, 2 and under free",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-11-27",
+   "end": "2027-01-03",
+   "time": "5:30–9:30 pm",
+   "desc": "A three-quarter-mile walk through the woods lit up for the holidays.",
+   "tags": [
+    "Holiday",
+    "Lights"
+   ],
+   "url": "https://jacksonvillearboretum.org/events/glowing-gardens",
+   "source": "sweep"
+  },
+  {
+   "id": "zoolights-jacksonville-2026",
+   "kind": "event",
+   "name": "ZOOLights at the Jacksonville Zoo",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jacksonville Zoo and Gardens, 370 Zoo Pkwy, Jacksonville, FL 32218",
+   "lat": 30.33,
+   "lng": -81.66,
+   "price": 30,
+   "priceNote": null,
+   "priceDetail": "$30, zoo members $20, 2 and under free",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "time": "Select nights 6:00–10:00 pm",
+   "desc": "Light tunnels and glowing animal displays across the zoo. Timed entry, select nights only, so check dates before you go.",
+   "tags": [
+    "Holiday",
+    "Lights"
+   ],
+   "url": "https://www.jacksonvillezoo.org/zoolights",
+   "source": "sweep"
+  }
+ ]
 }
