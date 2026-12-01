@@ -372,9 +372,9 @@ const TOPICS={
   holiday:{n:"Holiday",re:/christmas|holiday|santa|hanukkah|menorah|new year|nutcracker|carol|lights|elf|grinch|kwanzaa/},
   free:{n:"Free",fn:x=>x.price===0},
   sensory:{n:"Sensory-friendly",re:/sensory|special needs|autism|quiet (hour|jump|time)|calm/},
-  toddler:{n:"Toddlers",re:/toddler|baby|babies|preschool|tots?\b|little ones/},
-  library:{n:"Library & storytime",re:/library|storytime|story time|books?\b/},
-  nature:{n:"Nature & outdoors",re:/nature|beach|trail|park|garden|preserve|reserve|hike|kayak|boat|cruise|wildlife|arboretum/},
+  toddler:{n:"Toddlers",fn:x=>(x.ages||[]).includes("tot")||/toddler|baby|babies|preschool|little ones/.test(((x.tags||[]).join(" ")+" "+x.name).toLowerCase())},
+  library:{n:"Library & storytime",re:/library|storytime|story time|read-aloud|book club|lapsit/},
+  nature:{n:"Nature & outdoors",re:/nature|beach|trail|\bparks?\b|playground|splash pad|garden|preserve|reserve|hike|kayak|boat|cruise|wildlife|arboretum|fishing|pier/},
   animals:{n:"Animals",re:/zoo|animal|farm|alligator|aquarium|horse|pony|petting|wildlife/},
   shows:{n:"Shows & music",re:/concert|theat|show|musical|ballet|symphony|puppet|circus|performance/},
   classes:{n:"Classes & crafts",re:/class|craft|workshop|camp|lesson|cooking|art\b|stem|science/},
@@ -484,6 +484,15 @@ function photoHTML(x){
   const credit=m?`<a class="pcredit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(decodeURIComponent(m[1]))}" target="_blank" rel="noopener">Photo: Wikimedia Commons</a>`:"";
   return `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.closest('.pphoto,.ephoto').classList.add('nophoto');this.remove()">${credit}`;
 }
+// Upcoming events at a place (matched by its name in the event's venue), for "Happening here" on place cards.
+function happeningAt(p){
+  if(p.kind!=="place")return [];
+  const key=p.name.toLowerCase().replace(/\s[–—-]\s.*$/,"").replace(/^the\s+/,"").replace(/\s*(&|and)\s*(botanical )?gardens?$/,"").trim();
+  if(key.length<6)return [];
+  const t=today();
+  return LISTINGS.filter(x=>x.kind!=="place"&&!isCancelled(x)&&notPast(x)&&((x.venue||"")+" "+x.name).toLowerCase().includes(key))
+    .map(x=>({x,d:x.days?nextOn(x,t,null):(parse(x.start)<t?t:parse(x.start))})).filter(o=>o.d).sort((a,b)=>a.d-b.d).slice(0,4);
+}
 function cardHTML(x,opts){
   opts=opts||{};
   const isSaved=saved.has(x.id), url=safeUrl(x.url), place=x.kind==="place";
@@ -501,6 +510,7 @@ function cardHTML(x,opts){
     <p>${esc(x.desc)}</p>
     <div class="meta">${x.io==="in"?'<span class="tag">Indoors</span>':""}${extraTags.map(tg=>`<span class="tag">${esc(tg)}</span>`).join("")}</div>
     ${facts.length?`<details class="kbyg"><summary>Know before you go</summary><dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl></details>`:""}
+    ${(()=>{const h=happeningAt(x);return h.length?`<div class="happening"><div class="hh">Happening here</div>${h.map(({x:e,d})=>`<button type="button" class="hrow" data-open-day="${iso(d)}"><span class="hd">${esc(d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}))}</span><span class="hn">${esc(e.name)}${e.time?` · ${esc(e.time)}`:""}</span></button>`).join("")}</div>`:""})()}
     <div class="cacts">${hasPlace(x)?`<a class="act" href="${esc(dirUrl(x))}" target="_blank" rel="noopener">Directions</a>`:""}${!place&&x.start?`<button type="button" class="act" data-act="cal" data-id="${esc(x.id)}">Add to calendar</button>`:""}<button type="button" class="act" data-act="share" data-id="${esc(x.id)}">Share</button></div>
     <div class="cfoot"><span class="price${x.price===0?" free":""}">${esc(priceText(x))}</span><span class="dist">${x.mi==null?"":x.mi.toFixed(1)+" mi"}</span>
       <span class="linky">${url?`<a class="weblink" href="${esc(url)}" target="_blank" rel="noopener">Website</a>`:""}<button class="save" type="button" data-id="${esc(x.id)}" aria-pressed="${isSaved}">${isSaved?"★ Saved":"☆ Save"}</button></span></div>
@@ -629,6 +639,8 @@ $("#wkRow").addEventListener("click",e=>{
 });
 $("#wkAll").addEventListener("click",()=>{state.view="list";state.when="weekend";update();toViewTop()});
 document.addEventListener("click",e=>{
+  const od=e.target.closest("[data-open-day]");
+  if(od){const d=parse(od.dataset.openDay);state.view="cal";calY=d.getFullYear();calM=d.getMonth();openDays.clear();openDays.add(od.dataset.openDay);update();setTimeout(()=>{const p=document.querySelector(".panels");if(p)p.scrollIntoView({block:"start",behavior:"smooth"})},60);return}
   const g=e.target.closest("[data-goview]");if(g){state.view=g.dataset.goview;update();toViewTop();return}
   const r=e.target.closest("[data-reset]");if(r){const v=state.view;Object.assign(state,fresh(),{view:v});update()}
 });
@@ -874,7 +886,7 @@ async function loadListings(){
     fetch("data/images.json?"+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():{}).catch(()=>({}))]);
   if(error){$("#monthCount").textContent="Couldn't load listings. Reload the page to try again.";return}
   const IM=(imgs&&imgs.listings)||{};
-  LISTINGS=data.map(FCF.fromRow).map(x=>x.image||!IM[x.id]?x:{...x,image:IM[x.id]});PLACE_PHOTOS=null;loaded=true;render();
+  LISTINGS=data.map(FCF.fromRow).map(x=>IM[x.id]&&(!x.image||/\.png([?#]|$)/i.test(x.image))?{...x,image:IM[x.id]}:x);PLACE_PHOTOS=null;loaded=true;render();
   const m=/[#&]e=([^&]+)/.exec(location.hash);
   if(m&&!deepDone){deepDone=true;const x=LISTINGS.find(l=>l.id===decodeURIComponent(m[1]));
     if(x&&x.kind==="place"){state.view="places";state.q=x.name;update();toViewTop()}
