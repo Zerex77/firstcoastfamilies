@@ -17,7 +17,7 @@
       lat: num(r.lat), lng: num(r.lng), price: num(r.price), priceNote: str(r.price_note), priceDetail: str(r.price_detail),
       hours: str(r.hours), ageNote: str(r.age_note), tips: str(r.tips), ages: r.ages || [], io: str(r.io),
       start: str(r.start_date), end: str(r.end_date), time: str(r.time_text), desc: str(r.description),
-      tags: r.tags || [], url: str(r.url), sponsored: !!r.sponsored, source: str(r.source)
+      tags: r.tags || [], url: str(r.url), image: str(r.image_url), sponsored: !!r.sponsored, source: str(r.source)
     };
   }
 
@@ -33,7 +33,7 @@
       hours: n(x.hours), age_note: n(x.ageNote), tips: n(x.tips), ages: Array.isArray(x.ages) ? x.ages : [],
       io: x.io === "in" || x.io === "out" ? x.io : null, start_date: n(x.start), end_date: n(x.end), time_text: n(x.time),
       description: n(x.desc), tags: Array.isArray(x.tags) ? x.tags.slice(0, 4) : [], url: /^https?:\/\//i.test(x.url || "") ? x.url : null,
-      sponsored: !!x.sponsored, source: n(x.source)
+      sponsored: !!x.sponsored, source: n(x.source), image_url: /^https?:\/\//i.test(x.image || "") ? x.image : null
     };
   }
 

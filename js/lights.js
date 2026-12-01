@@ -189,6 +189,7 @@
     const url = safeUrl(x.url), v = votes(x), mine = S.voted.has(x.id), inTour = S.tour.includes(x.id);
     const facts = [x.hours ? ["Hours", x.hours] : null, x.radio ? ["Radio", x.radio] : null, x.price_text ? ["Cost", x.price_text] : null, x.tips ? ["Tip", x.tips] : null].filter(Boolean);
     return `<article class="card sticker lcard${x.featured ? " featured" : ""}" data-id="${esc(x.id)}">
+      ${safeUrl(x.image_url) ? `<img class="lphoto" src="${esc(x.image_url)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
       <div class="ctop"><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${S.sort === "votes" && !S.togs.size && S.kind === "all" && i != null ? `<span class="rank">#${i + 1}</span>` : ""}<span class="lkind ${esc(x.kind)}">${esc(KIND[x.kind].n)}</span>${x.featured ? `<span class="spons">★ Featured</span>` : ""}</span><span class="carea">${esc(AREAS[areaOf(x)].n)}</span></div>
       <h3>${esc(x.name)}</h3>
       <div><span class="status ${x.st.cls}">${esc(x.st.text)}</span></div>

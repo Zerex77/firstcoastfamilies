@@ -9,6 +9,10 @@
 <meta property="og:title" content="First Coast Christmas Lights Map">
 <meta property="og:description" content="The best light displays across Northeast Florida, ranked by families. Build your lights tour for tonight.">
 <meta property="og:url" content="https://firstcoastfamilies.com/lights.html">
+<meta property="og:image" content="https://firstcoastfamilies.com/og-lights.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0E1A2E">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,6 +89,7 @@
 .lacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .lcard .cfoot{gap:10px}
 .owner{font-size:.78rem;color:var(--muted);text-decoration:underline;border:0;background:none;padding:0;cursor:pointer;font-weight:700}
+.lphoto{display:block;width:calc(100% + 32px);max-width:none;height:150px;object-fit:cover;margin:-16px -16px 4px;border-radius:20px 20px 0 0}
 .card.featured{box-shadow:0 0 0 3px #FFC940,0 5px 0 var(--shadow)}
 
 /* Tour tray */
@@ -107,7 +112,15 @@ dialog h2{font-size:1.5rem}
 .bizcard{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;background:#0E1A2E;color:#EAF2FB;border-radius:20px}
 .bizcard p{margin:0;color:#A9BCD3}
 .bizcard strong{font-family:var(--f-display);font-size:1.2rem}
-@media (max-width:760px){.nightband .nav{display:none}}
+@media (max-width:760px){
+  .nightband .nav{display:none}
+  .lrow1{flex-direction:column;align-items:stretch;gap:8px}
+  #kindSeg,#togs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  #kindSeg::-webkit-scrollbar,#togs::-webkit-scrollbar{display:none}
+  #kindSeg button,#togs button{flex:none}
+  .lrow2 select{flex:1 1 120px}
+  .lhero .ctas .btn{flex:1 1 auto}
+}
 @media (prefers-reduced-motion:reduce){.string .b,.bp .glow{animation:none}}
 </style>
 </head>
@@ -205,7 +218,10 @@ dialog h2{font-size:1.5rem}
   </div>
 </section>
 
-<footer class="wrap">First Coast Families · <a href="./">Family events calendar</a> · <a href="./#advertise">Advertise with us</a></footer>
+<footer class="wrap">
+  <nav class="flinks" aria-label="More"><a href="./">Family events calendar</a><a href="#add">Add a display</a><a href="./#newsletter">Newsletter</a><a href="./#advertise">Advertise</a></nav>
+  <p>First Coast Families · Northeast Florida</p>
+</footer>
 
 <div class="tray" id="tray" hidden>
   <div class="inner">

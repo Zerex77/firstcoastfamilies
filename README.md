@@ -7,19 +7,20 @@ Live at https://firstcoastfamilies.com (GitHub Pages + Supabase).
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The public site: month calendar, Events list, Places list, newsletter signup, "List your event" form, ad rate card |
+| `index.html` | The public site: This weekend picks, month calendar, Events, Places and Saved tabs, search, Near me, newsletter signup, "List your event" form, ad inquiry form |
 | `admin.html` | Private admin page: review queue, import sweep finds, feature/unpublish listings, copy newsletter emails |
 | `css/site.css` | Shared styles (pastel-blue design, light and dark) |
 | `js/config.js` | Your Supabase URL and anon key |
 | `js/data.js` | Database client and row mapping shared by both pages |
 | `lights.html` + `js/lights.js` | Christmas Lights Map: glowing map pins, "Lit" votes, driving-tour builder, add-a-display and owner-removal forms |
+| `supabase/upgrade-2026-12.sql` | Photo columns and the `user_saves` table for signed-in saves (run before merging the Dec 2026 UX update) |
 | `supabase/lights.sql` | Tables for light displays and votes, plus the 18 seeded 2026 displays |
-| `js/trucks.js` | Food truck tab: map with truck icons, stops list, regular spots, owner form |
-| `data/trucks.json` | Food truck spots and scheduled stops, refreshed weekly by a scheduled task |
+| `data/trucks.json` | Food truck data (paused: the Trucks tab is off; restore `js/trucks.js` from git history to bring it back) |
 | `data/sweep.json` | New events found by the twice-a-month scheduled task; imported from the admin page |
 | `supabase/schema.sql` | Tables, security rules and nightly cleanup |
 | `supabase/trucks.sql` | Table for stops posted by truck owners, plus nightly cleanup |
 | `supabase/seed.sql` | The 77 listings moved over from the preview |
+| `og.png`, `og-lights.png`, `apple-touch-icon.png` | Link preview images for Facebook/iMessage and the home-screen icon |
 | `CNAME` | Tells GitHub Pages to serve firstcoastfamilies.com |
 
 ## One-time setup
@@ -45,9 +46,7 @@ Live at https://firstcoastfamilies.com (GitHub Pages + Supabase).
 
 ## Food trucks
 
-- Every Thursday morning a scheduled task checks public sources (tourism and city calendars, markets, food truck parks, rallies, truck websites) and rewrites `data/trucks.json`. It publishes straight to the site, no review step.
-- Most trucks only post on Facebook and Instagram, which can't be read automatically, so truck owners can post their own stops with the "Run a food truck?" form. Those land in the admin review queue; approving one looks up the address and pins it on the map.
-- The map uses OpenStreetMap tiles, which are free for light use. If traffic grows a lot, switch to a hosted tile plan (for example MapTiler or Stadia Maps) in `js/trucks.js`.
+Paused for now. The tab, map and form are removed from the site. `data/trucks.json`, `supabase/trucks.sql` and the admin approval code are left in place, and `js/trucks.js` is in git history.
 
 ## Christmas Lights Map
 
@@ -59,3 +58,9 @@ Live at https://firstcoastfamilies.com (GitHub Pages + Supabase).
 - "Is this your home?" requests also land in the queue. Approving a removal deletes the display.
 - **Make featured** on the admin page gives a display a gold ring and puts it at the top of the list: that's the spot to sell to light installers and sponsors.
 - Displays disappear a week after their last night. The homepage banner shows Nov 10 to Jan 18.
+
+## Photos, locations and sign-in (Dec 2026)
+
+- **Photos:** admin → Live listings (or Christmas lights) → **Add photo**, paste an https link to the venue's own photo or one you took. Cards without a photo show category art.
+- **Locations:** admin → **Needs a location** lists upcoming listings with no real address. Type it and tap Save; approving a submission also looks up its address now.
+- **Sign-in:** the Saved tab offers an emailed sign-in link so saves sync across devices. Supabase's built-in email only reaches your own team's addresses, so set up custom SMTP (Authentication → Emails → SMTP settings; Resend's free plan works) before families can sign in.
