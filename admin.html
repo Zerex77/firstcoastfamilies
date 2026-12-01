@@ -407,14 +407,24 @@ $("#qlist").addEventListener("click",async e=>{
   if(error){alertRow(b,"Couldn't update: "+error.message);return}
   PENDING=PENDING.filter(p=>p.id!==id);renderPending();if(approve)loadLive();
 });
+function censusJsonp(addr){
+  // U.S. Census address lookup through a script tag (it doesn't allow normal cross-site requests)
+  return new Promise(res=>{const cb="fcfgeo"+Math.random().toString(36).slice(2),sc=document.createElement("script");
+    const done=v=>{delete window[cb];sc.remove();res(v)};const t=setTimeout(()=>done(null),9000);
+    window[cb]=d=>{clearTimeout(t);try{const m=d.result.addressMatches[0];done(m?[m.coordinates.y,m.coordinates.x]:null)}catch(e){done(null)}};
+    sc.onerror=()=>{clearTimeout(t);done(null)};
+    sc.src="https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=jsonp&callback="+cb+"&address="+encodeURIComponent(addr);
+    document.head.appendChild(sc)});
+}
 async function geocode(address){
   if(!address)return null;
-  try{
-    const q=/\bFL\b|Florida/i.test(address)?address:address+", FL";
-    const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q="+encodeURIComponent(q),{headers:{"Accept":"application/json"}});
-    const g=r.ok?await r.json():[];
-    if(g[0]&&Math.abs(+g[0].lat-30.2)<1.2&&Math.abs(+g[0].lon+81.5)<1.2)return [+g[0].lat,+g[0].lon];
-  }catch(err){}
+  const inArea=g=>g&&Math.abs(g[0]-30.2)<1.2&&Math.abs(g[1]+81.5)<1.2;
+  const a=address.replace(/^[^0-9,]*[A-Za-z][^0-9,]*,\s*(?=\d)/,""), q=/\bFL\b|Florida/i.test(a)?a:a+", FL";
+  const osm=async x=>{try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q="+encodeURIComponent(x),{headers:{"Accept":"application/json"}});const g=r.ok?await r.json():[];return g[0]?[+g[0].lat,+g[0].lon]:null}catch(err){return null}};
+  let g=null;
+  if(/^\d/.test(q)){g=await censusJsonp(q);if(inArea(g))return g}
+  g=await osm(q);if(inArea(g))return g;
+  if(/^\d+\s/.test(q)){await new Promise(r=>setTimeout(r,1100));g=await osm(q.replace(/^\d+\s+/,""));if(inArea(g))return g}  // street only: close enough to find the house
   return null;
 }
 function alertRow(b,text){const q=b.closest(".qitem");q.querySelectorAll("button").forEach(x=>x.disabled=false);let m=q.querySelector(".err");if(!m){m=document.createElement("p");m.className="err";q.firstElementChild.appendChild(m)}m.textContent=text}
@@ -596,7 +606,7 @@ $("#pinBtn").addEventListener("click",async()=>{
   // Server-side lookup first (U.S. Census addresses, then OpenStreetMap); browser lookup is the fallback.
   msg.className="note";msg.textContent=`Looking up ${todo.length} ${todo.length===1?"address":"addresses"}… (about a minute)`;
   const rpc=await sb.rpc("fcf_pin_lights");
-  if(!rpc.error&&rpc.data){
+  if(!rpc.error&&rpc.data&&rpc.data.pinned>0){
     await loadLights();btn.disabled=false;const m=rpc.data.missing||[];
     msg.className=m.length?"err":"ok";msg.textContent=`Pinned ${rpc.data.pinned}.`+(m.length?` Couldn't find: ${m.join(", ")}. Fix the address in Supabase (Table editor → light_displays) or remove it.`:" Every display is on the map.");
     return;
