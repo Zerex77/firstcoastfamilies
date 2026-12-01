@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/site.css?v=20261201c">
+<link rel="stylesheet" href="css/site.css?v=20261201d">
 </head>
 <body>
 
@@ -273,9 +273,9 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="js/config.js?v=20261201c"></script>
-<script src="js/data.js?v=20261201c"></script>
-<script src="js/track.js?v=20261201c"></script>
+<script src="js/config.js?v=20261201d"></script>
+<script src="js/data.js?v=20261201d"></script>
+<script src="js/track.js?v=20261201d"></script>
 <script>
 const AREAS={
   jax:{n:"Jacksonville",c:[30.33,-81.66]}, beaches:{n:"Jax Beaches & Fort George",c:[30.33,-81.41]},
@@ -419,7 +419,7 @@ function placeType(x){
 }
 function adCard(){return `<div class="card sticker ad" role="complementary" aria-label="Advertise with First Coast Families"><span class="label">For local businesses</span><h3>Run a camp, class or birthday venue?</h3><p>Get in front of parents planning their weekends across Northeast Florida.</p><a class="btn ghost" href="#advertise" style="align-self:flex-start">Ask about advertising</a></div>`}
 const hasPlace=x=>(x.venue&&!/to confirm/i.test(x.venue))||(x.kind==="place"&&typeof x.lat==="number");
-const dirUrl=x=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.venue&&!/to confirm/i.test(x.venue)?x.venue+(/,\s*FL\b/i.test(x.venue)?"":", FL"):x.lat+","+x.lng);
+const dirUrl=x=>FCF.dirUrl(x.venue&&!/to confirm/i.test(x.venue)?x.venue+(/,\s*FL\b/i.test(x.venue)?"":", FL"):x.lat+","+x.lng);
 function icsFor(x){
   const s=parse(x.start),e=parse(x.end)||s,d8=d=>iso(d).replace(/-/g,"");
   const m=/(\d{1,2})(?::(\d\d))?\s*(am|pm)/i.exec(x.time||"");

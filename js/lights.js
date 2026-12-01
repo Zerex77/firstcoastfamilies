@@ -121,7 +121,7 @@
   const originPt = () => S.origin === "me" && S.me ? S.me : (TOWNS[S.origin] ? TOWNS[S.origin].c : null);
   const votes = x => S.counts[x.id] || 0;
   const dest = x => x.address ? x.address : hasPt(x) ? x.lat + "," + x.lng : x.name;
-  const directions = x => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(dest(x));
+  const directions = x => FCF.dirUrl(dest(x));
 
   function visible() {
     const o = originPt(), t = todayIso();
@@ -353,6 +353,9 @@
     $("#trayTitle").textContent = `Your tour · ${n} ${n === 1 ? "stop" : "stops"}`;
     $("#trayNote").textContent = mi > 0.5 ? `About ${Math.round(mi * 1.3)} driving miles, in the best order` : "We'll put the stops in the best order";
     $("#tourView").textContent = S.showRoute ? "Hide route" : "Show route";
+    const a = FCF.useApple();
+    $("#mapApp").hidden = !FCF.isApple();
+    $("#mapApp").innerHTML = `Opens in ${a ? "Apple Maps" : "Google Maps"} · <u>use ${a ? "Google Maps" : "Apple Maps"}</u>`;
   }
   let flashT = null;
   function flashTray(text) {
@@ -362,10 +365,7 @@
   function mapsLink() {
     const list = orderedTour(); if (!list.length) return "";
     const last = list[list.length - 1], mids = list.slice(0, -1);
-    let u = "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(dest(last));
-    if (S.origin !== "me" && TOWNS[S.origin]) u += "&origin=" + encodeURIComponent(TOWNS[S.origin].c.join(","));
-    if (mids.length) u += "&waypoints=" + encodeURIComponent(mids.map(dest).join("|"));
-    return u;
+    return FCF.dirUrl(dest(last), { source: S.origin !== "me" && TOWNS[S.origin] ? TOWNS[S.origin].c.join(",") : null, waypoints: mids.map(dest) });
   }
   async function share(url, title, text) {
     if (navigator.share) { try { await navigator.share({ title, text, url }); return true; } catch (e) { if (e && e.name === "AbortError") return true; } }
@@ -399,6 +399,7 @@
   });
   $("#tourView").addEventListener("click", () => { S.showRoute = !S.showRoute; render(); if (S.showRoute) $("#lightMap").scrollIntoView({ behavior: "smooth", block: "center" }); });
   $("#tourGo").addEventListener("click", () => { const u = mapsLink(); if (u) { (window.FCF_track||function(){})("tour", S.tour.length + " stops"); window.open(u, "_blank", "noopener"); } });
+  $("#mapApp").addEventListener("click", () => { FCF.setMapApp(FCF.useApple() ? "google" : "apple"); render(); });
   $("#tourClear").addEventListener("click", () => { S.tour = []; S.showRoute = false; store.set("fcf-lights-tour", S.tour); render(); });
   $("#tourShare").addEventListener("click", async () => {
     const url = location.origin + location.pathname + "#tour=" + S.tour.join(",");

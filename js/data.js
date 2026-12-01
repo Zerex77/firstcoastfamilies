@@ -72,6 +72,26 @@
     return null;
   }
 
-  window.FCF = { ready, client, fromRow, toRow, setSettings, ticketUrl, affiliatize, settings: () => SET };
+  // Directions: Apple Maps on iPhone/iPad/Mac (unified Maps URLs, iOS 18.4+), Google Maps elsewhere.
+  // A person can switch; the choice is kept on their device.
+  const isApple = () => /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  let mapApp = null; try { mapApp = localStorage.getItem("fcf-map-app"); } catch (e) { }
+  const useApple = () => isApple() && mapApp !== "google";
+  function setMapApp(v) { mapApp = v; try { localStorage.setItem("fcf-map-app", v); } catch (e) { } }
+  function dirUrl(dest, opt) {
+    opt = opt || {}; const way = opt.waypoints || [], enc = encodeURIComponent;
+    if (useApple()) {
+      let u = "https://maps.apple.com/directions?destination=" + enc(dest) + "&mode=driving";
+      if (opt.source) u += "&source=" + enc(opt.source);
+      way.forEach(w => { u += "&waypoint=" + enc(w); });
+      return u;
+    }
+    let u = "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + enc(dest);
+    if (opt.source) u += "&origin=" + enc(opt.source);
+    if (way.length) u += "&waypoints=" + enc(way.join("|"));
+    return u;
+  }
+
+  window.FCF = { ready, client, fromRow, toRow, setSettings, ticketUrl, affiliatize, settings: () => SET, dirUrl, useApple, setMapApp, isApple };
   window.slug = slug;
 })();
