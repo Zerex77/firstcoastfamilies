@@ -83,6 +83,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
           <button class="btn ghost small" type="button" data-k="place" aria-pressed="false">Places</button>
         </div>
       </div>
+      <div class="row"><button class="btn small" type="button" id="photoBtn">Find photos</button><span class="note" id="photoMsg">Pulls each venue's own share photo from its website for listings that don't have one. Skips concerts so performer photos don't end up on cards.</span></div>
       <input type="text" id="lsearch" placeholder="Search by name" aria-label="Search live listings">
       <div class="live" id="live"></div>
     </section>
@@ -256,6 +257,35 @@ function renderLive(){
     :`<p class="note">No listings match.</p>`;
 }
 $("#lsearch").addEventListener("input",renderLive);
+// Look up a page's share photo (og:image). Microlink's free API allows about 50 lookups a day without a key.
+async function sharePhoto(url){
+  try{
+    const r=await fetch("https://api.microlink.io/?url="+encodeURIComponent(url));
+    if(!r.ok)return {err:r.status===429?"limit":"fail"};
+    const j=await r.json();const u=j&&j.data&&j.data.image&&j.data.image.url;
+    if(u&&/^https:\/\//i.test(u)&&!/\.svg(\?|$)|logo|icon|favicon/i.test(u))return {url:u};
+    return {};
+  }catch(e){return {err:"fail"}}
+}
+$("#photoBtn").addEventListener("click",async()=>{
+  const btn=$("#photoBtn"),msg=$("#photoMsg");
+  const todo=LIVE.filter(r=>!r.image_url&&r.url&&r.kind!=="concert"&&(r.kind==="place"||(r.end_date||r.start_date)>=todayIso()));
+  const ltodo=(typeof LIGHTS!=="undefined"?LIGHTS:[]).filter(r=>!r.image_url&&r.url&&r.kind!=="house");
+  if(!todo.length&&!ltodo.length){msg.className="ok";msg.textContent="Every listing with a website already has a photo.";return}
+  btn.disabled=true;let ok=0,none=0,stop="";
+  const all=[...todo.map(r=>["listings",r]),...ltodo.map(r=>["light_displays",r])];
+  for(let i=0;i<all.length;i++){
+    const [table,r]=all[i];msg.className="note";msg.textContent=`Looking ${i+1} of ${all.length}: ${r.name}…`;
+    const res=await sharePhoto(r.url);
+    if(res.err==="limit"){stop="Hit today's free lookup limit. Tap Find photos again tomorrow to finish.";break}
+    if(res.url){const {error}=await sb.from(table).update({image_url:res.url}).eq("id",r.id);
+      if(error){stop="Couldn't save photos: "+error.message+(/image_url/.test(error.message)?" (run supabase/upgrade-2026-12.sql first)":"");break}
+      r.image_url=res.url;ok++}else none++;
+    await new Promise(res=>setTimeout(res,700));
+  }
+  btn.disabled=false;renderLive();if(typeof renderLights==="function")renderLights();
+  msg.className=stop?"err":"ok";msg.textContent=`Added ${ok} photo${ok===1?"":"s"}.`+(none?` ${none} had no usable photo; use Add photo on those.`:"")+(stop?" "+stop:"");
+});
 const needsLoc=r=>(r.kind==="place"||(r.end_date||r.start_date)>=todayIso())&&(!r.venue||/to confirm/i.test(r.venue)||typeof r.lat!=="number");
 function renderLoc(){
   const rows=LIVE.filter(needsLoc);
