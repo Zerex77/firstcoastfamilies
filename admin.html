@@ -117,6 +117,11 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
       <h2 id="todoh">To do</h2>
       <div class="todo" id="todo"></div>
     </section>
+    <section class="sticker box" aria-labelledby="aph">
+      <div class="sectionhead"><h2 id="aph">Autopilot</h2><button class="btn ghost small" type="button" id="apRun">Run now</button></div>
+      <p class="note" id="apMsg">New events are researched on Mondays and Thursdays. The site imports them at 6:40 am and 6:40 pm, marks cancellations, pins addresses and clears past events. Everything it does shows here.</p>
+      <div class="live" id="apLog"><p class="note">Loading…</p></div>
+    </section>
     <section class="sticker box" aria-labelledby="glh">
       <div class="sectionhead"><h2 id="glh">Last 7 days</h2><button type="button" class="btn ghost small" data-jump="traffic">Full traffic report</button></div>
       <div class="kpis" id="miniKpis"><p class="note">Loading…</p></div>
@@ -150,7 +155,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
           <button class="btn ghost small" type="button" data-k="place" aria-pressed="false">Places</button>
         </div>
       </div>
-      <div class="row"><button class="btn small" type="button" id="photoBtn">Find photos</button><span class="note" id="photoMsg">Pulls each venue's own share photo from its website for listings that don't have one. Skips concerts so performer photos don't end up on cards.</span></div>
+      <div class="row"><button class="btn small" type="button" id="photoBtn">Find photos</button><span class="note" id="photoMsg">Finds a photo for every current listing that doesn't have a good one: Wikipedia first for parks and landmarks (credited on the card), then the venue's own website. Skips concerts and private homes.</span></div>
       <input type="text" id="lsearch" placeholder="Search by name" aria-label="Search live listings">
       <div class="live" id="live"></div>
     </section>
@@ -210,7 +215,7 @@ async function start(){
   if(!isAdmin){$("#adminSql").textContent=`insert into public.admins (user_id) values ('${session.user.id}');`;show("notAdmin");return}
   show("panel");
   setTab(localStorage.getItem("fcf-admin-tab")||"overview");
-  await Promise.all([loadPending(),loadLive(),loadNews(),loadInquiries(),loadLights(),loadTraffic(7,true)]);
+  await Promise.all([loadPending(),loadLive(),loadNews(),loadInquiries(),loadLights(),loadTraffic(7,true),loadAutopilot()]);
   renderTodo();
 }
 
@@ -249,6 +254,26 @@ function renderTodo(){
   $("#todo").innerHTML=items.map(([n,label,tab,focus])=>`<button type="button" class="${n?"":"done"}" data-jump="${tab}" data-focus="${focus}"><span>${n?"":"✓ "}${n?label.charAt(0).toUpperCase()+label.slice(1):"No "+label.replace(/^(new |current )/,"")}</span><b>${n||""}</b></button>`).join("");
   $("#bdgReview").textContent=PENDING.length||"";$("#bdgAds").textContent=INQ.filter(i=>!i.handled).length||"";
 }
+
+/* ---------- autopilot ---------- */
+const AP_LABEL={run:"Ran",added:"Added",updated:"Updated",queued:"Sent to review",cancelled:"Marked canceled",pinned:"Pinned on map",removed:"Cleared",error:"Problem"};
+async function loadAutopilot(){
+  const {data,error}=await sb.from("autopilot_log").select("*").order("at",{ascending:false}).limit(40);
+  if(error){$("#apLog").innerHTML=`<p class="note">Autopilot isn't set up yet. Run <code>supabase/autopilot.sql</code> in the Supabase SQL editor.</p>`;return}
+  const last=data.find(r=>r.action==="run");
+  $("#apMsg").textContent=last?`Last run ${new Date(last.at).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}: ${last.detail}.`:"No runs yet. Tap Run now to try it.";
+  const rows=data.filter(r=>r.action!=="run").slice(0,25);
+  $("#apLog").innerHTML=rows.length?rows.map(r=>`<div class="lrow"><div><b>${esc(AP_LABEL[r.action]||r.action)}${r.name?": "+esc(r.name):""}</b><span class="note">${esc(new Date(r.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}))}${r.detail?" · "+esc(r.detail):""}</span></div></div>`).join(""):`<p class="note">Nothing to report yet.</p>`;
+  const err=data.find(r=>r.action==="error"&&Date.now()-new Date(r.at)<2*864e5);
+  if(err){$("#apMsg").className="err";$("#apMsg").textContent="Autopilot hit a problem: "+err.detail}
+}
+$("#apRun").addEventListener("click",async()=>{
+  const b=$("#apRun");b.disabled=true;b.textContent="Running…";
+  const {data,error}=await sb.rpc("fcf_autopilot");
+  b.disabled=false;b.textContent="Run now";
+  if(error){$("#apMsg").className="err";$("#apMsg").textContent="Couldn't run: "+error.message;return}
+  $("#apMsg").className="ok";await Promise.all([loadAutopilot(),loadPending(),loadLive()]);renderTodo();
+});
 
 /* ---------- traffic ---------- */
 let RANGE=30,TRAFFIC_LOADED=false;
@@ -431,24 +456,44 @@ async function sharePhoto(url){
     return {};
   }catch(e){return {err:"fail"}}
 }
+// Wikipedia photo for a named place, only if the article is located in Northeast Florida. Free to use with credit; no daily limit.
+async function wikiPhoto(name){
+  try{
+    const q=name.replace(/\s[–—-]\s.*$/,"").replace(/&/g,"and").trim();
+    const u="https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3&prop=pageimages|coordinates&piprop=thumbnail|name&pithumbsize=960&gsrsearch="+encodeURIComponent(q+" Florida");
+    const r=await fetch(u);if(!r.ok)return null;const j=await r.json();
+    const pages=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index);
+    for(const pg of pages){
+      const c=pg.coordinates&&pg.coordinates[0];
+      if(!pg.thumbnail||!c||Math.abs(c.lat-30.2)>1.2||Math.abs(c.lon+81.5)>1.2)continue;
+      if(/\.svg|map|logo|seal|flag|locator/i.test(pg.pageimage||""))continue;
+      return pg.thumbnail.source+"#wm="+encodeURIComponent(pg.pageimage);
+    }
+  }catch(e){}
+  return null;
+}
+const weakPhoto=u=>!u||/\.png(\?|#|$)/i.test(u); // PNGs are usually cut-outs or graphics
 $("#photoBtn").addEventListener("click",async()=>{
-  const btn=$("#photoBtn"),msg=$("#photoMsg");
-  const todo=LIVE.filter(r=>!r.image_url&&r.url&&r.kind!=="concert"&&(r.kind==="place"||(r.end_date||r.start_date)>=todayIso()));
-  const ltodo=(typeof LIGHTS!=="undefined"?LIGHTS:[]).filter(r=>!r.image_url&&r.url&&r.kind!=="house");
-  if(!todo.length&&!ltodo.length){msg.className="ok";msg.textContent="Every listing with a website already has a photo.";return}
-  btn.disabled=true;let ok=0,none=0,stop="";
+  const btn=$("#photoBtn"),msg=$("#photoMsg"),t=todayIso();
+  const todo=LIVE.filter(r=>weakPhoto(r.image_url)&&r.kind!=="concert"&&(r.kind==="place"||(r.end_date||r.start_date)>=t));
+  const ltodo=(typeof LIGHTS!=="undefined"?LIGHTS:[]).filter(r=>weakPhoto(r.image_url)&&r.kind!=="house"&&r.kind!=="street");
+  if(!todo.length&&!ltodo.length){msg.className="ok";msg.textContent="Every current listing already has a photo.";return}
+  btn.disabled=true;let ok=0,none=[],microOff=false;
   const all=[...todo.map(r=>["listings",r]),...ltodo.map(r=>["light_displays",r])];
   for(let i=0;i<all.length;i++){
     const [table,r]=all[i];msg.className="note";msg.textContent=`Looking ${i+1} of ${all.length}: ${r.name}…`;
-    const res=await sharePhoto(r.url);
-    if(res.err==="limit"){stop="Hit today's free lookup limit. Tap Find photos again tomorrow to finish.";break}
-    if(res.url){const {error}=await sb.from(table).update({image_url:res.url}).eq("id",r.id);
-      if(error){stop="Couldn't save photos: "+error.message+(/image_url/.test(error.message)?" (run supabase/upgrade-2026-12.sql first)":"");break}
-      r.image_url=res.url;ok++}else none++;
-    await new Promise(res=>setTimeout(res,700));
+    let img=null;
+    const placeLike=table==="light_displays"||r.kind==="place";
+    if(placeLike)img=await wikiPhoto(r.name);
+    if(!img&&!r.image_url&&r.url&&!microOff){const res=await sharePhoto(r.url);if(res.err==="limit")microOff=true;else if(res.url&&!/\.png(\?|$)/i.test(res.url))img=res.url}
+    if(!img&&!placeLike&&r.venue&&!/to confirm/i.test(r.venue))img=await wikiPhoto(r.venue.split(",")[0]);
+    if(img){const {error}=await sb.from(table).update({image_url:img}).eq("id",r.id);
+      if(error){msg.className="err";msg.textContent="Couldn't save photos: "+error.message;btn.disabled=false;return}
+      r.image_url=img;ok++}else if(!r.image_url)none.push(r.name);
+    await new Promise(res=>setTimeout(res,300));
   }
-  btn.disabled=false;renderLive();if(typeof renderLights==="function")renderLights();
-  msg.className=stop?"err":"ok";msg.textContent=`Added ${ok} photo${ok===1?"":"s"}.`+(none?` ${none} had no usable photo; use Add photo on those.`:"")+(stop?" "+stop:"");
+  btn.disabled=false;renderLive();if(typeof renderLights==="function")renderLights();renderTodo();
+  msg.className="ok";msg.textContent=`Added or upgraded ${ok} photo${ok===1?"":"s"}.`+(none.length?` Still no photo for ${none.length}: ${none.slice(0,8).join(", ")}${none.length>8?"…":""}. Use Add photo on those.`:"")+(microOff?" (Website lookups hit today's limit; Wikipedia kept going.)":"");
 });
 const needsLoc=r=>(r.kind==="place"||(r.end_date||r.start_date)>=todayIso())&&(!r.venue||/to confirm/i.test(r.venue)||typeof r.lat!=="number");
 function renderLoc(){
