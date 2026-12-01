@@ -13,6 +13,7 @@ Live at https://firstcoastfamilies.com (GitHub Pages + Supabase).
 | `js/config.js` | Your Supabase URL and anon key |
 | `js/data.js` | Database client and row mapping shared by both pages |
 | `lights.html` + `js/lights.js` | Christmas Lights Map: glowing map pins, "Lit" votes, driving-tour builder, add-a-display and owner-removal forms |
+| `supabase/upgrade-2026-12.sql` | Photo columns and the `user_saves` table for signed-in saves (run before merging the Dec 2026 UX update) |
 | `supabase/lights.sql` | Tables for light displays and votes, plus the 18 seeded 2026 displays |
 | `data/trucks.json` | Food truck data (paused: the Trucks tab is off; restore `js/trucks.js` from git history to bring it back) |
 | `data/sweep.json` | New events found by the twice-a-month scheduled task; imported from the admin page |
@@ -57,3 +58,9 @@ Paused for now. The tab, map and form are removed from the site. `data/trucks.js
 - "Is this your home?" requests also land in the queue. Approving a removal deletes the display.
 - **Make featured** on the admin page gives a display a gold ring and puts it at the top of the list: that's the spot to sell to light installers and sponsors.
 - Displays disappear a week after their last night. The homepage banner shows Nov 10 to Jan 18.
+
+## Photos, locations and sign-in (Dec 2026)
+
+- **Photos:** admin → Live listings (or Christmas lights) → **Add photo**, paste an https link to the venue's own photo or one you took. Cards without a photo show category art.
+- **Locations:** admin → **Needs a location** lists upcoming listings with no real address. Type it and tap Save; approving a submission also looks up its address now.
+- **Sign-in:** the Saved tab offers an emailed sign-in link so saves sync across devices. Supabase's built-in email only reaches your own team's addresses, so set up custom SMTP (Authentication → Emails → SMTP settings; Resend's free plan works) before families can sign in.

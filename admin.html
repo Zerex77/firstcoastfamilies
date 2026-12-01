@@ -87,6 +87,12 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
       <div class="live" id="live"></div>
     </section>
 
+    <section class="sticker box" aria-labelledby="loch">
+      <div class="sectionhead"><h2 id="loch">Needs a location</h2><button class="btn small" type="button" id="locAll">Pin all I can</button></div>
+      <p class="note" id="locMsg">Listings with no real address can't show Directions or accurate distances. Type the address and tap Save.</p>
+      <div class="live" id="loclist"></div>
+    </section>
+
     <section class="sticker box" aria-labelledby="xh">
       <div class="sectionhead"><h2 id="xh">Christmas lights</h2><div class="row"><a href="lights.html">Open map</a><button class="btn small" type="button" id="pinBtn">Pin missing locations</button></div></div>
       <p class="note" id="pinMsg">Displays without a map pin get one from their address. Run this after loading supabase/lights.sql.</p>
@@ -191,7 +197,8 @@ $("#qlist").addEventListener("click",async e=>{
     const {error}=await sb.from("truck_stops").insert({truck:x.truck,cuisine:x.cuisine||null,date:x.date,time_text:x.time||null,venue:x.venue||null,address:x.address||null,area:x.area||null,lat,lng,url:/^https?:\/\//i.test(x.url||"")?x.url:null,description:x.desc||null});
     if(error){alertRow(b,"Couldn't publish: "+error.message+(/truck_stops/.test(error.message)?" (run supabase/trucks.sql first)":""));return}
   }else if(approve){
-    const x=s.item||{}, lid=s.sweep_key||x.id||slug(x.name);
+    const x={...(s.item||{})}, lid=s.sweep_key||x.id||slug(x.name);
+    if(x.venue&&!/to confirm/i.test(x.venue)){const g=await geocode(x.venue);if(g){x.lat=g[0];x.lng=g[1]}}
     const {error}=await sb.from("listings").upsert(FCF.toRow({...x,source:s.source},lid));
     if(error){alertRow(b,"Couldn't publish: "+error.message);return}
   }
@@ -235,7 +242,7 @@ $("#importBtn").addEventListener("click",async()=>{
 async function loadLive(){
   const {data,error}=await sb.from("listings").select("*").order("start_date",{nullsFirst:false}).limit(2000);
   if(error){$("#live").innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
-  LIVE=data;$("#stLive").textContent=LIVE.length;
+  LIVE=data;$("#stLive").textContent=LIVE.length;renderLoc();
   $("#stUpcoming").textContent=LIVE.filter(r=>r.kind!=="place"&&(r.end_date||r.start_date)>=todayIso()).length;
   renderLive();
 }
@@ -244,13 +251,47 @@ function renderLive(){
   const rows=LIVE.filter(r=>(lkind==="all"||(lkind==="place"?r.kind==="place":r.kind!=="place"))&&(!q||r.name.toLowerCase().includes(q)));
   $("#live").innerHTML=rows.length?rows.slice(0,200).map(r=>`<div class="lrow"><div><b>${r.sponsored?"★ ":""}${esc(r.name)}</b>
       <span class="note">${esc(r.kind)} · ${esc(r.start_date?r.start_date+(r.end_date?" → "+r.end_date:""):(r.hours||"any day"))}</span></div>
-      <div class="qact"><button class="btn ghost small" type="button" data-feature="${esc(r.id)}">${r.sponsored?"Remove featured":"Make featured"}</button>
+      <div class="qact"><button class="btn ghost small" type="button" data-photo="${esc(r.id)}">${r.image_url?"Change photo":"Add photo"}</button><button class="btn ghost small" type="button" data-feature="${esc(r.id)}">${r.sponsored?"Remove featured":"Make featured"}</button>
       <button class="btn warn small" type="button" data-unpublish="${esc(r.id)}">Unpublish</button></div></div>`).join("")
     :`<p class="note">No listings match.</p>`;
 }
 $("#lsearch").addEventListener("input",renderLive);
+const needsLoc=r=>(r.kind==="place"||(r.end_date||r.start_date)>=todayIso())&&(!r.venue||/to confirm/i.test(r.venue)||typeof r.lat!=="number");
+function renderLoc(){
+  const rows=LIVE.filter(needsLoc);
+  $("#locMsg").textContent=rows.length?`${rows.length} listing${rows.length===1?"":"s"} need an address. Type it and tap Save; we'll find it on the map.`:"Every upcoming listing has an address. Nice.";
+  $("#locAll").hidden=!rows.some(r=>r.venue&&!/to confirm/i.test(r.venue));
+  $("#loclist").innerHTML=rows.slice(0,60).map(r=>`<div class="lrow"><div><b>${esc(r.name)}</b><span class="note">${esc(r.start_date||"place")} · now: ${esc(r.venue||"no address")}</span>
+      <input type="text" data-locin="${esc(r.id)}" value="${esc(r.venue&&!/to confirm/i.test(r.venue)?r.venue:"")}" placeholder="Venue name, street, city" style="width:100%;margin-top:6px"></div>
+      <div class="qact"><button class="btn small" type="button" data-locsave="${esc(r.id)}">Save</button></div></div>`).join("");
+}
+async function saveLoc(id,addr){
+  const g=await geocode(addr);
+  const upd={venue:addr};if(g){upd.lat=g[0];upd.lng=g[1]}
+  const {error}=await sb.from("listings").update(upd).eq("id",id);
+  if(!error){const r=LIVE.find(x=>x.id===id);Object.assign(r,upd)}
+  return {ok:!error&&!!g,error};
+}
+$("#loclist").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-locsave]");if(!b)return;const id=b.dataset.locsave;
+  const addr=document.querySelector(`[data-locin="${CSS.escape(id)}"]`).value.trim();if(!addr){alert("Type an address first.");return}
+  b.disabled=true;b.textContent="Finding…";const r=await saveLoc(id,addr);b.disabled=false;b.textContent="Save";
+  if(r.error){alert("Couldn't save: "+r.error.message);return}
+  if(!r.ok)alert("Saved the address, but the map couldn't find it. Try adding the street and city.");
+  renderLoc();
+});
+$("#locAll").addEventListener("click",async()=>{
+  const btn=$("#locAll"),todo=LIVE.filter(r=>needsLoc(r)&&r.venue&&!/to confirm/i.test(r.venue));btn.disabled=true;let ok=0;
+  for(let i=0;i<todo.length;i++){$("#locMsg").textContent=`Pinning ${i+1} of ${todo.length}…`;const r=await saveLoc(todo[i].id,todo[i].venue);if(r.ok)ok++;await new Promise(res=>setTimeout(res,1100))}
+  btn.disabled=false;renderLoc();$("#locMsg").textContent=`Pinned ${ok} of ${todo.length}. The rest need a clearer address.`;
+});
 $("#lfilter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lkind=b.dataset.k;document.querySelectorAll("#lfilter button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderLive()});
 $("#live").addEventListener("click",async e=>{
+  const ph=e.target.closest("[data-photo]");
+  if(ph){const r=LIVE.find(x=>x.id===ph.dataset.photo);const u=prompt("Paste a photo link (https://…). Use the venue's own photo or one you took. Leave blank to remove.",r.image_url||"");if(u===null)return;
+    const v=u.trim();if(v&&!/^https:\/\//i.test(v)){alert("The link needs to start with https://");return}
+    ph.disabled=true;const {error}=await sb.from("listings").update({image_url:v||null}).eq("id",r.id);ph.disabled=false;
+    if(error){alert("Couldn't save: "+error.message+(/image_url/.test(error.message)?" (run supabase/upgrade-2026-12.sql first)":""));return}r.image_url=v||null;renderLive();return}
   const f=e.target.closest("[data-feature]");
   if(f){const r=LIVE.find(x=>x.id===f.dataset.feature);f.disabled=true;const {error}=await sb.from("listings").update({sponsored:!r.sponsored}).eq("id",r.id);if(!error){r.sponsored=!r.sponsored;renderLive()}else f.disabled=false;return}
   const u=e.target.closest("[data-unpublish]");
@@ -272,10 +313,15 @@ function renderLights(){
   $("#pinMsg").textContent=`${LIGHTS.length} displays live${missing?` · ${missing} still need a map pin`:" · all pinned"}.`;
   $("#xlist").innerHTML=LIGHTS.length?LIGHTS.slice().sort((a,b)=>b.votes-a.votes).map(r=>`<div class="lrow"><div><b>${r.featured?"★ ":""}${esc(r.name)}</b>
       <span class="note">${esc(r.kind)} · ${r.votes} lit · ${typeof r.lat==="number"?"pinned":"no pin"} · ${esc(r.address||"")}</span></div>
-      <div class="qact"><button class="btn ghost small" type="button" data-lfeature="${r.id}">${r.featured?"Remove featured":"Make featured"}</button>
+      <div class="qact"><button class="btn ghost small" type="button" data-lphoto="${r.id}">${r.image_url?"Change photo":"Add photo"}</button><button class="btn ghost small" type="button" data-lfeature="${r.id}">${r.featured?"Remove featured":"Make featured"}</button>
       <button class="btn warn small" type="button" data-lremove="${r.id}">Remove</button></div></div>`).join(""):`<p class="note">No displays yet.</p>`;
 }
 $("#xlist").addEventListener("click",async e=>{
+  const ph=e.target.closest("[data-lphoto]");
+  if(ph){const r=LIGHTS.find(x=>x.id===ph.dataset.lphoto);const u=prompt("Paste a photo link (https://…). Leave blank to remove.",r.image_url||"");if(u===null)return;
+    const v=u.trim();if(v&&!/^https:\/\//i.test(v)){alert("The link needs to start with https://");return}
+    const {error}=await sb.from("light_displays").update({image_url:v||null}).eq("id",r.id);
+    if(error){alert("Couldn't save: "+error.message);return}r.image_url=v||null;renderLights();return}
   const f=e.target.closest("[data-lfeature]");
   if(f){const r=LIGHTS.find(x=>x.id===f.dataset.lfeature);f.disabled=true;const {error}=await sb.from("light_displays").update({featured:!r.featured}).eq("id",r.id);if(!error){r.featured=!r.featured;renderLights()}else f.disabled=false;return}
   const u=e.target.closest("[data-lremove]");

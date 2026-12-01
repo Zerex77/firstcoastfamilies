@@ -163,6 +163,7 @@
   </section>
 
   <section id="listView" hidden aria-label="List of listings">
+    <div class="acct sticker" id="acct" hidden></div>
     <div class="searchrow"><input type="search" id="q" placeholder="Search events and places" aria-label="Search events and places" autocomplete="off" enterkeyhint="search"></div>
     <div class="resbar">
       <h2 id="count">Loading listings…</h2>
@@ -410,39 +411,59 @@ function icsFor(x){
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//First Coast Families//EN","BEGIN:VEVENT","UID:"+x.id+"@firstcoastfamilies.com","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",when,
     "SUMMARY:"+clean(x.name),"LOCATION:"+clean(x.venue),"DESCRIPTION:"+clean((x.desc||"")+(x.url?" "+x.url:"")),"END:VEVENT","END:VCALENDAR"].join("\r\n");
 }
+const ART={
+  holiday:{svg:'<path d="M12 2.5l5 6.5h-3l4 5.5h-3.5l3 5H6.5l3-5H6l4-5.5H7z"/><path d="M12 19.5v2.5"/>'},
+  music:{svg:'<circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="15.5" r="2.8"/><path d="M9.3 17.5V5.5l11-2.5v12.5"/>'},
+  animal:{svg:'<ellipse cx="12" cy="16.5" rx="4.6" ry="3.8"/><circle cx="5.6" cy="11" r="1.9"/><circle cx="18.4" cy="11" r="1.9"/><circle cx="9" cy="6.5" r="1.9"/><circle cx="15" cy="6.5" r="1.9"/>'},
+  beach:{svg:'<path d="M3 20c3-2 5-2 7 0s4 2 6 0 4-2 7 0"/><path d="M13 16V5"/><path d="M13 5c-4 0-7 2-8 5h16c-1-3-4-5-8-5z"/>'},
+  museum:{svg:'<path d="M3 21h18M5 18V10M9.7 18V10M14.3 18V10M19 18V10M4 18h16M2.5 10L12 4l9.5 6z"/>'},
+  book:{svg:'<path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v14h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4z"/><path d="M12 6v14"/>'},
+  theater:{svg:'<path d="M4 4h11v6a5.5 5.5 0 0 1-11 0z"/><path d="M7.5 8h.01M11.5 8h.01M7.5 11.5c1.2 1 2.8 1 4 0"/><path d="M15 9h5v5a5 5 0 0 1-7.5 4.3"/>'},
+  sports:{svg:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c-3 3-3 14 0 17M3.5 12h17M5.5 6.5c4 2 9 2 13 0M5.5 17.5c4-2 9-2 13 0"/>'},
+  fair:{svg:'<circle cx="12" cy="10" r="7"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5L7 15M8 21l4-4 4 4"/>'},
+  park:{svg:'<path d="M12 21v-6"/><path d="M12 15c-4 0-6-2.5-6-5.5S8.5 3 12 3s6 3.5 6 6.5-2 5.5-6 5.5z"/><path d="M9 21h6"/>'},
+  fun:{svg:'<path d="M12 3c3 0 5.5 2.6 5.5 6S15 15 12 16.5C9 15 6.5 12.4 6.5 9S9 3 12 3z"/><path d="M11 16.5h2l-1 1.5z"/><path d="M12 18c0 2-2 2-1.5 4"/>'}
+};
+function artKind(x){
+  const t=((x.tags||[]).join(" ")+" "+x.name+" "+(x.desc||"")).toLowerCase();
+  const R=[[/christmas|holiday|santa|nutcracker|carol|tree lighting|hanukkah|menorah|lights/,"holiday"],[/zoo|animal|farm|alligator|aquarium|gator|petting|wildlife|horse/,"animal"],
+    [/concert|music|band|symphony|jazz|orchestra|choir|sing/,"music"],[/theater|theatre|ballet|musical|puppet|circus|stage|magic show/,"theater"],
+    [/museum|fort|castillo|history|lighthouse|science|planetarium|exhibit/,"museum"],[/library|storytime|story time|book|read/,"book"],
+    [/beach|surf|pier|ocean|splash|water park|pool/,"beach"],[/\brun\b|race|sports|soccer|baseball|football|hockey|skate|bowling|golf|game day/,"sports"],
+    [/festival|fair|market|carnival|parade|food truck|taste/,"fair"],[/park|trail|garden|playground|nature|hike|preserve|arboretum/,"park"]];
+  for(const [re,k] of R)if(re.test(t))return k;
+  return x.kind==="concert"?"music":x.kind==="place"?"park":"fun";
+}
+function mediaHTML(x){
+  const k=artKind(x), img=safeUrl(x.image);
+  const t=today();let d=x.start?parse(x.start):null;const ongoing=d&&d<t;if(d&&d<t)d=t;
+  const badge=x.kind!=="place"&&d?`<span class="dbadge"><b>${ongoing?"Now":d.toLocaleDateString("en-US",{month:"short"})}</b><i>${d.getDate()}</i></span>`:"";
+  return `<div class="cmedia art-${k}" aria-hidden="true">${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<svg class="ico" viewBox="0 0 24 24">${ART[k].svg}</svg>${badge}</div>`;
+}
 function cardHTML(x,opts){
-  opts=opts||{};
   const isSaved=saved.has(x.id), url=safeUrl(x.url), place=x.kind==="place";
-  const facts=[x.priceDetail?["Cost",x.priceDetail]:null,x.hours?["Hours",x.hours]:null,x.tips?["Tip",x.tips]:null].filter(Boolean);
+  const facts=[x.venue&&place?["Where",x.venue]:null,x.priceDetail?["Cost",x.priceDetail]:null,x.hours&&!place?["Hours",x.hours]:null,x.tips?["Tip",x.tips]:null].filter(Boolean);
   const extraTags=[...(x.tags||[])];if(!place&&evening(x)&&!extraTags.includes("Evening"))extraTags.unshift("Evening");
   const areaName=AREAS[areaOf(x)].n;
-  const body=`
-    ${place?(x.sponsored?'<div class="ctop"><span class="spons">★ Featured</span></div>':""):`<div class="ctop"><span class="kind ${esc(x.kind)}">${KIND_LABEL[x.kind]||"Event"}</span><span class="carea">${esc(areaName)}</span>${x.sponsored?'<span class="spons">★ Featured</span>':""}</div>`}
-    <h3>${esc(x.name)}</h3>
-    ${!place?`<div class="when">${esc(whenText(x))}</div>`:(x.hours?`<div class="venue">${esc(x.hours)}</div>`:"")}
-    ${x.venue&&!place?`<div class="venue">${esc(x.venue)}</div>`:""}
-    <div class="agenote">${esc(ageText(x))}</div>
-    <p>${esc(x.desc)}</p>
-    <div class="meta">${x.io==="in"?'<span class="tag">Indoors</span>':""}${extraTags.map(tg=>`<span class="tag">${esc(tg)}</span>`).join("")}</div>
-    ${facts.length?`<details class="kbyg"><summary>Know before you go</summary><dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl></details>`:""}
-    <div class="cacts">${hasPlace(x)?`<a class="act" href="${esc(dirUrl(x))}" target="_blank" rel="noopener">Directions</a>`:""}${!place&&x.start?`<button type="button" class="act" data-act="cal" data-id="${esc(x.id)}">Add to calendar</button>`:""}<button type="button" class="act" data-act="share" data-id="${esc(x.id)}">Share</button></div>
-    <div class="cfoot"><span class="price${x.price===0?" free":""}">${esc(priceText(x))}</span><span class="dist">${x.mi==null?"":x.mi.toFixed(1)+" mi"}</span>
-      <span class="linky">${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Details</a>`:""}<button class="save" type="button" data-id="${esc(x.id)}" aria-pressed="${isSaved}">${isSaved?"★ Saved":"☆ Save"}</button></span></div>
-    ${isEditor?`<div class="ownerbar"><button class="btn ghost small" type="button" data-feature="${esc(x.id)}">${x.sponsored?"Remove featured":"Make featured"}</button><button class="btn warn small" type="button" data-unpublish="${esc(x.id)}">Unpublish</button></div>`:""}`;
-  if(place){
-    const pt=placeType(x);
-    return `<article class="card sticker place${x.sponsored?" sponsored":""}">
-      <div class="pband ${pt}"><span class="picon"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="${PICON[pt]}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="parea">${esc(areaName)}</span></div>
-      <div class="cbody">${body}</div></article>`;
-  }
-  if(opts.tile){
-    const t=today();let d=parse(x.start);if(d<t)d=t;
-    const ongoing=parse(x.start)<t;
-    return `<article class="card sticker has-tile${x.sponsored?" sponsored":""}">
-      <div class="datetile ${esc(x.kind)}" aria-hidden="true"><span class="m">${ongoing?"Now":d.toLocaleDateString("en-US",{month:"short"})}</span><span class="d">${d.getDate()}</span><span class="w">${d.toLocaleDateString("en-US",{weekday:"short"})}</span></div>
-      <div class="cbody">${body}</div></article>`;
-  }
-  return `<article class="card sticker${x.sponsored?" sponsored":""}">${body}</article>`;
+  const sub=!place?whenText(x):(x.hours||x.venue||"");
+  return `<article class="card sticker c2${x.sponsored?" sponsored":""}" data-card="${esc(x.id)}">
+    ${mediaHTML(x)}
+    <div class="cbody">
+      <div class="c2top">${place?"":`<span class="kind ${esc(x.kind)}">${KIND_LABEL[x.kind]||"Event"}</span>`}<span class="carea">${esc(areaName)}</span>${x.sponsored?'<span class="spons">★ Featured</span>':""}</div>
+      <h3>${esc(x.name)}</h3>
+      ${sub?`<div class="${place?"venue":"when"} c2sub">${esc(sub)}</div>`:""}
+      <div class="c2meta"><span class="price${x.price===0?" free":""}">${esc(priceText(x))}</span><span>${esc(ageText(x))}</span>${x.io==="in"?"<span>Indoors</span>":""}${x.mi==null?"":`<span class="dist">${x.mi.toFixed(1)} mi</span>`}</div>
+      <p class="c2desc">${esc(x.desc)}</p>
+      <details class="c2more"><summary><span class="sm">Details</span><span class="sl">Show less</span></summary>
+        <p class="c2full">${esc(x.desc)}</p>
+        ${x.venue&&!place?`<div class="venue">${esc(x.venue)}</div>`:""}
+        ${facts.length?`<dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}
+        ${extraTags.length?`<div class="meta">${extraTags.map(tg=>`<span class="tag">${esc(tg)}</span>`).join("")}</div>`:""}
+        <div class="cacts">${hasPlace(x)?`<a class="act" href="${esc(dirUrl(x))}" target="_blank" rel="noopener">Directions</a>`:""}${!place&&x.start?`<button type="button" class="act" data-act="cal" data-id="${esc(x.id)}">Add to calendar</button>`:""}<button type="button" class="act" data-act="share" data-id="${esc(x.id)}">Share</button>${url?`<a class="act" href="${esc(url)}" target="_blank" rel="noopener">Website</a>`:""}</div>
+      </details>
+    </div>
+    <button class="save" type="button" data-id="${esc(x.id)}" aria-pressed="${isSaved}" aria-label="${isSaved?"Remove from saved":"Save"} ${esc(x.name)}">${isSaved?"★":"☆"}</button>
+  </article>`;
 }
 
 /* ---------- list view ---------- */
@@ -452,12 +473,38 @@ function matchesQ(x){
   const hay=norm([x.name,x.venue,x.desc,(x.tags||[]).join(" "),AREAS[areaOf(x)].n].join(" "));
   return norm(state.q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
 }
+let USER=null;
+function renderAcct(){
+  const box=$("#acct");box.hidden=state.view!=="saved"||!sb;
+  if(box.hidden)return;
+  box.innerHTML=USER
+    ?`<div><b>Your saves sync to every device</b><span class="note">Signed in as ${esc(USER.email||"")}</span></div><button type="button" class="btn ghost small" id="signOutBtn">Sign out</button>`
+    :`<div><b>Keep your saves on every device</b><span class="note">We'll email you a one-tap sign-in link. No password.</span></div>
+      <form id="signinForm" class="acctform" novalidate><input type="email" id="signinEmail" placeholder="you@email.com" aria-label="Email for sign-in link" autocomplete="email"><button class="btn small" type="submit">Email me a link</button></form><p class="note" id="signinMsg" aria-live="polite"></p>`;
+}
+async function syncSaves(){
+  if(!sb||!USER)return;
+  const local=[...saved];
+  if(local.length)await sb.from("user_saves").upsert(local.map(id=>({listing_id:id})),{onConflict:"user_id,listing_id",ignoreDuplicates:true});
+  const {data,error}=await sb.from("user_saves").select("listing_id");
+  if(!error&&data){data.forEach(r=>saved.add(r.listing_id));try{localStorage.setItem("fcf-saved",JSON.stringify([...saved]))}catch(e){}update()}
+}
+document.addEventListener("submit",async e=>{
+  if(e.target.id!=="signinForm")return;e.preventDefault();
+  const em=$("#signinEmail").value.trim(),msg=$("#signinMsg"),btn=e.target.querySelector("button");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.className="err";msg.textContent="Enter a full email address.";return}
+  btn.disabled=true;
+  const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname+"#saved"}});
+  btn.disabled=false;
+  msg.className=error?"err":"ok";msg.textContent=error?"Couldn't send the link. Try again in a minute.":"Check your email and tap the link. Your saves will be waiting.";
+});
+document.addEventListener("click",async e=>{if(e.target.id==="signOutBtn"){await sb.auth.signOut();USER=null;renderAcct()}});
 function renderSaved(){
   const rows=withDistance(LISTINGS.filter(x=>saved.has(x.id)&&(x.kind==="place"||notPast(x))&&matchesQ(x)));
   rows.sort((a,b)=>(a.kind==="place")-(b.kind==="place")||String(a.start||"").localeCompare(String(b.start||""))||String(a.name).localeCompare(b.name));
-  $("#listNote").textContent="Saved on this device. Tap ★ Saved again to remove one.";
+  $("#listNote").textContent="Tap ★ on a card to remove it.";
   $("#count").textContent=rows.length?rows.length+" saved":"Nothing saved yet";
-  $("#grid").innerHTML=rows.length?rows.map(x=>cardHTML(x,{tile:x.kind!=="place"})).join(""):`<div class="empty"><h3>Your shortlist lives here</h3><p>Tap <b>☆ Save</b> on any event or place and it'll wait for you here, even after you close the site.</p><p style="margin-top:12px"><button type="button" class="btn small" data-goview="list">Browse events</button></p></div>`;
+  $("#grid").innerHTML=rows.length?rows.map(x=>cardHTML(x,{tile:x.kind!=="place"})).join(""):`<div class="empty"><h3>Your shortlist lives here</h3><p>Tap <b>☆</b> on any event or place and it'll wait for you here, even after you close the site.</p><p style="margin-top:12px"><button type="button" class="btn small" data-goview="list">Browse events</button></p></div>`;
 }
 function renderList(){
   if(state.view==="saved")return renderSaved();
@@ -596,6 +643,7 @@ function render(){
   $("#sort").querySelector('option[value="date"]').hidden=state.view==="places";
   $(".searchrow").hidden=state.view==="saved"&&!saved.size;
   if($("#q").value!==state.q)$("#q").value=state.q;
+  renderAcct();
   if(listMode)renderList();else{renderWeekend();renderCal()}
 }
 function persistFilters(){try{localStorage.setItem("fcf-filters-v2",JSON.stringify({...state,q:"",origin:state.origin==="me"?"any":state.origin,ages:[...state.ages],areas:[...state.areas]}))}catch(e){}}
@@ -684,7 +732,8 @@ async function cardActions(e){
     }
     return true}
   const s=e.target.closest(".save");
-  if(s){const id=s.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem("fcf-saved",JSON.stringify([...saved]))}catch(err){}update();return true}
+  if(s){const id=s.dataset.id,was=saved.has(id);was?saved.delete(id):saved.add(id);
+    if(sb&&USER){(was?sb.from("user_saves").delete().eq("listing_id",id):sb.from("user_saves").insert({listing_id:id})).then(()=>{})}try{localStorage.setItem("fcf-saved",JSON.stringify([...saved]))}catch(err){}update();return true}
   return false;
 }
 $("#grid").addEventListener("click",cardActions);
@@ -757,7 +806,12 @@ async function loadListings(){
       setTimeout(()=>{const p=document.querySelector(".panels");if(p)p.scrollIntoView({block:"start"})},60)}}
 }
 let deepDone=false;
+if(/#saved\b/.test(location.hash))state.view="saved";
 loadListings();
+if(sb){
+  sb.auth.getSession().then(({data})=>{USER=data&&data.session?data.session.user:null;if(USER)syncSaves();renderAcct()});
+  sb.auth.onAuthStateChange((ev,session)=>{const was=USER;USER=session?session.user:null;if(USER&&!was)syncSaves();renderAcct()});
+}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&loaded)loadListings()});
 </script>
 
