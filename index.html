@@ -501,24 +501,26 @@ function cardHTML(x,opts){
   const areaName=AREAS[areaOf(x)].n;
   const photo=photoHTML(x);
   const body=`
-    ${place?(x.sponsored?'<div class="ctop"><span class="spons">★ Featured</span></div>':""):`<div class="ctop"><span class="kind ${esc(x.kind)}">${KIND_LABEL[x.kind]||"Event"}</span><span class="carea">${esc(areaName)}</span>${x.sponsored?'<span class="spons">★ Featured</span>':""}</div>`}
+    ${place?`<div class="ctop pm"><span class="carea">${esc(areaName)}</span>${x.sponsored?'<span class="spons">★ Featured</span>':""}</div>`:`<div class="ctop"><span class="kind ${esc(x.kind)}">${KIND_LABEL[x.kind]||"Event"}</span><span class="carea">${esc(areaName)}</span>${x.sponsored?'<span class="spons">★ Featured</span>':""}</div>`}
     ${x.status?`<div class="xstatus ${x.status==="cancelled"?"cx":"upd"}" role="status">${x.status==="cancelled"?"Canceled":"Updated"}${x.statusNote?": "+esc(x.statusNote):""}</div>`:""}
     <h3>${esc(x.name)}</h3>
     ${!place?`<div class="when">${esc(whenText(x))}</div>`:(x.hours?`<div class="venue">${esc(x.hours)}</div>`:"")}
     ${x.venue&&!place?`<div class="venue">${esc(x.venue)}</div>`:""}
     <div class="agenote">${esc(ageText(x))}</div>
-    <p>${esc(x.desc)}</p>
+    <p class="cdesc">${esc(x.desc)}</p>
+    <div class="cextra">
     <div class="meta">${x.io==="in"?'<span class="tag">Indoors</span>':""}${extraTags.map(tg=>`<span class="tag">${esc(tg)}</span>`).join("")}</div>
     ${facts.length?`<details class="kbyg"><summary>Know before you go</summary><dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl></details>`:""}
     ${(()=>{const h=happeningAt(x);return h.length?`<div class="happening"><div class="hh">Happening here</div>${h.map(({x:e,d})=>`<button type="button" class="hrow" data-open-day="${iso(d)}"><span class="hd">${esc(d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}))}</span><span class="hn">${esc(e.name)}${e.time?` · ${esc(e.time)}`:""}</span></button>`).join("")}</div>`:""})()}
     <div class="cacts">${hasPlace(x)?`<a class="act" href="${esc(dirUrl(x))}" target="_blank" rel="noopener">Directions</a>`:""}${!place&&x.start?`<button type="button" class="act" data-act="cal" data-id="${esc(x.id)}">Add to calendar</button>`:""}<button type="button" class="act" data-act="share" data-id="${esc(x.id)}">Share</button></div>
-    <div class="cfoot"><span class="price${x.price===0?" free":""}">${esc(priceText(x))}</span><span class="dist">${x.mi==null?"":x.mi.toFixed(1)+" mi"}</span>
+    </div>
+    <div class="cfoot"><button type="button" class="morebtn" aria-expanded="false">More</button><span class="price${x.price===0?" free":""}${typeof x.price!=="number"&&url?" nop":""}">${esc(priceText(x))}</span><span class="dist">${x.mi==null?"":x.mi.toFixed(1)+" mi"}</span>
       <span class="linky">${url?`<a class="weblink" href="${esc(url)}" target="_blank" rel="noopener">Website</a>`:""}<button class="save" type="button" data-id="${esc(x.id)}" aria-pressed="${isSaved}">${isSaved?"★ Saved":"☆ Save"}</button></span></div>
     ${isEditor?`<div class="ownerbar"><button class="btn ghost small" type="button" data-feature="${esc(x.id)}">${x.sponsored?"Remove featured":"Make featured"}</button><button class="btn warn small" type="button" data-unpublish="${esc(x.id)}">Unpublish</button></div>`:""}`;
   if(place){
     const pt=placeType(x);
     if(photo)return `<article data-card="${esc(x.id)}" class="card sticker place${x.sponsored?" sponsored":""}">
-      <div class="pphoto">${photo}<span class="parea">${esc(areaName)}</span></div>
+      <div class="pphoto ${pt}"><span class="picon pfall"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="${PICON[pt]}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${photo}<span class="parea">${esc(areaName)}</span></div>
       <div class="cbody">${body}</div></article>`;
     return `<article data-card="${esc(x.id)}" class="card sticker place${x.sponsored?" sponsored":""}">
       <div class="pband ${pt}"><span class="picon"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="${PICON[pt]}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="parea">${esc(areaName)}</span></div>
@@ -639,6 +641,8 @@ $("#wkRow").addEventListener("click",e=>{
 });
 $("#wkAll").addEventListener("click",()=>{state.view="list";state.when="weekend";update();toViewTop()});
 document.addEventListener("click",e=>{
+  const mb=e.target.closest(".morebtn");
+  if(mb){const c=mb.closest(".card");const open=!c.classList.contains("open");c.classList.toggle("open",open);mb.setAttribute("aria-expanded",open);mb.textContent=open?"Less":"More";return}
   const od=e.target.closest("[data-open-day]");
   if(od){const d=parse(od.dataset.openDay);state.view="cal";calY=d.getFullYear();calM=d.getMonth();openDays.clear();openDays.add(od.dataset.openDay);update();setTimeout(()=>{const p=document.querySelector(".panels");if(p)p.scrollIntoView({block:"start",behavior:"smooth"})},60);return}
   const g=e.target.closest("[data-goview]");if(g){state.view=g.dataset.goview;update();toViewTop();return}
