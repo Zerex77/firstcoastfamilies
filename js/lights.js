@@ -120,13 +120,15 @@
   }
 
   /* ---------- map ---------- */
-  let map = null, layer = null, routeLayer = null, youLayer = null;
+  let map = null, layer = null, routeLayer = null, youLayer = null, clusterLayer = null;
+  let pinList = []; // {m, x, stop}
   const markers = {};
   function ensureMap() {
     if (map || !window.L) return;
     map = L.map("lightMap", { scrollWheelZoom: false, tap: true }).setView([30.15, -81.55], 9);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-    layer = L.layerGroup().addTo(map); routeLayer = L.layerGroup().addTo(map); youLayer = L.layerGroup().addTo(map);
+    layer = L.layerGroup().addTo(map); clusterLayer = L.layerGroup().addTo(map); routeLayer = L.layerGroup().addTo(map); youLayer = L.layerGroup().addTo(map);
+    map.on("zoomend", recluster);
     map.on("popupopen", e => {
       const el = e.popup.getElement(); if (!el) return;
       el.querySelectorAll("[data-tour]").forEach(b => b.addEventListener("click", () => { toggleTour(b.dataset.tour); map.closePopup(); }));
@@ -153,11 +155,42 @@
       <span class="v">${esc(x.address || "")}</span>
       <span class="l"><button type="button" data-tour="${esc(x.id)}">${inTour ? "Remove from tour" : "Add to tour"}</button><a href="${esc(directions(x))}" target="_blank" rel="noopener">Directions</a>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">More</a>` : ""}</span></div>`;
   }
+  // Pins closer than this many pixels merge into one numbered bubble; tapping it zooms in to split them.
+  const CLUSTER_PX = 40;
+  function clusterIcon(group) {
+    const cols = [...new Set(group.map(g => (KIND[g.x.kind] || KIND.walk).color))].slice(0, 4);
+    const start = 22 - (cols.length * 8 - 2) / 2, dots = cols.map((c, i) => `<i style="background:${c};left:${start + i * 8}px"></i>`).join("");
+    return L.divIcon({ className: "bulb-cluster", html: `<span class="bc"><b>${group.length}</b>${dots}</span>`, iconSize: [44, 44], iconAnchor: [22, 22] });
+  }
+  function recluster() {
+    if (!map || !clusterLayer || typeof map.latLngToLayerPoint !== "function") return;
+    clusterLayer.clearLayers();
+    const pts = pinList.map(g => ({ ...g, p: map.latLngToLayerPoint(g.m.getLatLng()) }));
+    pts.forEach(g => { if (!layer.hasLayer(g.m)) g.m.addTo(layer); });
+    if (map.getZoom() >= 17) return; // street level: show every pin
+    const used = new Set();
+    pts.forEach((a, i) => {
+      if (used.has(i) || a.stop) return;
+      const group = [a];
+      pts.forEach((b, j) => { if (j > i && !used.has(j) && !b.stop && Math.hypot(a.p.x - b.p.x, a.p.y - b.p.y) < CLUSTER_PX) { group.push(b); used.add(j); } });
+      if (group.length < 2) return;
+      used.add(i);
+      group.forEach(g => layer.removeLayer(g.m));
+      const lat = group.reduce((s, g) => s + g.m.getLatLng().lat, 0) / group.length, lng = group.reduce((s, g) => s + g.m.getLatLng().lng, 0) / group.length;
+      const names = group.slice(0, 4).map(g => g.x.name).join(", ") + (group.length > 4 ? "…" : "");
+      L.marker([lat, lng], { icon: clusterIcon(group), keyboard: true, title: `${group.length} displays: ${names}`, zIndexOffset: 800 })
+        .on("click", () => {
+          const b = L.latLngBounds(group.map(g => g.m.getLatLng()));
+          if (map.getZoom() >= 16 || b.getNorthEast().equals(b.getSouthWest())) map.setView(b.getCenter(), 17); else map.fitBounds(b, { padding: [60, 60], maxZoom: 17 });
+        }).addTo(clusterLayer);
+    });
+  }
   function drawMap(rows) {
     ensureMap();
     if (!map) { $("#lightMap").innerHTML = `<div class="empty"><p>The map couldn't load. The list below has every display.</p></div>`; return; }
-    layer.clearLayers(); routeLayer.clearLayers(); youLayer.clearLayers();
+    layer.clearLayers(); routeLayer.clearLayers(); youLayer.clearLayers(); if (clusterLayer) clusterLayer.clearLayers();
     for (const k in markers) delete markers[k];
+    pinList = [];
     const ordered = S.showRoute ? orderedTour() : [];
     const stopNo = {}; ordered.forEach((x, i) => { stopNo[x.id] = i + 1; });
     const pts = [];
@@ -167,7 +200,7 @@
       if (!hasPt(x)) continue;
       const m = L.marker([x.lat, x.lng], { icon: bulbIcon(x, stopNo[x.id] || (S.tour.includes(x.id) && !S.showRoute ? "★" : 0)), keyboard: true, title: x.name, zIndexOffset: stopNo[x.id] ? 1000 : (x.featured ? 500 : 0) })
         .bindPopup(popupHTML(x), { maxWidth: 270 }).addTo(layer);
-      markers[x.id] = m;
+      markers[x.id] = m; pinList.push({ m, x, stop: !!stopNo[x.id] });
       if (!S.showRoute) pts.push([x.lat, x.lng]);
     }
     const start = originPt();
@@ -182,6 +215,7 @@
       map.invalidateSize();
       if (pts.length > 1) map.fitBounds(pts, { padding: [34, 34], maxZoom: 13 });
       else if (pts.length === 1) map.setView(pts[0], 12);
+      recluster();
     }, 30);
   }
 
@@ -332,7 +366,7 @@
     const m = e.target.closest("[data-showmap]");
     if (m && markers[m.dataset.showmap] && map) {
       $("#lightMap").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-      const mk = markers[m.dataset.showmap]; map.setView(mk.getLatLng(), Math.max(map.getZoom(), 14)); mk.openPopup();
+      const mk = markers[m.dataset.showmap]; map.setView(mk.getLatLng(), Math.max(map.getZoom(), 15), { animate: false }); recluster(); if (!layer.hasLayer(mk)) mk.addTo(layer); mk.openPopup();
     }
   });
   $("#tourView").addEventListener("click", () => { S.showRoute = !S.showRoute; render(); if (S.showRoute) $("#lightMap").scrollIntoView({ behavior: "smooth", block: "center" }); });
