@@ -144,6 +144,7 @@
 </section>
 
 <main class="wrap">
+  <div class="searchrow"><input type="search" id="q" placeholder="Search events, storytimes, places…" aria-label="Search events and places" autocomplete="off" enterkeyhint="search"></div>
   <div class="topicrow" id="topicRow" role="group" aria-label="Quick topics"></div>
   <section id="dayView" class="dayview" aria-labelledby="dayTitle" hidden>
     <div class="daystrip" id="dayStrip" role="tablist" aria-label="Pick a day"></div>
@@ -178,7 +179,6 @@
 
   <section id="listView" hidden aria-label="List of listings">
     <div class="acct sticker" id="acct" hidden></div>
-    <div class="searchrow"><input type="search" id="q" placeholder="Search events and places" aria-label="Search events and places" autocomplete="off" enterkeyhint="search"></div>
     <div class="resbar">
       <h2 id="count">Loading listings…</h2>
       <p class="note" id="listNote">New events are added twice a week. Confirm times with the host before you go.</p>
@@ -579,7 +579,7 @@ document.addEventListener("submit",async e=>{
   btn.disabled=true;
   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname+"#saved"}});
   btn.disabled=false;
-  msg.className=error?"err":"ok";msg.textContent=error?"Couldn't send the link. Try again in a minute.":"Check your email and tap the link. Your saves will be waiting.";
+  msg.className=error?"err":"ok";msg.textContent=error?(/rate|limit|429/i.test(error.message||"")||error.status===429?"Lots of sign-ins right now, so the email didn't send. Try again in an hour. Your saves are kept on this device in the meantime.":"Couldn't send the link. Try again in a minute. Your saves are kept on this device in the meantime."):"Check your email and tap the link. Your saves will be waiting.";
 });
 document.addEventListener("click",async e=>{if(e.target.id==="signOutBtn"){await sb.auth.signOut();USER=null;renderAcct()}});
 function renderSaved(){
@@ -734,7 +734,10 @@ function agendaHTML(d,opt){
     html+=past(k)?`<details class="slot past"><summary><span>${LBL[k][1]}</span> Earlier today · ${bl.reduce((n,b)=>n+b.items.length,0)}</summary><div class="slotbody">${inner}</div></details>`
                  :`<section class="slot"><h3><span aria-hidden="true">${LBL[k][1]}</span> ${LBL[k][0]} <small>${bl.reduce((n,b)=>n+b.items.length,0)}</small></h3><div class="slotbody">${inner}</div></section>`;
   });
-  if(!total)html=`<div class="empty"><h3>Nothing scheduled${state.ages.size||activePills().length?" with these filters":""}</h3><p>Places below are open and good any day.</p></div>`;
+  if(!total){
+    const nexts=[];for(let i=1;i<60&&nexts.length<4;i++){const dd=addDays(d,i);if(dayEvents(dd).some(x=>!isCancelled(x)))nexts.push(dd)}
+    html=`<div class="empty"><h3>Nothing ${state.q?`matching “${esc(state.q)}”`:"scheduled"}${state.ages.size||activePills().length?" with these filters":""} on this day</h3>${nexts.length?`<p>Try ${nexts.map(dd=>`<button type="button" class="linkbtn" data-dayk="${iso(dd)}">${dd.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}</button>`).join(", ")}.</p>`:""}${opt.noPlaces?"":"<p>Places below are open and good any day.</p>"}</div>`;
+  }
   // places open that day
   const ps=opt.noPlaces&&total?[]:withDistance(LISTINGS.filter(x=>x.kind==="place"&&baseFilter(x)&&!closedOn(x,d)));
   ps.sort((a,b)=>(wet?(a.io==="in"?0:1)-(b.io==="in"?0:1):0)||(b.sponsored?1:0)-(a.sponsored?1:0)||(a.mi??999)-(b.mi??999)||(thumbSrc(b)?1:0)-(thumbSrc(a)?1:0));
@@ -744,6 +747,8 @@ function agendaHTML(d,opt){
   return {html,total};
 }
 $("#dayStrip").addEventListener("click",e=>{const b=e.target.closest("[data-dayk]");if(!b)return;DAY=b.dataset.dayk;renderDay();toViewTop()});
+document.addEventListener("click",e=>{const b=e.target.closest("#dayBody [data-dayk], #cal [data-dayk]");if(!b)return;const k=b.dataset.dayk;
+  if(b.closest("#dayBody")){DAY=k;renderDay();toViewTop()}else{const d=parse(k);calY=d.getFullYear();calM=d.getMonth();openDays.clear();openDays.add(k);render();setTimeout(()=>{const p=document.querySelector(".panels");if(p)p.scrollIntoView({block:"start"})},40)}});
 $("#kidBar").addEventListener("click",e=>{
   const k=e.target.closest("[data-kid]");if(k){const a=k.dataset.kid;state.ages.has(a)?state.ages.delete(a):state.ages.add(a);if(state.ages.size<2)state.ageAll=false;update();return}
   if(e.target.closest("[data-allfit]")){state.ageAll=!state.ageAll;update()}
@@ -818,7 +823,7 @@ function anyDay(day){
   return ps.slice(0,3);
 }
 function dated(){
-  return withDistance(LISTINGS.filter(x=>x.kind!=="place"&&x.start&&(state.kind==="all"||x.kind===state.kind)&&baseFilter(x)));
+  return withDistance(LISTINGS.filter(x=>x.kind!=="place"&&x.start&&(state.kind==="all"||x.kind===state.kind)&&baseFilter(x)&&matchesQ(x)));
 }
 function renderCal(){
   const first=new Date(calY,calM,1), last=new Date(calY,calM+1,0), t=today();
@@ -1040,13 +1045,23 @@ $("#evForm").addEventListener("submit",async e=>{
 syncControls();
 $("#calView").hidden=state.view!=="cal";$("#listView").hidden=state.view==="cal";
 const sb=FCF.client();
-async function loadListings(){
-  if(!sb){$("#monthCount").textContent="Listings are being set up. Check back soon.";$("#cal").innerHTML=`<div class="empty" style="padding:40px 16px"><h3>Almost ready</h3><p>This month's events will appear here shortly.</p></div>`;return}
-  const [{data,error},imgs]=await Promise.all([sb.from("listings").select("*").limit(2000),
-    fetch("data/images.json?"+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():{}).catch(()=>({}))]);
-  if(error){$("#monthCount").textContent="Couldn't load listings. Reload the page to try again.";return}
+let lastLoad=0;
+function applyListings(data,imgs){
   const IM=(imgs&&imgs.listings)||{};
   LISTINGS=data.map(FCF.fromRow).map(x=>IM[x.id]&&(!x.image||/\.png([?#]|$)/i.test(x.image))?{...x,image:IM[x.id]}:x);PLACE_PHOTOS=null;loaded=true;render();
+}
+async function loadListings(){
+  // Show the last copy instantly (kept 12h on this device), then refresh from the database.
+  if(!loaded){try{const c=JSON.parse(localStorage.getItem("fcf-cache-v1")||"null");if(c&&Date.now()-c.t<432e5&&c.d&&c.d.length)applyListings(c.d,c.i)}catch(e){}}
+  if(!sb){if(loaded)return;$("#monthCount").textContent="Listings are being set up. Check back soon.";$("#cal").innerHTML=`<div class="empty" style="padding:40px 16px"><h3>Almost ready</h3><p>This month's events will appear here shortly.</p></div>`;return}
+  lastLoad=Date.now();
+  const get=()=>Promise.all([sb.from("listings").select("*").limit(2000),
+    fetch("data/images.json?"+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():{}).catch(()=>({}))]);
+  let [{data,error},imgs]=await get();
+  if(error){await new Promise(r=>setTimeout(r,1500));[{data,error},imgs]=await get()}
+  if(error||!data){if(!loaded)$("#monthCount").textContent="Couldn't load listings. Check your connection and reload.";return}
+  try{localStorage.setItem("fcf-cache-v1",JSON.stringify({t:Date.now(),d:data,i:imgs}))}catch(e){}
+  applyListings(data,imgs);
   const m=/[#&]e=([^&]+)/.exec(location.hash);
   if(m&&!deepDone){deepDone=true;const x=LISTINGS.find(l=>l.id===decodeURIComponent(m[1]));
     if(x){if(x.kind!=="place"){const t=today();const d=nextOn(x,t,addDays(t,13));if(d){DAY=iso(d);renderDay()}}openSheet(x.id)}}
@@ -1059,7 +1074,7 @@ if(sb){
   sb.auth.getSession().then(({data})=>{USER=data&&data.session?data.session.user:null;if(USER)syncSaves();renderAcct()});
   sb.auth.onAuthStateChange((ev,session)=>{const was=USER;USER=session?session.user:null;if(USER&&!was)syncSaves();renderAcct()});
 }
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&loaded)loadListings()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&loaded&&Date.now()-lastLoad>15*6e4)loadListings()});
 </script>
 
 </body>
