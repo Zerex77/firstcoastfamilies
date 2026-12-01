@@ -342,8 +342,15 @@ const fmt=d=>d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"nu
 const fmtLong=d=>d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
 const fmtShort=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
 let calY=today().getFullYear(), calM=today().getMonth();
+const DAYN=["Sundays","Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays"];
+const daysText=d=>d.length===5&&[1,2,3,4,5].every(i=>d.includes(i))?"Weekdays":d.length===2&&d.includes(0)&&d.includes(6)?"Weekends":d.slice().sort().map(i=>DAYN[i]).join(" & ");
+// Does this listing happen on day d? (weekly repeats only on their days)
+function occursOn(x,d){const s=parse(x.start),e=parse(x.end)||s;if(!s||d<s||d>e)return false;return !x.days||x.days.includes(d.getDay())}
+// First day it happens between a and b, or null
+function nextOn(x,a,b){let d=parse(x.start);if(!d)return null;if(d<a)d=a;const e=parse(x.end)||parse(x.start);const stop=b&&b<e?b:e;let n=0;while(d<=stop&&n<400){if(occursOn(x,d))return d;d=addDays(d,1);n++}return null}
 function whenText(x){
   const s=parse(x.start);if(!s)return x.when||"";
+  if(x.days){const e=parse(x.end);return `${daysText(x.days)}${e&&iso(e)!==iso(s)?` · ${fmtShort(s)} – ${fmtShort(e)}`:""}${x.time&&!/day|weekday/i.test(x.time)?" · "+x.time:x.time?" · "+x.time.replace(/^(Sundays|Mondays|Tuesdays|Wednesdays|Thursdays|Fridays|Saturdays|Weekdays|Weekends)\s*/i,""):""}`}
   const e=parse(x.end);
   let t=(e&&iso(e)!==iso(s))?`${fmtShort(s)} – ${fmtShort(e)}`:fmt(s);
   if(x.time)t+=" · "+x.time;
@@ -357,7 +364,7 @@ function windowFor(w){
 }
 function miles(a,b){const R=3958.8,r=x=>x*Math.PI/180;const dLa=r(b[0]-a[0]),dLo=r(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 const priceText=x=>x.price===0?"Free":(typeof x.price==="number"?"$"+x.price:(x.priceNote||"See site"));
-const spanDays=x=>{const s=parse(x.start),e=parse(x.end)||s;return Math.round((e-s)/864e5)+1};
+const spanDays=x=>{if(x.days)return 1;const s=parse(x.start),e=parse(x.end)||s;return Math.round((e-s)/864e5)+1};
 
 /* ---------- filtering ---------- */
 function baseFilter(x){
@@ -373,7 +380,8 @@ function withDistance(rows){
   return rows.map(x=>({...x,mi:(typeof x.lat==="number"&&typeof x.lng==="number")?miles(o,[x.lat,x.lng]):null}))
     .filter(x=>x.mi===null||x.mi<=state.dist);
 }
-const notPast=x=>{const s=parse(x.start),e=parse(x.end)||s;return s&&e>=today()};
+const notPast=x=>{const s=parse(x.start),e=parse(x.end)||s;return s&&e>=today()&&(!x.days||!!nextOn(x,today(),null))};
+const isCancelled=x=>x.status==="cancelled";
 
 /* ---------- cards ---------- */
 function ageText(x){
@@ -514,13 +522,13 @@ function renderList(){
     if(!matchesQ(x))return false;
     if(placesMode)return x.kind==="place"&&baseFilter(x);
     if(x.kind==="place")return false;
-    if(!notPast(x))return false;const s=parse(x.start),e=parse(x.end)||s;if(win&&(s>win[1]||e<win[0]))return false;
+    if(!notPast(x))return false;const s=parse(x.start),e=parse(x.end)||s;if(win&&(s>win[1]||e<win[0]))return false;if(win&&x.days&&!nextOn(x,win[0]<t?t:win[0],win[1]))return false;
     if(state.kind!=="all"&&x.kind!==state.kind)return false;
     return baseFilter(x);
   });
   rows=withDistance(rows);
   const big=1e12;
-  const dateKey=x=>x.kind==="place"?big:Math.max(parse(x.start).getTime(),t.getTime());
+  const dateKey=x=>x.kind==="place"?big:x.days?(nextOn(x,t,null)||t).getTime():Math.max(parse(x.start).getTime(),t.getTime());
   const cmpDate=(a,b)=>dateKey(a)-dateKey(b)||String(a.name).localeCompare(b.name);
   const cmp={date:(a,b)=>dateKey(a)-dateKey(b)||(a.mi??999)-(b.mi??999),dist:(a,b)=>(a.mi??999)-(b.mi??999),
     price:(a,b)=>(typeof a.price==="number"?a.price:big)-(typeof b.price==="number"?b.price:big)||(a.mi??999)-(b.mi??999),
@@ -594,7 +602,7 @@ function renderCal(){
   const byDay={};
   rows.filter(x=>spanDays(x)<LONG).forEach(x=>{
     let d=parse(x.start);const e=parse(x.end)||d;
-    while(d<=e){const k=iso(d);(byDay[k]=byDay[k]||[]).push(x);d=addDays(d,1)}
+    while(d<=e){if(occursOn(x,d)){const k=iso(d);(byDay[k]=byDay[k]||[]).push(x)}d=addDays(d,1)}
   });
   Object.values(byDay).forEach(a=>a.sort((p,q)=>(q.sponsored?1:0)-(p.sponsored?1:0)||(p.mi??999)-(q.mi??999)));
   // ribbon
