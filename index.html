@@ -684,32 +684,43 @@ function renderDay(){
   const w=WX[DAY];const wet=w&&(w.pop>=50||/rain|shower|storm/i.test(w.txt));
   $("#wxNote").hidden=!wet;if(wet)$("#wxNote").innerHTML=`<b>${wxIcon(w)} ${esc(w.txt)}${w.pop?` · ${w.pop}% chance of rain`:""}.</b> Indoor picks are marked and listed first.`;
 
+  const A=agendaHTML(d),total=A.total;
+  $("#dayTitle").textContent=isToday?"Today":d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  $("#daySub").textContent=`${isToday?d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" · ":""}${total} ${total===1?"thing":"things"} to do${state.ages.size?` for ${[...state.ages].map(a=>AGE_LABEL[a]).join(", ")}`:""}${nearName()?` near ${nearName()}`:""}`;
+  $("#dayBody").innerHTML=A.html;
+}
+function agendaHTML(d,opt){
+  opt=opt||{};const t=today(),isToday=iso(d)===iso(t),now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
+  const w=WX[iso(d)],wet=w&&(w.pop>=50||/rain|shower|storm/i.test(w.txt));
   const evs=dayEvents(d).filter(x=>!isCancelled(x)||saved.has(x.id));
   // slots
   const slots={morning:[],afternoon:[],evening:[],anytime:[]};
   evs.forEach(x=>{const m=startMin(x);x._m=m;const k=m==null?"anytime":m<720?"morning":m<1020?"afternoon":"evening";slots[k].push(x)});
-  // group by venue (2+ at one venue) and storytimes (3+), within each slot
+  // one card per venue for the whole day (placed at its first time); storytimes (3+) grouped per slot
+  const dayV={},anchor={};
+  evs.forEach(x=>{if(isStory(x))return;const v=venueKey(x);if(v.length>3)(dayV[v]=dayV[v]||[]).push(x)});
+  Object.values(dayV).forEach(g=>{if(g.length<2)return;g.sort((a,b)=>(a._m??9999)-(b._m??9999));
+    let ai=isToday?g.findIndex(x=>x._m!=null&&x._m>=nowMin):0;if(ai<0)ai=0;const a0=g[ai];anchor[a0.id]=g;
+    Object.keys(slots).forEach(k=>{slots[k]=slots[k].filter(x=>x===a0||!g.includes(x))})});
   const blocks={};
   Object.entries(slots).forEach(([k,arr])=>{
     arr.sort((a,b)=>(wet?(a.io==="in"?0:1)-(b.io==="in"?0:1):0)||(a._m??9999)-(b._m??9999)||(a.mi??999)-(b.mi??999));
     const out=[],used=new Set();
     const stories=arr.filter(isStory);
     if(stories.length>=3){stories.forEach(x=>used.add(x.id));out.push({type:"story",items:stories.sort((a,b)=>(a.mi??999)-(b.mi??999)||(a._m??9999)-(b._m??9999)),m:Math.min(...stories.map(x=>x._m??9999))})}
-    const byV={};arr.forEach(x=>{if(used.has(x.id))return;const v=venueKey(x);if(v.length>3)(byV[v]=byV[v]||[]).push(x)});
-    arr.forEach(x=>{if(used.has(x.id))return;const v=venueKey(x),g=byV[v];
-      if(g&&g.length>=2){g.forEach(y=>used.add(y.id));out.push({type:"venue",items:g,m:Math.min(...g.map(y=>y._m??9999))})}
+    arr.forEach(x=>{if(used.has(x.id))return;const g=anchor[x.id];
+      if(g){used.add(x.id);out.push({type:"venue",items:g,m:x._m??9999})}
       else{used.add(x.id);out.push({type:"one",items:[x],m:x._m??9999})}});
     out.sort((a,b)=>a.m-b.m);blocks[k]=out;
   });
   const total=evs.length;
-  $("#dayTitle").textContent=isToday?"Today":d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
-  $("#daySub").textContent=`${isToday?d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" · ":""}${total} ${total===1?"thing":"things"} to do${state.ages.size?` for ${[...state.ages].map(a=>AGE_LABEL[a]).join(", ")}`:""}${nearName()?` near ${nearName()}`:""}`;
 
   const blockHTML=b=>{
     if(b.type==="one"){const x=b.items[0];return rowHTML(x,x._m!=null?fmtMin(x._m):"Any time",subOf(x,true)+(x.io==="in"&&wet?" · Indoors":""))}
     if(b.type==="venue"){const x0=b.items[0],src=thumbSrc(x0);
       return `<div class="vgroup"><div class="vhead">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div><b>${esc(shortVenue(x0))}</b><small>${b.items.length} things on the schedule${x0.mi!=null?" · "+x0.mi.toFixed(0)+" mi":""}</small></div></div>
-        ${b.items.map(x=>rowHTML(x,x._m!=null?fmtMin(x._m):"",[ageChips(x),priceText(x)==="See site"?"":priceText(x),x.time&&!/^\d{1,2}(:\d\d)?\s*(am|pm)$/i.test(x.time.trim())?x.time:""].filter(Boolean).join(" · "),true)).join("")}</div>`}
+        ${(()=>{const r=x=>rowHTML(x,x._m!=null?fmtMin(x._m):"",[ageChips(x),priceText(x)==="See site"?"":priceText(x)].filter(Boolean).join(" · "),true),n=b.items.length,keep=n>3?2:n;
+          return b.items.slice(0,keep).map(r).join("")+(n>keep?`<details class="vmore"><summary>${n-keep} more at ${esc(shortVenue(x0).replace(/\s*\(.*?\)/,""))}: ${esc(b.items.slice(keep).map(x=>x._m!=null?fmtMin(x._m):"").filter(Boolean).join(", "))}</summary>${b.items.slice(keep).map(r).join("")}</details>`:"")})()}</div>`}
     const shown=b.items.slice(0,4),more=b.items.length-shown.length;
     return `<div class="vgroup story"><div class="vhead"><span class="vico" aria-hidden="true">📚</span><div><b>Storytimes · ${b.items.length} libraries</b><small>Free · nearest first</small></div></div>
       ${shown.map(x=>rowHTML(x,x._m!=null?fmtMin(x._m):"",[shortVenue(x).replace(/ (branch|regional)? ?library$/i,""),ageChips(x),x.mi!=null?x.mi.toFixed(0)+" mi":""].filter(Boolean).join(" · "))).join("")}
@@ -720,17 +731,17 @@ function renderDay(){
   let html="";
   ["morning","afternoon","evening","anytime"].forEach(k=>{const bl=blocks[k];if(!bl.length)return;
     const CAP=7,inner=bl.slice(0,CAP).map(blockHTML).join("")+(bl.length>CAP?`<details class="vmore slotmore"><summary>Show ${bl.slice(CAP).reduce((n,b)=>n+b.items.length,0)} more ${LBL[k][0].toLowerCase()} picks</summary><div class="slotbody">${bl.slice(CAP).map(blockHTML).join("")}</div></details>`:"");
-    html+=past(k)?`<details class="slot past"><summary><span>${LBL[k][1]}</span> Earlier today · ${slots[k].length}</summary><div class="slotbody">${inner}</div></details>`
-                 :`<section class="slot"><h3><span aria-hidden="true">${LBL[k][1]}</span> ${LBL[k][0]} <small>${slots[k].length}</small></h3><div class="slotbody">${inner}</div></section>`;
+    html+=past(k)?`<details class="slot past"><summary><span>${LBL[k][1]}</span> Earlier today · ${bl.reduce((n,b)=>n+b.items.length,0)}</summary><div class="slotbody">${inner}</div></details>`
+                 :`<section class="slot"><h3><span aria-hidden="true">${LBL[k][1]}</span> ${LBL[k][0]} <small>${bl.reduce((n,b)=>n+b.items.length,0)}</small></h3><div class="slotbody">${inner}</div></section>`;
   });
   if(!total)html=`<div class="empty"><h3>Nothing scheduled${state.ages.size||activePills().length?" with these filters":""}</h3><p>Places below are open and good any day.</p></div>`;
   // places open that day
-  const ps=withDistance(LISTINGS.filter(x=>x.kind==="place"&&baseFilter(x)&&!closedOn(x,d)));
+  const ps=opt.noPlaces&&total?[]:withDistance(LISTINGS.filter(x=>x.kind==="place"&&baseFilter(x)&&!closedOn(x,d)));
   ps.sort((a,b)=>(wet?(a.io==="in"?0:1)-(b.io==="in"?0:1):0)||(b.sponsored?1:0)-(a.sponsored?1:0)||(a.mi??999)-(b.mi??999)||(thumbSrc(b)?1:0)-(thumbSrc(a)?1:0));
   if(ps.length)html+=`<section class="slot"><h3><span aria-hidden="true">📍</span> Good places to go ${isToday?"today":"that day"} <small>${ps.length}</small></h3>
     <div class="prow">${ps.slice(0,12).map(x=>{const src=thumbSrc(x);return `<button type="button" class="pmini" data-sheet="${esc(x.id)}"><span class="pmi" aria-hidden="true">${PMI[placeType(x)]||"📍"}${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span><b>${esc(x.name)}</b><small>${esc([AREAS[areaOf(x)].n,priceText(x)==="See site"?"":priceText(x),x.io==="in"?"Indoors":""].filter(Boolean).join(" · "))}</small></button>`}).join("")}</div>
     ${ps.length>12?`<button type="button" class="linkbtn" data-goview="places">See all ${ps.length} places</button>`:""}</section>`;
-  $("#dayBody").innerHTML=html;
+  return {html,total};
 }
 $("#dayStrip").addEventListener("click",e=>{const b=e.target.closest("[data-dayk]");if(!b)return;DAY=b.dataset.dayk;renderDay();toViewTop()});
 $("#kidBar").addEventListener("click",e=>{
@@ -766,7 +777,7 @@ function renderWeekend(){
   const t0=today(),from=a<t0?t0:a;
   const rows=withDistance(LISTINGS.filter(x=>x.kind!=="place"&&x.start&&!isCancelled(x)&&notPast(x)&&(state.kind==="all"||x.kind===state.kind)&&baseFilter(x)&&!!nextOn(x,from,b)));
   rows.sort((p,q)=>(q.sponsored?1:0)-(p.sponsored?1:0)||(spanDays(p)>=4)-(spanDays(q)>=4)||(p.price===0?0:1)-(q.price===0?0:1)||(p.mi??999)-(q.mi??999)||parse(p.start)-parse(q.start));
-  const pick=rows.slice(0,10);
+  const seenW=new Set(),pick=rows.filter(x=>{const v=venueKey(x);if(v.length>3&&seenW.has(v))return false;seenW.add(v);return true}).slice(0,10);
   const t=today(), lab=d=>iso(d)===iso(t)?"Today":d.toLocaleDateString("en-US",{weekday:"short"});
   $("#wkAll").hidden=!pick.length;
   $("#wkRow").innerHTML=pick.length?pick.map(x=>{const d=nextOn(x,from,b)||from;const multi=spanDays(x)>1;
@@ -841,7 +852,8 @@ function renderCal(){
       const cls=["day",inM?"":"out",(d.getDay()%6===0)?"wkend":"",iso(d)===iso(t)?"today":"",isPast&&inM?"past":"",(inM&&!items.length)?"empty-day":""].filter(Boolean).join(" ");
       if(inM)weekDays.push(k);
       const label=`${fmtLong(d)}: ${items.length?items.length+" event"+(items.length>1?"s":""):"nothing dated"}${longToday.length?", plus "+longToday.length+" running":""}`;
-      const peeks=items.slice(0,2).map(x=>`<span class="peek ${esc(x.kind)}">${x.sponsored?"★ ":""}${esc(x.name)}</span>`).join("")+(items.length>2?`<span class="peek more">+${items.length-2} more</span>`:"");
+      const pg=[],seenV={};items.forEach(x=>{const v=venueKey(x)||x.id;if(seenV[v])seenV[v].n++;else{seenV[v]={x,n:1};pg.push(seenV[v])}});
+      const peeks=pg.slice(0,2).map(g=>`<span class="peek ${esc(g.x.kind)}">${g.x.sponsored?"★ ":""}${esc(g.n>1?shortVenue(g.x)+" · "+g.n:g.x.name)}</span>`).join("")+(pg.length>2?`<span class="peek more">+${pg.length-2} more</span>`:"");
       const dots=items.slice(0,4).map(x=>`<i class="dot ${x.sponsored?"spons":x.price===0?"free":esc(x.kind)}"></i>`).join("");
       cells+=inM?`<button type="button" class="${cls}" role="gridcell" data-day="${k}" aria-expanded="${open}" aria-label="${esc(label)}">
           <span class="num"><b>${d.getDate()}</b>${items.length?`<span class="cnt">${items.length}</span>`:""}</span>${peeks}<span class="dots">${dots}</span></button>`
@@ -852,11 +864,9 @@ function renderCal(){
     const openHere=weekDays.filter(k=>openDays.has(k));
     if(openHere.length){
       html+=`<div class="panels">`+openHere.map(k=>{
-        const day=parse(k), items=byDay[k]||[], runs=long.filter(x=>parse(x.start)<=day&&(parse(x.end)||parse(x.start))>=day);
-        return `<div class="panel"><h3>${esc(fmtLong(day))} <small>${items.length+runs.length?(items.length+runs.length)+" "+(items.length+runs.length===1?"thing":"things")+" to do":"Places open today"}</small><button class="btn ghost small close" type="button" data-close="${k}">Close</button></h3>
-          ${items.length?`<div class="grid">${items.map(cardHTML).join("")}</div>`:`<p class="note" style="margin-top:8px">${runs.length?"No one-day events on this day, but these are running:":"No events on this day yet. These places are open:"}</p>`}
-          ${runs.length?`<div class="sub-h">${items.length?"Also happening":"Running this day"}</div><div class="grid">${runs.map(cardHTML).join("")}</div>`:""}
-          ${!items.length&&!runs.length?`<div class="grid" style="margin-top:12px">${anyDay(day).map(cardHTML).join("")}</div>`:""}</div>`;
+        const day=parse(k), A=agendaHTML(day,{noPlaces:true});
+        return `<div class="panel"><h3>${esc(fmtLong(day))} <small>${A.total?A.total+" "+(A.total===1?"thing":"things")+" to do":"Places open that day"}</small><button class="btn ghost small close" type="button" data-close="${k}">Close</button></h3>
+          <div class="dayagenda">${A.html}</div></div>`;
       }).join("")+`</div>`;
     }
   }

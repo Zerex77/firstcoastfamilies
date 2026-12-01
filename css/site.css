@@ -558,3 +558,6 @@ body.sheet-open{overflow:hidden}
 .pmini .pmi{position:relative;display:grid;place-items:center;font-size:2.2rem}
 .pmini .pmi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (min-width:700px){#dayBody,.dayhead,.wxnote{max-width:860px}}
+.dayagenda{margin-top:10px}
+.dayagenda .slot:last-child{margin-bottom:0}
+.vmore summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
