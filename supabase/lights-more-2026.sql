@@ -45,8 +45,8 @@ insert into public.light_displays (name, kind, address, area, starts, ends, hour
  'A Jacksonville home picked for the Times-Union''s best holiday lights.', 'Private home. View from the street.', null, 'curated'),
 ('Harborton Drive Lights', 'house', '12986 Harborton Drive, Jacksonville, FL', 'jax', '2026-12-01', '2026-12-31', 'Nightly after dark', null, 'Free',
  'A Jacksonville home picked for the Times-Union''s best holiday lights.', 'Private home. View from the street.', null, 'curated'),
-('Losco Road Walk-Thru Light Show', 'house', '5084 Losco Road, Jacksonville, FL 32257', 'jax', '2026-12-01', '2026-12-31', 'Nightly after dark', 'FM signal at the road', 'Free',
- 'A walk-through display synced to music, which you can hear outside or on the radio from the street.', null, null, 'curated')
+('Losco Road Walk-Thru Light Show', 'house', '5084 Losco Road, Jacksonville, FL 32257', 'jax', '2026-12-01', '2026-12-31', 'Nightly after dark', null, 'Free',
+ 'A walk-through display synced to music, which you can hear outside or on the radio from the street.', 'Tune in to the FM station they broadcast at the road.', null, 'curated')
 on conflict (lower(name), lower(coalesce(address,''))) do nothing;
 
 -- Put the new displays on the map (OpenStreetMap lookup, about 1 second each).
