@@ -33,7 +33,7 @@
         <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="var(--sunlogo)"/><path d="M3.5 22c4-3 7-3 10.5 0s7 3 10.5 0 6.5-2.6 8-1.3A16 16 0 0 1 3.5 22z" fill="var(--sky)"/></svg>
         First Coast Families
       </div>
-      <nav class="nav"><a href="#browse">Calendar</a><a href="lights.html">Christmas lights</a><a href="#newsletter">Newsletter</a><a href="#submit">List your event</a></nav>
+      <nav class="nav"><a href="#browse">Calendar</a><a href="lights.html">Christmas lights</a><a href="#submit">List your event</a></nav>
     </div>
     <div class="hero">
       <div>
@@ -188,28 +188,6 @@
 </main>
 
 
-<section class="band" id="newsletter">
-  <div class="wrap split">
-    <div>
-      <h2>The Thursday Tide Sheet</h2>
-      <p>Every Thursday: the 10 best family things happening from Fernandina to St. Augustine that weekend, free events and all-ages concerts first. One email, no clutter.</p>
-    </div>
-    <form class="stack sub" id="subForm" novalidate>
-      <div class="row">
-        <input type="email" id="email" placeholder="you@email.com" aria-label="Email address" required>
-        <button class="btn" type="submit" style="flex:0 0 auto">Subscribe free</button>
-      </div>
-      <div class="chk" aria-label="Kids' ages for your newsletter">
-        <label><input type="checkbox" id="n_tot"> 0–3</label>
-        <label><input type="checkbox" id="n_little"> 4–7</label>
-        <label><input type="checkbox" id="n_big"> 8–12</label>
-        <label><input type="checkbox" id="n_teen"> 13+</label>
-      </div>
-      <p class="note" id="subMsg">Pick ages to get a tailored edition.</p>
-    </form>
-  </div>
-</section>
-
 <section class="wrap" id="submit" style="padding-block:48px 8px">
   <div class="split">
     <div>
@@ -260,7 +238,7 @@
       <ul class="note" style="font-size:.98rem;margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
         <li><strong style="color:var(--ink)">Featured listings</strong> pinned to the top with a gold star</li>
         <li><strong style="color:var(--ink)">Sponsorships</strong> on the calendar and around the site</li>
-        <li><strong style="color:var(--ink)">Newsletter spots</strong> in the Thursday Tide Sheet</li>
+        <li><strong style="color:var(--ink)">Christmas Lights Map sponsor</strong>: your name on the map families drive by every December night</li>
       </ul>
     </div>
     <form class="stack sticker" id="adForm" novalidate style="padding:18px">
@@ -276,7 +254,7 @@
       <div class="chk" aria-label="What you're interested in">
         <label><input type="checkbox" id="ai_featured" value="Featured listing"> Featured listing</label>
         <label><input type="checkbox" id="ai_sponsor" value="Sponsorship"> Sponsorship</label>
-        <label><input type="checkbox" id="ai_news" value="Newsletter"> Newsletter</label>
+        <label><input type="checkbox" id="ai_news" value="Lights Map sponsor"> Lights Map sponsor</label>
         <label><input type="checkbox" id="ai_unsure" value="Not sure yet"> Not sure yet</label>
       </div>
       <label class="f">Tell us a little about your business<textarea id="ad_msg" rows="3" maxlength="1500"></textarea></label>
@@ -287,7 +265,7 @@
 </section>
 
 <footer class="wrap">
-  <nav class="flinks" aria-label="More"><a href="#browse">Calendar</a><a href="lights.html">Christmas lights map</a><a href="#newsletter">Newsletter</a><a href="#submit">List your event free</a><a href="#advertise">Advertise</a></nav>
+  <nav class="flinks" aria-label="More"><a href="#browse">Calendar</a><a href="lights.html">Christmas lights map</a><a href="#submit">List your event free</a><a href="#advertise">Advertise</a></nav>
   <p>First Coast Families · Jacksonville, Ponte Vedra, Nocatee, World Golf Village, St. Augustine, St. Augustine Beach, Amelia Island, Orange Park and everywhere between.</p>
 </footer>
 
@@ -999,16 +977,6 @@ $("#cal").addEventListener("click",async e=>{
 /* ---------- forms ---------- */
 const checked=prefix=>["tot","little","big","teen"].filter(a=>$("#"+prefix+a).checked);
 const offline=()=>!sb;
-$("#subForm").addEventListener("submit",async e=>{
-  e.preventDefault();const em=$("#email").value.trim(), msg=$("#subMsg"), btn=e.target.querySelector("button");
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.className="err";msg.textContent="Enter a full email address, like name@example.com.";return}
-  if(offline()){msg.className="err";msg.textContent="Signups aren't connected yet. Please try again soon.";return}
-  btn.disabled=true;
-  const {error}=await sb.from("subscribers").insert({email:em.toLowerCase(),ages:checked("n_")});
-  btn.disabled=false;
-  if(error&&error.code!=="23505"){msg.className="err";msg.textContent="That didn't go through. Check your connection and try again.";return}
-  msg.className="ok";msg.textContent=error?"You're already on the list. See you Thursday.":"You're on the list for Thursday's edition.";if(!error)FCF_track("signup");e.target.reset();
-});
 $("#adForm").addEventListener("submit",async e=>{
   e.preventDefault();const msg=$("#adMsg"), btn=e.target.querySelector('button[type="submit"]');
   const business=$("#ad_business").value.trim(), email=$("#ad_email").value.trim();

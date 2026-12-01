@@ -7,8 +7,8 @@ Live at https://firstcoastfamilies.com (GitHub Pages + Supabase).
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The public site: This weekend picks, month calendar, Events, Places and Saved tabs, search, Near me, newsletter signup, "List your event" form, ad inquiry form |
-| `admin.html` | Private admin page: review queue, import sweep finds, feature/unpublish listings, copy newsletter emails |
+| `index.html` | The public site: This weekend picks, month calendar, Events, Places and Saved tabs, search, Near me,, "List your event" form, ad inquiry form |
+| `admin.html` | Private admin page: review queue, import sweep finds, feature/unpublish listings |
 | `css/site.css` | Shared styles (pastel-blue design, light and dark) |
 | `js/config.js` | Your Supabase URL and anon key |
 | `js/data.js` | Database client and row mapping shared by both pages |
