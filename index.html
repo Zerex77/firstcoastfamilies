@@ -773,9 +773,11 @@ $("#activeBar").addEventListener("click",e=>{
   else if(k==="kind")state.kind="all";else if(k==="when")state.when="any";else if(k==="price")state.price=99999;else if(k==="origin")state.origin="any";else if(k==="io")state.io="any";
   update();
 });
+// Jump to the top of the content (just under the sticky tab bar) so a new tab never opens mid-page.
 function toViewTop(){
-  const prev=$("#browse").previousElementSibling, y=Math.round(prev.getBoundingClientRect().bottom+window.scrollY);
-  if(window.scrollY>y+1){const smooth=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:y,behavior:smooth?"smooth":"auto"})}
+  const main=document.querySelector("main"), bar=$("#browse");
+  const y=Math.max(0,Math.round(main.getBoundingClientRect().top+window.scrollY-bar.offsetHeight-8));
+  if(Math.abs(window.scrollY-y)>2)window.scrollTo({top:y,behavior:"auto"});
 }
 $("#viewSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.view=b.dataset.v;update();toViewTop()});
 $("#kindSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.kind=b.dataset.v;update()});
