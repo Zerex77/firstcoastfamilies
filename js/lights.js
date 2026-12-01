@@ -75,7 +75,9 @@
       sb.rpc("light_vote_counts")
     ]);
     if (error) { S.error = "Couldn't load the lights right now. Try again in a minute."; S.loaded = true; render(); return; }
-    S.rows = data || [];
+    let IM = {};
+    try { const r = await fetch("data/images.json?" + Math.floor(Date.now() / 36e5)); if (r.ok) IM = (await r.json()).lights || {}; } catch (e) { }
+    S.rows = (data || []).map(x => x.image_url || !IM[x.name] ? x : { ...x, image_url: IM[x.name] });
     S.counts = {};
     (cnt.data || []).forEach(r => { S.counts[r.display_id] = Number(r.votes) || 0; });
     S.tour = S.tour.filter(id => S.rows.some(r => r.id === id));
