@@ -13,6 +13,10 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="First Coast">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#CFE6FA">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +37,7 @@
     </div>
     <div class="hero">
       <div>
-        <h1>What are we doing <span>this weekend?</span></h1>
+        <h1>What are we doing <span id="heroWhen">this weekend?</span></h1>
         <p>Family events, all-ages concerts and kid-approved places from Jacksonville to St. Augustine. See the whole month, tap a day, and go.</p>
       </div>
       <div class="sunbox" aria-hidden="true">
@@ -65,7 +69,8 @@
 <section class="filters" id="browse" aria-label="Filters">
   <div class="wrap fbar">
     <div class="seg" id="viewSeg">
-      <button type="button" data-v="cal" aria-pressed="true">Calendar</button>
+      <button type="button" data-v="day" aria-pressed="true">Today</button>
+      <button type="button" data-v="cal" aria-pressed="false">Month</button>
       <button type="button" data-v="list" aria-pressed="false">Events</button>
       <button type="button" data-v="places" aria-pressed="false">Places</button>
       <button type="button" data-v="saved" aria-pressed="false">Saved<span class="savedcnt" id="savedCnt" hidden></span></button>
@@ -140,6 +145,14 @@
 
 <main class="wrap">
   <div class="topicrow" id="topicRow" role="group" aria-label="Quick topics"></div>
+  <section id="dayView" class="dayview" aria-labelledby="dayTitle" hidden>
+    <div class="daystrip" id="dayStrip" role="tablist" aria-label="Pick a day"></div>
+    <div class="kidbar" id="kidBar" role="group" aria-label="My kids' ages"></div>
+    <div class="dayhead"><h2 id="dayTitle">Today</h2><p class="note" id="daySub"></p></div>
+    <div id="wxNote" class="wxnote" hidden></div>
+    <div id="dayBody"></div>
+  </section>
+  <dialog id="sheet" class="sheet" aria-label="Details"><div class="sheetbar"><span class="grab" aria-hidden="true"></span><button type="button" class="sheetx" id="sheetX" aria-label="Close">✕</button></div><div id="sheetBody"></div></dialog>
   <section id="wkView" class="wk" aria-labelledby="wkh" hidden>
     <div class="wkhead"><h2 id="wkh">This weekend</h2><button type="button" class="linkbtn" id="wkAll">See all</button></div>
     <div class="wkrow" id="wkRow"></div>
@@ -311,7 +324,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"";
 
-const DEFAULTS={topics:[],q:"",view:"cal",kind:"all",ages:[],areas:[],when:"any",price:99999,origin:"any",dist:30,sort:"date",io:"any"};
+const DEFAULTS={ageAll:false,topics:[],q:"",view:"cal",kind:"all",ages:[],areas:[],when:"any",price:99999,origin:"any",dist:30,sort:"date",io:"any"};
 const fresh=()=>({...DEFAULTS,ages:new Set(),areas:new Set(),topics:new Set()});
 const state=fresh();
 let LISTINGS=[], loaded=false;
@@ -321,7 +334,7 @@ const saved=new Set();
 try{(JSON.parse(localStorage.getItem("fcf-saved")||"[]")).forEach(n=>saved.add(n))}catch(e){}
 try{const f=JSON.parse(localStorage.getItem("fcf-filters-v2")||"null");if(f){Object.assign(state,f,{q:""},{ages:new Set(f.ages||[]),areas:new Set((f.areas||[]).filter(a=>AREAS[a])),topics:new Set((f.topics||[]).filter(k=>TOPICS[k]))})}}catch(e){}
 if(state.origin!=="any"&&!TOWNS[state.origin])state.origin="any"; // "me" needs a fresh location each visit
-if(!["cal","list","places","saved"].includes(state.view))state.view="cal";
+state.view=/#saved\b/.test(location.hash)?"saved":"day"; // the app always opens on Today
 if(!["all","event","concert"].includes(state.kind))state.kind="all";
 let ME=null;
 const originC=()=>state.origin==="me"?(ME||null):(TOWNS[state.origin]?TOWNS[state.origin].c:null);
@@ -360,7 +373,7 @@ function whenText(x){
 function windowFor(w){
   const t=today();
   if(w==="any")return null;
-  if(w==="weekend"){const dow=t.getDay();const fri=dow===0?addDays(t,-2):addDays(t,(5-dow+7)%7);const start=dow===0||dow===6?t:fri;return [start,addDays(fri,2)]}
+  if(w==="weekend"){const dow=t.getDay();if(dow===6)return [t,addDays(t,1)];if(dow===0)return [t,t];const fri=addDays(t,5-dow);return [fri,addDays(fri,2)]}
   return [t,addDays(t,+w)];
 }
 function miles(a,b){const R=3958.8,r=x=>x*Math.PI/180;const dLa=r(b[0]-a[0]),dLo=r(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
@@ -385,7 +398,7 @@ function hasTopic(x,k){const T=TOPICS[k];if(!T)return false;if(T.fn)return T.fn(
 function baseFilter(x){
   if(state.topics&&state.topics.size&&![...state.topics].every(k=>hasTopic(x,k)))return false;
   if(state.areas.size&&!state.areas.has(areaOf(x)))return false;
-  if(state.ages.size&&!(x.ages||[]).some(a=>state.ages.has(a)))return false;
+  if(state.ages.size){const a=x.ages||[];if(a.length&&(state.ageAll?![...state.ages].every(g=>a.includes(g)):!a.some(g=>state.ages.has(g))))return false}
   if(state.price<99999){if(typeof x.price!=="number"||x.price>state.price)return false}
   if(state.io!=="any"&&x.io!==state.io)return false;
   return true;
@@ -609,6 +622,136 @@ function renderList(){
   $("#grid").innerHTML=html;
 }
 
+/* ---------- Today: the day planner ---------- */
+let DAY=null; // iso date being planned
+const PMI={beach:"🏖️",leaf:"🌳",fort:"🏰",museum:"🏛️",animal:"🦒",zoo:"🦒",library:"📚",play:"🛝",water:"💦",art:"🎨",farm:"🐐",book:"📚"};
+const minsOf=(h,m,ap)=>{h=+h%12;if(/p/i.test(ap||""))h+=12;return h*60+(+m||0)};
+// First start time in free text like "10:30 am–5 pm", "Shows hourly about 12–4 pm", "11:00 am & 4:00 pm", "Dusk"
+function startMin(x){
+  const t=(x.time||"").toLowerCase();if(!t)return null;
+  if(/\bnoon\b/.test(t)&&!/\d/.test(t.split("noon")[0]))return 720;
+  if(/dusk|sunset/.test(t))return 1050;
+  const m=/(\d{1,2})(?::(\d\d))?\s*(am|pm|a\.m\.|p\.m\.)?/.exec(t);if(!m)return null;
+  let ap=m[3];if(!ap){const n=/(am|pm)/.exec(t.slice(m.index));ap=n?n[1]:(+m[1]>=7&&+m[1]<=11?"am":"pm")}
+  return minsOf(m[1],m[2],ap);
+}
+const fmtMin=n=>{let h=Math.floor(n/60),m=n%60,ap=h>=12?"pm":"am";h=h%12||12;return h+(m?":"+pad(m):"")+" "+ap};
+const venueKey=x=>(x.venue||"").split(",")[0].trim().toLowerCase().replace(/^the\s+/,"").replace(/\s*\(.*?\)/,"");
+const isStory=x=>/storytime|story time|lapsit/i.test(x.name+" "+(x.tags||[]).join(" "));
+const shortVenue=x=>(x.venue||"").split(",")[0].trim();
+const thumbSrc=x=>{const raw=safeUrl(x.image)||placePhotoFor(x);return raw&&/^https:/i.test(raw)?raw.replace(/#.*$/,""):""};
+function ageChips(x){const a=x.ages||[];if(!a.length||a.length===4)return "All ages";return ageText(x)}
+
+/* weather: National Weather Service, free, cached an hour */
+let WX={};
+async function loadWeather(){
+  try{const c=JSON.parse(localStorage.getItem("fcf-wx")||"null");if(c&&Date.now()-c.t<36e5){WX=c.d;return}}catch(e){}
+  try{
+    const o=originC()||[30.25,-81.55];
+    const p=await (await fetch(`https://api.weather.gov/points/${o[0].toFixed(3)},${o[1].toFixed(3)}`)).json();
+    const f=await (await fetch(p.properties.forecast)).json();
+    const d={};(f.properties.periods||[]).forEach(q=>{const k=q.startTime.slice(0,10);if(!d[k]||q.isDaytime)d[k]={hi:q.temperature,pop:(q.probabilityOfPrecipitation&&q.probabilityOfPrecipitation.value)||0,txt:q.shortForecast,day:q.isDaytime}});
+    WX=d;try{localStorage.setItem("fcf-wx",JSON.stringify({t:Date.now(),d}))}catch(e){}
+    if(state.view==="day")renderDay();
+  }catch(e){}
+}
+const wxIcon=w=>!w?"":/thunder|storm/i.test(w.txt)?"⛈️":w.pop>=50||/rain|shower/i.test(w.txt)?"🌧️":/cloud|overcast/i.test(w.txt)?(/partly|mostly sunny/i.test(w.txt)?"⛅":"☁️"):"☀️";
+
+function dayEvents(d){
+  return withDistance(LISTINGS.filter(x=>x.kind!=="place"&&x.start&&occursOn(x,d)&&(state.kind==="all"||x.kind===state.kind)&&baseFilter(x)&&matchesQ(x)));
+}
+function rowHTML(x,timeTxt,sub,inGroup){
+  const src=thumbSrc(x);
+  return `<button type="button" class="arow${isCancelled(x)?" cx":""}" data-sheet="${esc(x.id)}">
+    <span class="at">${esc(timeTxt||"")}</span>
+    <span class="an"><b>${x.sponsored?"★ ":""}${esc(inGroup?x.name.replace(/\s+(at|@)\s+(the\s+)?[^,]*$/i,m=>(x.venue||"").toLowerCase().replace(/[()]/g," ").split(/\s+/).some(w=>w.length>3&&m.toLowerCase().includes(w))?"":m):x.name)}</b><small>${esc(sub)}</small></span>
+    ${src?`<img class="athumb" src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}
+  </button>`;
+}
+const subOf=(x,withVenue)=>[isCancelled(x)?"Canceled":"",ageChips(x),priceText(x)==="See site"?"":priceText(x),x.mi!=null?x.mi.toFixed(0)+" mi":"",withVenue?shortVenue(x):""].filter(Boolean).join(" · ");
+
+function renderDay(){
+  const t=today();if(!DAY||parse(DAY)<t)DAY=iso(t);
+  const d=parse(DAY), isToday=DAY===iso(t), now=new Date(), nowMin=now.getHours()*60+now.getMinutes();
+  // day strip
+  let strip="";for(let i=0;i<14;i++){const x=addDays(t,i),k=iso(x),w=WX[k];
+    strip+=`<button type="button" role="tab" data-dayk="${k}" aria-selected="${k===DAY}"><span class="dw">${i===0?"Today":i===1?"Tmrw":x.toLocaleDateString("en-US",{weekday:"short"})}</span><span class="dd">${x.getDate()}</span><span class="dx">${w?wxIcon(w)+" "+w.hi+"°":"&nbsp;"}</span></button>`}
+  $("#dayStrip").innerHTML=strip;
+  const sel=$("#dayStrip").querySelector('[aria-selected="true"]');if(sel&&!renderDay._scrolled){sel.scrollIntoView({inline:"center",block:"nearest"});renderDay._scrolled=true}
+  // my kids
+  $("#kidBar").innerHTML=`<span class="kl">My kids</span>${["tot","little","big","teen"].map(a=>`<button type="button" data-kid="${a}" aria-pressed="${state.ages.has(a)}">${AGE_LABEL[a]}</button>`).join("")}${state.ages.size>1?`<button type="button" class="allfit" data-allfit="1" aria-pressed="${!!state.ageAll}">${state.ageAll?"✓ Fits all of them":"Fits all of them"}</button>`:""}`;
+  // weather note
+  const w=WX[DAY];const wet=w&&(w.pop>=50||/rain|shower|storm/i.test(w.txt));
+  $("#wxNote").hidden=!wet;if(wet)$("#wxNote").innerHTML=`<b>${wxIcon(w)} ${esc(w.txt)}${w.pop?` · ${w.pop}% chance of rain`:""}.</b> Indoor picks are marked and listed first.`;
+
+  const evs=dayEvents(d).filter(x=>!isCancelled(x)||saved.has(x.id));
+  // slots
+  const slots={morning:[],afternoon:[],evening:[],anytime:[]};
+  evs.forEach(x=>{const m=startMin(x);x._m=m;const k=m==null?"anytime":m<720?"morning":m<1020?"afternoon":"evening";slots[k].push(x)});
+  // group by venue (2+ at one venue) and storytimes (3+), within each slot
+  const blocks={};
+  Object.entries(slots).forEach(([k,arr])=>{
+    arr.sort((a,b)=>(wet?(a.io==="in"?0:1)-(b.io==="in"?0:1):0)||(a._m??9999)-(b._m??9999)||(a.mi??999)-(b.mi??999));
+    const out=[],used=new Set();
+    const stories=arr.filter(isStory);
+    if(stories.length>=3){stories.forEach(x=>used.add(x.id));out.push({type:"story",items:stories.sort((a,b)=>(a.mi??999)-(b.mi??999)||(a._m??9999)-(b._m??9999)),m:Math.min(...stories.map(x=>x._m??9999))})}
+    const byV={};arr.forEach(x=>{if(used.has(x.id))return;const v=venueKey(x);if(v.length>3)(byV[v]=byV[v]||[]).push(x)});
+    arr.forEach(x=>{if(used.has(x.id))return;const v=venueKey(x),g=byV[v];
+      if(g&&g.length>=2){g.forEach(y=>used.add(y.id));out.push({type:"venue",items:g,m:Math.min(...g.map(y=>y._m??9999))})}
+      else{used.add(x.id);out.push({type:"one",items:[x],m:x._m??9999})}});
+    out.sort((a,b)=>a.m-b.m);blocks[k]=out;
+  });
+  const total=evs.length;
+  $("#dayTitle").textContent=isToday?"Today":d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  $("#daySub").textContent=`${isToday?d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" · ":""}${total} ${total===1?"thing":"things"} to do${state.ages.size?` for ${[...state.ages].map(a=>AGE_LABEL[a]).join(", ")}`:""}${nearName()?` near ${nearName()}`:""}`;
+
+  const blockHTML=b=>{
+    if(b.type==="one"){const x=b.items[0];return rowHTML(x,x._m!=null?fmtMin(x._m):"Any time",subOf(x,true)+(x.io==="in"&&wet?" · Indoors":""))}
+    if(b.type==="venue"){const x0=b.items[0],src=thumbSrc(x0);
+      return `<div class="vgroup"><div class="vhead">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div><b>${esc(shortVenue(x0))}</b><small>${b.items.length} things on the schedule${x0.mi!=null?" · "+x0.mi.toFixed(0)+" mi":""}</small></div></div>
+        ${b.items.map(x=>rowHTML(x,x._m!=null?fmtMin(x._m):"",[ageChips(x),priceText(x)==="See site"?"":priceText(x),x.time&&!/^\d{1,2}(:\d\d)?\s*(am|pm)$/i.test(x.time.trim())?x.time:""].filter(Boolean).join(" · "),true)).join("")}</div>`}
+    const shown=b.items.slice(0,4),more=b.items.length-shown.length;
+    return `<div class="vgroup story"><div class="vhead"><span class="vico" aria-hidden="true">📚</span><div><b>Storytimes · ${b.items.length} libraries</b><small>Free · nearest first</small></div></div>
+      ${shown.map(x=>rowHTML(x,x._m!=null?fmtMin(x._m):"",[shortVenue(x).replace(/ (branch|regional)? ?library$/i,""),ageChips(x),x.mi!=null?x.mi.toFixed(0)+" mi":""].filter(Boolean).join(" · "))).join("")}
+      ${more>0?`<details class="vmore"><summary>${more} more ${more===1?"library":"libraries"}</summary>${b.items.slice(4).map(x=>rowHTML(x,x._m!=null?fmtMin(x._m):"",[shortVenue(x),ageChips(x),x.mi!=null?x.mi.toFixed(0)+" mi":""].filter(Boolean).join(" · "))).join("")}</details>`:""}</div>`;
+  };
+  const LBL={morning:["Morning","🌅"],afternoon:["Afternoon","☀️"],evening:["Evening","🌙"],anytime:["Any time","🕒"]};
+  const past=k=>isToday&&((k==="morning"&&nowMin>=720)||(k==="afternoon"&&nowMin>=1020));
+  let html="";
+  ["morning","afternoon","evening","anytime"].forEach(k=>{const bl=blocks[k];if(!bl.length)return;
+    const CAP=7,inner=bl.slice(0,CAP).map(blockHTML).join("")+(bl.length>CAP?`<details class="vmore slotmore"><summary>Show ${bl.slice(CAP).reduce((n,b)=>n+b.items.length,0)} more ${LBL[k][0].toLowerCase()} picks</summary><div class="slotbody">${bl.slice(CAP).map(blockHTML).join("")}</div></details>`:"");
+    html+=past(k)?`<details class="slot past"><summary><span>${LBL[k][1]}</span> Earlier today · ${slots[k].length}</summary><div class="slotbody">${inner}</div></details>`
+                 :`<section class="slot"><h3><span aria-hidden="true">${LBL[k][1]}</span> ${LBL[k][0]} <small>${slots[k].length}</small></h3><div class="slotbody">${inner}</div></section>`;
+  });
+  if(!total)html=`<div class="empty"><h3>Nothing scheduled${state.ages.size||activePills().length?" with these filters":""}</h3><p>Places below are open and good any day.</p></div>`;
+  // places open that day
+  const ps=withDistance(LISTINGS.filter(x=>x.kind==="place"&&baseFilter(x)&&!closedOn(x,d)));
+  ps.sort((a,b)=>(wet?(a.io==="in"?0:1)-(b.io==="in"?0:1):0)||(b.sponsored?1:0)-(a.sponsored?1:0)||(a.mi??999)-(b.mi??999)||(thumbSrc(b)?1:0)-(thumbSrc(a)?1:0));
+  if(ps.length)html+=`<section class="slot"><h3><span aria-hidden="true">📍</span> Good places to go ${isToday?"today":"that day"} <small>${ps.length}</small></h3>
+    <div class="prow">${ps.slice(0,12).map(x=>{const src=thumbSrc(x);return `<button type="button" class="pmini" data-sheet="${esc(x.id)}"><span class="pmi" aria-hidden="true">${PMI[placeType(x)]||"📍"}${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span><b>${esc(x.name)}</b><small>${esc([AREAS[areaOf(x)].n,priceText(x)==="See site"?"":priceText(x),x.io==="in"?"Indoors":""].filter(Boolean).join(" · "))}</small></button>`}).join("")}</div>
+    ${ps.length>12?`<button type="button" class="linkbtn" data-goview="places">See all ${ps.length} places</button>`:""}</section>`;
+  $("#dayBody").innerHTML=html;
+}
+$("#dayStrip").addEventListener("click",e=>{const b=e.target.closest("[data-dayk]");if(!b)return;DAY=b.dataset.dayk;renderDay();toViewTop()});
+$("#kidBar").addEventListener("click",e=>{
+  const k=e.target.closest("[data-kid]");if(k){const a=k.dataset.kid;state.ages.has(a)?state.ages.delete(a):state.ages.add(a);if(state.ages.size<2)state.ageAll=false;update();return}
+  if(e.target.closest("[data-allfit]")){state.ageAll=!state.ageAll;update()}
+});
+/* detail sheet */
+function openSheet(id){
+  const x=LISTINGS.find(l=>l.id===id);if(!x)return;
+  $("#sheetBody").innerHTML=cardHTML(withDistance([x])[0],{tile:x.kind!=="place"}).replace('class="card sticker','class="card sticker open');
+  const dl=$("#sheet");if(dl.showModal&&!dl.open)dl.showModal();else dl.setAttribute("open","");
+  document.body.classList.add("sheet-open");
+}
+function closeSheet(){const dl=$("#sheet");if(dl.open)dl.close();document.body.classList.remove("sheet-open")}
+$("#sheetX").addEventListener("click",closeSheet);
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+$("#sheet").addEventListener("close",()=>document.body.classList.remove("sheet-open"));
+$("#sheetBody").addEventListener("click",async e=>{if(await cardActions(e)){const id=$("#sheetBody .card")&&$("#sheetBody .card").dataset.card;if(id&&e.target.closest(".save"))openSheet(id)}});
+document.addEventListener("click",e=>{const r=e.target.closest("[data-sheet]");if(r){openSheet(r.dataset.sheet)}});
+loadWeather();
+
 /* ---------- quick topics ---------- */
 const TOPIC_ORDER=["free","holiday","rainy","toddler","sensory","nature","animals","library","shows","classes","races"];
 function renderTopics(){
@@ -723,15 +866,16 @@ function renderCal(){
 function render(){
   $("#kindGroup").hidden=state.view==="places"||state.view==="saved";
   $("#wkView").hidden=state.view!=="cal"||!loaded;
+  $("#dayView").hidden=state.view!=="day"||!loaded;
   if(!loaded)return;
-  const listMode=state.view!=="cal";
-  $("#calView").hidden=listMode;$("#listView").hidden=!listMode;
+  const listMode=state.view!=="cal"&&state.view!=="day";
+  $("#calView").hidden=state.view!=="cal";$("#listView").hidden=!listMode;
   $("#whenGroup").hidden=state.view!=="list";$("#sortGroup").hidden=!listMode;
   $("#sort").querySelector('option[value="date"]').hidden=state.view==="places";
   $(".searchrow").hidden=state.view==="saved"&&!saved.size;
   if($("#q").value!==state.q)$("#q").value=state.q;
   renderAcct();renderTopics();
-  if(listMode)renderList();else{renderWeekend();renderCal()}
+  if(state.view==="day")renderDay();else if(listMode)renderList();else{renderWeekend();renderCal()}
 }
 function persistFilters(){try{localStorage.setItem("fcf-filters-v2",JSON.stringify({...state,q:"",origin:state.origin==="me"?"any":state.origin,ages:[...state.ages],areas:[...state.areas],topics:[...(state.topics||[])]}))}catch(e){}}
 function activePills(){
@@ -760,7 +904,7 @@ function syncControls(){
   const pills=activePills();
   $("#activeBar").innerHTML=pills.length
     ?pills.map(([k,l])=>`<span class="pill">${esc(l)}<button type="button" data-unset="${esc(k)}" aria-label="Remove ${esc(l)}">×</button></span>`).join("")+`<button type="button" class="clear" id="clearAll">Clear all</button>`
-    :`<span>All of Northeast Florida</span>`;
+    :`<span class="allne">All of Northeast Florida</span>`;
   $("#moreLabel").textContent=pills.length?`Filters · ${pills.length}`:"Filters";
   $("#moreBtn").classList.toggle("on",pills.length>0);
 }
@@ -895,12 +1039,11 @@ async function loadListings(){
   LISTINGS=data.map(FCF.fromRow).map(x=>IM[x.id]&&(!x.image||/\.png([?#]|$)/i.test(x.image))?{...x,image:IM[x.id]}:x);PLACE_PHOTOS=null;loaded=true;render();
   const m=/[#&]e=([^&]+)/.exec(location.hash);
   if(m&&!deepDone){deepDone=true;const x=LISTINGS.find(l=>l.id===decodeURIComponent(m[1]));
-    if(x&&x.kind==="place"){state.view="places";state.q=x.name;update();toViewTop()}
-    else if(x){const t=today();let d=parse(x.start);if(d<t)d=t;state.view="cal";calY=d.getFullYear();calM=d.getMonth();openDays.clear();openDays.add(iso(d));update();
-      setTimeout(()=>{const p=document.querySelector(".panels");if(p)p.scrollIntoView({block:"start"})},60)}}
+    if(x){if(x.kind!=="place"){const t=today();const d=nextOn(x,t,addDays(t,13));if(d){DAY=iso(d);renderDay()}}openSheet(x.id)}}
 }
 let deepDone=false;
 if(/#saved\b/.test(location.hash))state.view="saved";
+(function(){const dow=new Date().getDay();const el=document.getElementById("heroWhen");if(el)el.textContent=dow>=1&&dow<=4?"today?":"this weekend?"})();
 loadListings();
 if(sb){
   sb.auth.getSession().then(({data})=>{USER=data&&data.session?data.session.user:null;if(USER)syncSaves();renderAcct()});
