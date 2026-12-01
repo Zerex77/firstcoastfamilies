@@ -408,3 +408,11 @@ footer p{margin:0}
 .xstatus.upd{background:var(--butter);color:var(--butter-ink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xstatus.cx{background:#4A1D18;color:#FFB4A8}}
 .card.cancelled h3{text-decoration:line-through;text-decoration-thickness:2px;opacity:.7}
+
+/* Happening here (place cards) */
+.happening{display:flex;flex-direction:column;gap:4px;background:var(--soft);border-radius:14px;padding:10px 12px}
+.happening .hh{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hrow{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:baseline;border:0;background:none;padding:3px 0;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.hrow .hd{font-size:.8rem;font-weight:800;color:var(--coral)}
+.hrow .hn{font-size:.88rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow:hover .hn{text-decoration:underline}
