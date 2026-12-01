@@ -9,12 +9,15 @@
 <meta property="og:title" content="First Coast Families">
 <meta property="og:description" content="What are we doing this weekend? Family events and places across Northeast Florida.">
 <meta property="og:url" content="https://firstcoastfamilies.com/">
+<meta property="og:image" content="https://firstcoastfamilies.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#CFE6FA">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -65,9 +68,10 @@
       <button type="button" data-v="cal" aria-pressed="true">Calendar</button>
       <button type="button" data-v="list" aria-pressed="false">Events</button>
       <button type="button" data-v="places" aria-pressed="false">Places</button>
-      <button type="button" data-v="trucks" aria-pressed="false">Trucks</button>
+      <button type="button" data-v="saved" aria-pressed="false">Saved<span class="savedcnt" id="savedCnt" hidden></span></button>
     </div>
     <button type="button" class="fbtn" id="moreBtn" aria-expanded="false" aria-controls="more"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M4 8h8M6.5 13h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="moreLabel">Filters</span></button>
+    <button type="button" class="fbtn near" id="nearBtn" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6" fill="currentColor"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Near me</span></button>
     <div class="activebar" id="activeBar" aria-live="polite"></div>
   </div>
   <div class="wrap fpanel" id="more" hidden>
@@ -135,6 +139,10 @@
 </section>
 
 <main class="wrap">
+  <section id="wkView" class="wk" aria-labelledby="wkh" hidden>
+    <div class="wkhead"><h2 id="wkh">This weekend</h2><button type="button" class="linkbtn" id="wkAll">See all</button></div>
+    <div class="wkrow" id="wkRow"></div>
+  </section>
   <section id="calView" aria-label="Month calendar">
     <div class="calhead">
       <div><h2 id="monthTitle">This month</h2><p class="note" id="monthCount">Loading this month's events…</p></div>
@@ -155,55 +163,12 @@
   </section>
 
   <section id="listView" hidden aria-label="List of listings">
+    <div class="searchrow"><input type="search" id="q" placeholder="Search events and places" aria-label="Search events and places" autocomplete="off" enterkeyhint="search"></div>
     <div class="resbar">
       <h2 id="count">Loading listings…</h2>
       <p class="note" id="listNote">New events are added twice a month. Confirm times with the host before you go.</p>
     </div>
     <div class="grid" id="grid"></div>
-  </section>
-  <section id="trucksView" hidden aria-label="Food trucks">
-    <div class="resbar">
-      <div><h2>Food trucks</h2><p class="note" id="truckCount">Finding food trucks…</p></div>
-      <div class="seg" id="truckWin" aria-label="When">
-        <button type="button" data-w="today" aria-pressed="false">Today</button>
-        <button type="button" data-w="weekend" aria-pressed="false">This weekend</button>
-        <button type="button" data-w="7" aria-pressed="true">This week</button>
-      </div>
-    </div>
-    <div class="sticker truckmap" id="truckMap" role="region" aria-label="Map of food truck stops"></div>
-    <div class="legend tlegend"><span><i class="dot" style="background:#FF9F80"></i> Today</span><span><i class="dot" style="background:#4FA3DB"></i> Coming up</span><span><i class="dot" style="background:#4CC38A"></i> Regular spot</span></div>
-    <p class="note" id="truckUpdated"></p>
-    <div id="truckStops"></div>
-    <div class="sectionhead" style="margin-top:28px"><h2>Regular food truck spots</h2></div>
-    <div class="grid" id="truckSpots" style="margin-top:14px"></div>
-
-    <div class="split truckown">
-      <div>
-        <h2>Run a food truck?</h2>
-        <p class="note" style="font-size:1rem;max-width:44ch;margin-top:10px">Post where you'll be and families nearby will see you on the map. It's free. Stops show up once they're approved, usually the same day.</p>
-      </div>
-      <form class="stack sticker" id="truckForm" novalidate style="padding:18px">
-        <div class="row">
-          <label class="f">Truck name<input type="text" id="tf_truck" maxlength="120" required></label>
-          <label class="f">Food<input type="text" id="tf_cuisine" maxlength="70" placeholder="Tacos, BBQ, ice cream…"></label>
-        </div>
-        <div class="row">
-          <label class="f">Date<input type="date" id="tf_date" required></label>
-          <label class="f">Hours<input type="text" id="tf_time" maxlength="50" placeholder="11 am–2 pm" required></label>
-        </div>
-        <div class="row">
-          <label class="f">Where you'll park<input type="text" id="tf_venue" maxlength="150" placeholder="Brewery, park, business…" required></label>
-          <label class="f">Nearest community<select id="tf_town"></select></label>
-        </div>
-        <label class="f">Street address<input type="text" id="tf_address" maxlength="190" placeholder="123 Main St, Jacksonville" required></label>
-        <div class="row">
-          <label class="f">Website, Facebook or Instagram<input type="url" id="tf_url" maxlength="290" placeholder="https://"></label>
-          <label class="f">Your email (not shown)<input type="email" id="tf_contact" maxlength="190"></label>
-        </div>
-        <div><button class="btn" type="submit">Post my stop</button></div>
-        <p class="note" id="tfMsg"></p>
-      </form>
-    </div>
   </section>
 </main>
 
@@ -306,7 +271,10 @@
   </div>
 </section>
 
-<footer class="wrap">First Coast Families · Jacksonville, Ponte Vedra, Nocatee, World Golf Village, St. Augustine, St. Augustine Beach, Amelia Island, Orange Park and everywhere between. · <a href="#advertise">Advertise with us</a></footer>
+<footer class="wrap">
+  <nav class="flinks" aria-label="More"><a href="#browse">Calendar</a><a href="lights.html">Christmas lights map</a><a href="#newsletter">Newsletter</a><a href="#submit">List your event free</a><a href="#advertise">Advertise</a></nav>
+  <p>First Coast Families · Jacksonville, Ponte Vedra, Nocatee, World Golf Village, St. Augustine, St. Augustine Beach, Amelia Island, Orange Park and everywhere between.</p>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
@@ -340,7 +308,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"";
 
-const DEFAULTS={view:"cal",kind:"all",ages:[],areas:[],when:"any",price:99999,origin:"any",dist:30,sort:"date",io:"any"};
+const DEFAULTS={q:"",view:"cal",kind:"all",ages:[],areas:[],when:"any",price:99999,origin:"any",dist:30,sort:"date",io:"any"};
 const fresh=()=>({...DEFAULTS,ages:new Set(),areas:new Set()});
 const state=fresh();
 let LISTINGS=[], loaded=false;
@@ -348,14 +316,17 @@ const isEditor=false;
 const openDays=new Set();
 const saved=new Set();
 try{(JSON.parse(localStorage.getItem("fcf-saved")||"[]")).forEach(n=>saved.add(n))}catch(e){}
-try{const f=JSON.parse(localStorage.getItem("fcf-filters-v2")||"null");if(f){Object.assign(state,f,{ages:new Set(f.ages||[]),areas:new Set((f.areas||[]).filter(a=>AREAS[a]))})}}catch(e){}
-if(state.origin!=="any"&&!TOWNS[state.origin])state.origin="any";
-if(!["cal","list","places","trucks"].includes(state.view))state.view="cal";
+try{const f=JSON.parse(localStorage.getItem("fcf-filters-v2")||"null");if(f){Object.assign(state,f,{q:""},{ages:new Set(f.ages||[]),areas:new Set((f.areas||[]).filter(a=>AREAS[a]))})}}catch(e){}
+if(state.origin!=="any"&&!TOWNS[state.origin])state.origin="any"; // "me" needs a fresh location each visit
+if(!["cal","list","places","saved"].includes(state.view))state.view="cal";
 if(!["all","event","concert"].includes(state.kind))state.kind="all";
-const nearName=()=>state.origin==="any"?null:TOWNS[state.origin].n;
+let ME=null;
+const originC=()=>state.origin==="me"?(ME||null):(TOWNS[state.origin]?TOWNS[state.origin].c:null);
+const originName=()=>state.origin==="me"?"you":(TOWNS[state.origin]?TOWNS[state.origin].n:null);
+const nearName=()=>originC()?originName():null;
 const scopeText=()=>state.areas.size?[...state.areas].map(a=>AREAS[a].n).join(", "):"all of Northeast Florida";
 
-$("#origin").innerHTML=ORIGINS.map(k=>`<option value="${k}">${k==="any"?"Anywhere (no limit)":TOWNS[k].n}</option>`).join("");
+$("#origin").innerHTML=ORIGINS.map(k=>`<option value="${k}">${k==="any"?"Anywhere (no limit)":TOWNS[k].n}</option>`).join("")+`<option value="me">My location</option>`;
 $("#areaSeg").innerHTML=`<button type="button" data-v="all">All areas</button>`+Object.entries(AREAS).map(([k,a])=>`<button type="button" data-v="${k}">${a.n}</button>`).join("");
 $("#ev_town").innerHTML=Object.entries(TOWNS).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join("");
 
@@ -395,8 +366,8 @@ function baseFilter(x){
   return true;
 }
 function withDistance(rows){
-  if(state.origin==="any")return rows.map(x=>({...x,mi:null}));
-  const o=TOWNS[state.origin].c;
+  const o=originC();
+  if(!o)return rows.map(x=>({...x,mi:null}));
   return rows.map(x=>({...x,mi:(typeof x.lat==="number"&&typeof x.lng==="number")?miles(o,[x.lat,x.lng]):null}))
     .filter(x=>x.mi===null||x.mi<=state.dist);
 }
@@ -427,6 +398,18 @@ function placeType(x){
   return "leaf";
 }
 function adCard(){return `<div class="card sticker ad" role="complementary" aria-label="Advertise with First Coast Families"><span class="label">For local businesses</span><h3>Run a camp, class or birthday venue?</h3><p>Get in front of parents planning their weekends across Northeast Florida.</p><a class="btn ghost" href="#advertise" style="align-self:flex-start">Ask about advertising</a></div>`}
+const hasPlace=x=>(x.venue&&!/to confirm/i.test(x.venue))||(x.kind==="place"&&typeof x.lat==="number");
+const dirUrl=x=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x.venue&&!/to confirm/i.test(x.venue)?x.venue+(/,\s*FL\b/i.test(x.venue)?"":", FL"):x.lat+","+x.lng);
+function icsFor(x){
+  const s=parse(x.start),e=parse(x.end)||s,d8=d=>iso(d).replace(/-/g,"");
+  const m=/(\d{1,2})(?::(\d\d))?\s*(am|pm)/i.exec(x.time||"");
+  let when;
+  if(m&&iso(s)===iso(e)){let h=+m[1]%12+(m[3].toLowerCase()==="pm"?12:0);const st=d8(s)+"T"+pad(h)+(m[2]||"00")+"00";const en=d8(s)+"T"+pad(Math.min(h+2,23))+(m[2]||"00")+"00";when=`DTSTART:${st}\r\nDTEND:${en}`}
+  else when=`DTSTART;VALUE=DATE:${d8(s)}\r\nDTEND;VALUE=DATE:${d8(addDays(e,1))}`;
+  const clean=v=>String(v||"").replace(/[\\;,]/g,c=>"\\"+c).replace(/\n/g," ");
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//First Coast Families//EN","BEGIN:VEVENT","UID:"+x.id+"@firstcoastfamilies.com","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",when,
+    "SUMMARY:"+clean(x.name),"LOCATION:"+clean(x.venue),"DESCRIPTION:"+clean((x.desc||"")+(x.url?" "+x.url:"")),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+}
 function cardHTML(x,opts){
   opts=opts||{};
   const isSaved=saved.has(x.id), url=safeUrl(x.url), place=x.kind==="place";
@@ -442,6 +425,7 @@ function cardHTML(x,opts){
     <p>${esc(x.desc)}</p>
     <div class="meta">${x.io==="in"?'<span class="tag">Indoors</span>':""}${extraTags.map(tg=>`<span class="tag">${esc(tg)}</span>`).join("")}</div>
     ${facts.length?`<details class="kbyg"><summary>Know before you go</summary><dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl></details>`:""}
+    <div class="cacts">${hasPlace(x)?`<a class="act" href="${esc(dirUrl(x))}" target="_blank" rel="noopener">Directions</a>`:""}${!place&&x.start?`<button type="button" class="act" data-act="cal" data-id="${esc(x.id)}">Add to calendar</button>`:""}<button type="button" class="act" data-act="share" data-id="${esc(x.id)}">Share</button></div>
     <div class="cfoot"><span class="price${x.price===0?" free":""}">${esc(priceText(x))}</span><span class="dist">${x.mi==null?"":x.mi.toFixed(1)+" mi"}</span>
       <span class="linky">${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Details</a>`:""}<button class="save" type="button" data-id="${esc(x.id)}" aria-pressed="${isSaved}">${isSaved?"★ Saved":"☆ Save"}</button></span></div>
     ${isEditor?`<div class="ownerbar"><button class="btn ghost small" type="button" data-feature="${esc(x.id)}">${x.sponsored?"Remove featured":"Make featured"}</button><button class="btn warn small" type="button" data-unpublish="${esc(x.id)}">Unpublish</button></div>`:""}`;
@@ -462,9 +446,24 @@ function cardHTML(x,opts){
 }
 
 /* ---------- list view ---------- */
+const norm=s=>String(s||"").toLowerCase();
+function matchesQ(x){
+  if(!state.q)return true;
+  const hay=norm([x.name,x.venue,x.desc,(x.tags||[]).join(" "),AREAS[areaOf(x)].n].join(" "));
+  return norm(state.q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
+}
+function renderSaved(){
+  const rows=withDistance(LISTINGS.filter(x=>saved.has(x.id)&&(x.kind==="place"||notPast(x))&&matchesQ(x)));
+  rows.sort((a,b)=>(a.kind==="place")-(b.kind==="place")||String(a.start||"").localeCompare(String(b.start||""))||String(a.name).localeCompare(b.name));
+  $("#listNote").textContent="Saved on this device. Tap ★ Saved again to remove one.";
+  $("#count").textContent=rows.length?rows.length+" saved":"Nothing saved yet";
+  $("#grid").innerHTML=rows.length?rows.map(x=>cardHTML(x,{tile:x.kind!=="place"})).join(""):`<div class="empty"><h3>Your shortlist lives here</h3><p>Tap <b>☆ Save</b> on any event or place and it'll wait for you here, even after you close the site.</p><p style="margin-top:12px"><button type="button" class="btn small" data-goview="list">Browse events</button></p></div>`;
+}
 function renderList(){
+  if(state.view==="saved")return renderSaved();
   const t=today(), win=windowFor(state.when), placesMode=state.view==="places";
   let rows=LISTINGS.filter(x=>{
+    if(!matchesQ(x))return false;
     if(placesMode)return x.kind==="place"&&baseFilter(x);
     if(x.kind==="place")return false;
     if(!notPast(x))return false;const s=parse(x.start),e=parse(x.end)||s;if(win&&(s>win[1]||e<win[0]))return false;
@@ -486,11 +485,41 @@ function renderList(){
   $("#listNote").textContent=placesMode?"Good any day. Check hours before you go; some places close one or two days a week.":"New events are added twice a month. Confirm times with the host before you go.";
   const noun=placesMode?(rows.length===1?" place":" places"):(rows.length===1?" upcoming event":" upcoming events");
   $("#count").textContent=rows.length+noun+(nearName()?" within "+state.dist+" mi of "+nearName():" in "+scopeText());
-  if(!rows.length){$("#grid").innerHTML=`<div class="empty"><h3>Nothing matches yet</h3><p>${placesMode?"Try another area, a longer drive or a higher price limit.":"Try a wider date range, another area or a higher price limit."}</p></div>`;return}
+  if(state.q)$("#count").textContent=rows.length+noun+` matching "${state.q}"`;
+  if(!rows.length){const n=activePills().length;$("#grid").innerHTML=`<div class="empty"><h3>Nothing matches yet</h3><p>${state.q?"Check the spelling or try a shorter word.":placesMode?"Try another area, a longer drive or a higher price limit.":"Try a wider date range, another area or a higher price limit."}</p>${n||state.q?`<p style="margin-top:12px"><button type="button" class="btn small" data-reset="1">Clear search and filters</button></p>`:""}</div>`;return}
   let html="";rows.forEach((x,i)=>{if(i===5)html+=adCard();html+=cardHTML(x,{tile:!placesMode})});
   if(rows.length&&rows.length<=5)html+=adCard();
   $("#grid").innerHTML=html;
 }
+
+/* ---------- this weekend ---------- */
+function renderWeekend(){
+  const [a,b]=windowFor("weekend");
+  const rows=withDistance(LISTINGS.filter(x=>x.kind!=="place"&&x.start&&notPast(x)&&(state.kind==="all"||x.kind===state.kind)&&baseFilter(x)&&(()=>{const s=parse(x.start),e=parse(x.end)||s;return s<=b&&e>=a})()));
+  rows.sort((p,q)=>(q.sponsored?1:0)-(p.sponsored?1:0)||(spanDays(p)>=4)-(spanDays(q)>=4)||(p.price===0?0:1)-(q.price===0?0:1)||(p.mi??999)-(q.mi??999)||parse(p.start)-parse(q.start));
+  const pick=rows.slice(0,10);
+  const t=today(), lab=d=>iso(d)===iso(t)?"Today":d.toLocaleDateString("en-US",{weekday:"short"});
+  $("#wkAll").hidden=!pick.length;
+  $("#wkRow").innerHTML=pick.length?pick.map(x=>{const s=parse(x.start);const d=s<a?a:s;const multi=spanDays(x)>1;
+    return `<button type="button" class="wkcard sticker${x.sponsored?" sponsored":""}" data-open="${esc(x.id)}" data-day="${iso(d)}">
+      <span class="wkday">${multi?"Fri–Sun":esc(lab(d))}${x.time&&!multi?" · "+esc(x.time):""}</span>
+      <b>${x.sponsored?"★ ":""}${esc(x.name)}</b>
+      <span class="wkmeta">${esc(AREAS[areaOf(x)].n)}${x.mi!=null?" · "+x.mi.toFixed(0)+" mi":""}</span>
+      <span class="wkprice${x.price===0?" free":""}">${esc(priceText(x))}</span></button>`}).join("")
+    :`<p class="note">Nothing dated this weekend${activePills().length?" with these filters":""} yet. <button type="button" class="linkbtn" data-goview="places">See places that are good any day</button></p>`;
+}
+$("#wkRow").addEventListener("click",e=>{
+  const c=e.target.closest("[data-open]");if(!c)return;
+  const k=c.dataset.day, d=parse(k);calY=d.getFullYear();calM=d.getMonth();openDays.clear();openDays.add(k);render();
+  const panel=document.querySelector(".panels");if(panel)panel.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+});
+$("#wkAll").addEventListener("click",()=>{state.view="list";state.when="weekend";update();toViewTop()});
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-goview]");if(g){state.view=g.dataset.goview;update();toViewTop();return}
+  const r=e.target.closest("[data-reset]");if(r){const v=state.view;Object.assign(state,fresh(),{view:v});update()}
+});
+let qT=null;
+$("#q").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>{state.q=e.target.value.trim();render()},120)});
 
 /* ---------- calendar view ---------- */
 function closedOn(x,day){const h=(x.hours||"").toLowerCase();const dn=["sun","mon","tue","wed","thu","fri","sat"][day.getDay()];
@@ -547,9 +576,10 @@ function renderCal(){
     if(openHere.length){
       html+=`<div class="panels">`+openHere.map(k=>{
         const day=parse(k), items=byDay[k]||[], runs=long.filter(x=>parse(x.start)<=day&&(parse(x.end)||parse(x.start))>=day);
-        return `<div class="panel"><h3>${esc(fmtLong(day))} <small>${items.length} ${items.length===1?"thing":"things"} to do</small><button class="btn ghost small close" type="button" data-close="${k}">Close</button></h3>
-          ${items.length?`<div class="grid">${items.map(cardHTML).join("")}</div>`:`<p class="note" style="margin-top:8px">${runs.length?"No one-day events on this day, but these are running:":"Nothing scheduled on this day yet."}</p>`}
-          ${runs.length?`<div class="sub-h">${items.length?"Also happening":"Running this day"}</div><div class="grid">${runs.map(cardHTML).join("")}</div>`:""}</div>`;
+        return `<div class="panel"><h3>${esc(fmtLong(day))} <small>${items.length+runs.length?(items.length+runs.length)+" "+(items.length+runs.length===1?"thing":"things")+" to do":"Places open today"}</small><button class="btn ghost small close" type="button" data-close="${k}">Close</button></h3>
+          ${items.length?`<div class="grid">${items.map(cardHTML).join("")}</div>`:`<p class="note" style="margin-top:8px">${runs.length?"No one-day events on this day, but these are running:":"No events on this day yet. These places are open:"}</p>`}
+          ${runs.length?`<div class="sub-h">${items.length?"Also happening":"Running this day"}</div><div class="grid">${runs.map(cardHTML).join("")}</div>`:""}
+          ${!items.length&&!runs.length?`<div class="grid" style="margin-top:12px">${anyDay(day).map(cardHTML).join("")}</div>`:""}</div>`;
       }).join("")+`</div>`;
     }
   }
@@ -557,31 +587,26 @@ function renderCal(){
 }
 
 function render(){
-  const trucks=state.view==="trucks";
-  $("#trucksView").hidden=!trucks;
-  ["kindGroup","ageGroup","priceGroup","ioGroup"].forEach(id=>$("#"+id).hidden=trucks||(id==="kindGroup"&&state.view==="places"));
-  if(trucks){$("#calView").hidden=true;$("#listView").hidden=true;$("#whenGroup").hidden=true;$("#sortGroup").hidden=true;if(window.renderTrucks)renderTrucks();return}
+  $("#kindGroup").hidden=state.view==="places"||state.view==="saved";
+  $("#wkView").hidden=state.view!=="cal"||!loaded;
   if(!loaded)return;
   const listMode=state.view!=="cal";
   $("#calView").hidden=listMode;$("#listView").hidden=!listMode;
   $("#whenGroup").hidden=state.view!=="list";$("#sortGroup").hidden=!listMode;
   $("#sort").querySelector('option[value="date"]').hidden=state.view==="places";
-  if(listMode)renderList();else renderCal();
+  $(".searchrow").hidden=state.view==="saved"&&!saved.size;
+  if($("#q").value!==state.q)$("#q").value=state.q;
+  if(listMode)renderList();else{renderWeekend();renderCal()}
 }
-function persistFilters(){try{localStorage.setItem("fcf-filters-v2",JSON.stringify({...state,ages:[...state.ages],areas:[...state.areas]}))}catch(e){}}
+function persistFilters(){try{localStorage.setItem("fcf-filters-v2",JSON.stringify({...state,q:"",origin:state.origin==="me"?"any":state.origin,ages:[...state.ages],areas:[...state.areas]}))}catch(e){}}
 function activePills(){
   const p=[];
-  if(state.view==="trucks"){
-    state.areas.forEach(a=>p.push(["area:"+a,AREAS[a].n]));
-    if(state.origin!=="any")p.push(["origin","Within "+state.dist+" mi of "+TOWNS[state.origin].n]);
-    return p;
-  }
   if(state.kind!=="all"&&state.view!=="places")p.push(["kind",{event:"Events only",concert:"Concerts only"}[state.kind]]);
   state.areas.forEach(a=>p.push(["area:"+a,AREAS[a].n]));
   state.ages.forEach(a=>p.push(["age:"+a,"Ages "+AGE_LABEL[a]]));
   if(state.view==="list"&&state.when!=="any")p.push(["when",{weekend:"This weekend","7":"Next 7 days","30":"Next 30 days"}[state.when]]);
   if(state.price!==99999)p.push(["price",state.price===0?"Free only":"Under $"+state.price]);
-  if(state.origin!=="any")p.push(["origin","Within "+state.dist+" mi of "+TOWNS[state.origin].n]);
+  if(originC())p.push(["origin",state.origin==="me"?"Within "+state.dist+" mi of you":"Within "+state.dist+" mi of "+originName()]);
   if(state.io!=="any")p.push(["io",state.io==="in"?"Indoor":"Outdoor"]);
   return p;
 }
@@ -592,7 +617,10 @@ function syncControls(){
   document.querySelectorAll("#areaSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==="all"?state.areas.size===0:state.areas.has(b.dataset.v)));
   $("#when").value=state.when;$("#price").value=state.price;$("#origin").value=state.origin;$("#dist").value=state.dist;$("#sort").value=state.sort;$("#indoor").value=state.io;
   $("#distOut").textContent=state.dist+" mi";
-  $("#distGroup").hidden=state.origin==="any";
+  $("#distGroup").hidden=!originC();
+  $("#origin").value=originC()?state.origin:(state.origin==="me"?"any":state.origin);
+  $("#nearBtn").setAttribute("aria-pressed",state.origin==="me"&&!!ME);$("#nearBtn").querySelector("span").textContent=state.origin==="me"&&ME?"Near me ✓":"Near me";
+  const sc=$("#savedCnt");sc.hidden=!saved.size;sc.textContent=saved.size;
   const pills=activePills();
   $("#activeBar").innerHTML=pills.length
     ?pills.map(([k,l])=>`<span class="pill">${esc(l)}<button type="button" data-unset="${esc(k)}" aria-label="Remove ${esc(l)}">×</button></span>`).join("")+`<button type="button" class="clear" id="clearAll">Clear all</button>`
@@ -618,7 +646,18 @@ $("#kindSeg").addEventListener("click",e=>{const b=e.target.closest("button");if
 $("#ageSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;state.ages.has(v)?state.ages.delete(v):state.ages.add(v);update()});
 $("#when").addEventListener("change",e=>{state.when=e.target.value;update()});
 $("#price").addEventListener("change",e=>{state.price=+e.target.value;update()});
-$("#origin").addEventListener("change",e=>{state.origin=e.target.value;update()});
+$("#origin").addEventListener("change",e=>{if(e.target.value==="me"){locate();return}state.origin=e.target.value;update()});
+function locate(){
+  const b=$("#nearBtn");
+  if(state.origin==="me"&&ME){state.origin="any";update();return}
+  if(!navigator.geolocation){b.title="Location isn't available. Pick a town under Filters.";setPanel(true);$("#origin").focus();return}
+  b.disabled=true;b.querySelector("span").textContent="Finding you…";
+  navigator.geolocation.getCurrentPosition(p=>{
+    b.disabled=false;ME=[p.coords.latitude,p.coords.longitude];state.origin="me";if(state.sort==="date"&&state.view==="places")state.sort="dist";update();
+  },()=>{b.disabled=false;b.querySelector("span").textContent="Near me";state.origin==="me"&&(state.origin="any");setPanel(true);$("#origin").value="any";$("#origin").focus();
+    const n=$("#activeBar");n.insertAdjacentHTML("afterbegin",`<span class="hint">Location is off. Pick a town instead.</span>`)},{timeout:10000,maximumAge:600000});
+}
+$("#nearBtn").addEventListener("click",locate);
 $("#dist").addEventListener("input",e=>{state.dist=+e.target.value;update()});
 $("#sort").addEventListener("change",e=>{state.sort=e.target.value;update()});
 $("#indoor").addEventListener("change",e=>{state.io=e.target.value;update()});
@@ -632,8 +671,20 @@ $("#todayM").addEventListener("click",()=>{const t=today();calY=t.getFullYear();
 $("#ribbon").addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(!b)return;const k=b.dataset.jump;const d=parse(k);const t=today();const target=d<t?iso(t):k;openDays.clear();openDays.add(target);render()});
 
 async function cardActions(e){
+  const a=e.target.closest("[data-act]");
+  if(a){const x=LISTINGS.find(l=>l.id===a.dataset.id);if(!x)return true;
+    if(a.dataset.act==="cal"){
+      const blob=new Blob([icsFor(x)],{type:"text/calendar"}),u=URL.createObjectURL(blob),l=document.createElement("a");
+      l.href=u;l.download=slug(x.name).replace(/-[a-z0-9]{4}$/,"")+".ics";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+      a.textContent="Added ✓";setTimeout(()=>{a.textContent="Add to calendar"},2500);
+    }else{
+      const url=location.origin+location.pathname+"#e="+encodeURIComponent(x.id), text=(x.kind==="place"?"":whenText(x)+" · ")+x.name;
+      try{if(navigator.share){await navigator.share({title:x.name,text,url});return true}}catch(err){if(err&&err.name==="AbortError")return true}
+      try{await navigator.clipboard.writeText(url);a.textContent="Link copied ✓";setTimeout(()=>{a.textContent="Share"},2500)}catch(err){prompt("Copy this link:",url)}
+    }
+    return true}
   const s=e.target.closest(".save");
-  if(s){const id=s.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem("fcf-saved",JSON.stringify([...saved]))}catch(err){}render();return true}
+  if(s){const id=s.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem("fcf-saved",JSON.stringify([...saved]))}catch(err){}update();return true}
   return false;
 }
 $("#grid").addEventListener("click",cardActions);
@@ -692,19 +743,23 @@ $("#evForm").addEventListener("submit",async e=>{
 
 /* ---------- boot ---------- */
 syncControls();
-$("#calView").hidden=state.view!=="cal";$("#listView").hidden=state.view==="cal"||state.view==="trucks";$("#trucksView").hidden=state.view!=="trucks";
+$("#calView").hidden=state.view!=="cal";$("#listView").hidden=state.view==="cal";
 const sb=FCF.client();
 async function loadListings(){
   if(!sb){$("#monthCount").textContent="Listings are being set up. Check back soon.";$("#cal").innerHTML=`<div class="empty" style="padding:40px 16px"><h3>Almost ready</h3><p>This month's events will appear here shortly.</p></div>`;return}
   const {data,error}=await sb.from("listings").select("*").limit(2000);
   if(error){$("#monthCount").textContent="Couldn't load listings. Reload the page to try again.";return}
   LISTINGS=data.map(FCF.fromRow);loaded=true;render();
+  const m=/[#&]e=([^&]+)/.exec(location.hash);
+  if(m&&!deepDone){deepDone=true;const x=LISTINGS.find(l=>l.id===decodeURIComponent(m[1]));
+    if(x&&x.kind==="place"){state.view="places";state.q=x.name;update();toViewTop()}
+    else if(x){const t=today();let d=parse(x.start);if(d<t)d=t;state.view="cal";calY=d.getFullYear();calM=d.getMonth();openDays.clear();openDays.add(iso(d));update();
+      setTimeout(()=>{const p=document.querySelector(".panels");if(p)p.scrollIntoView({block:"start"})},60)}}
 }
+let deepDone=false;
 loadListings();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&loaded)loadListings()});
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/trucks.js"></script>
 
 </body>
 </html>
