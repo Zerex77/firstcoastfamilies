@@ -287,3 +287,12 @@ footer{padding-block:30px;color:var(--muted);font-size:.86rem;font-weight:600}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .truckmap .leaflet-tile-pane{filter:invert(.92) hue-rotate(180deg) saturate(.5) brightness(.95)}}
 :root[data-theme="dark"] .truckmap .leaflet-tile-pane{filter:invert(.92) hue-rotate(180deg) saturate(.5) brightness(.95)}
 @media (prefers-reduced-motion:reduce){.truck-pin.is-today .tp-body{animation:none}}
+
+/* Christmas lights promo (shown Nov 10 – Jan 18) */
+.lightspromo{display:flex;align-items:center;gap:14px;margin-block:14px 4px;padding:12px 16px;border-radius:20px;background:#0E1A2E;color:#EAF2FB;text-decoration:none;box-shadow:0 5px 0 var(--shadow)}
+.lightspromo:hover{color:#EAF2FB}
+.lightspromo > span:nth-child(2){flex:1;display:flex;flex-direction:column;min-width:0}
+.lightspromo strong{font-family:var(--f-display);font-weight:800;font-size:1.15rem}
+.lightspromo > span:nth-child(2) span{color:#A9BCD3;font-size:.88rem;font-weight:600}
+.lightspromo .go{flex:none;background:#FFC940;color:#3A2A00;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.86rem}
+@media (max-width:560px){.lightspromo .go{display:none}.lightspromo svg{width:42px}}

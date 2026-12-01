@@ -12,6 +12,8 @@ Live at https://firstcoastfamilies.com (GitHub Pages + Supabase).
 | `css/site.css` | Shared styles (pastel-blue design, light and dark) |
 | `js/config.js` | Your Supabase URL and anon key |
 | `js/data.js` | Database client and row mapping shared by both pages |
+| `lights.html` + `js/lights.js` | Christmas Lights Map: glowing map pins, "Lit" votes, driving-tour builder, add-a-display and owner-removal forms |
+| `supabase/lights.sql` | Tables for light displays and votes, plus the 18 seeded 2026 displays |
 | `js/trucks.js` | Food truck tab: map with truck icons, stops list, regular spots, owner form |
 | `data/trucks.json` | Food truck spots and scheduled stops, refreshed weekly by a scheduled task |
 | `data/sweep.json` | New events found by the twice-a-month scheduled task; imported from the admin page |
@@ -46,3 +48,14 @@ Live at https://firstcoastfamilies.com (GitHub Pages + Supabase).
 - Every Thursday morning a scheduled task checks public sources (tourism and city calendars, markets, food truck parks, rallies, truck websites) and rewrites `data/trucks.json`. It publishes straight to the site, no review step.
 - Most trucks only post on Facebook and Instagram, which can't be read automatically, so truck owners can post their own stops with the "Run a food truck?" form. Those land in the admin review queue; approving one looks up the address and pins it on the map.
 - The map uses OpenStreetMap tiles, which are free for light use. If traffic grows a lot, switch to a hosted tile plan (for example MapTiler or Stadia Maps) in `js/trucks.js`.
+
+## Christmas Lights Map
+
+1. Supabase → SQL Editor → paste `supabase/lights.sql` → Run.
+2. Open `/admin.html` → **Christmas lights** → tap **Pin missing locations** (takes about 20 seconds; it looks up each address on OpenStreetMap).
+3. Share `firstcoastfamilies.com/lights.html` in local Facebook groups and Nextdoor.
+
+- New displays from the public form land in the review queue; approving one pins it on the map.
+- "Is this your home?" requests also land in the queue. Approving a removal deletes the display.
+- **Make featured** on the admin page gives a display a gold ring and puts it at the top of the list: that's the spot to sell to light installers and sponsors.
+- Displays disappear a week after their last night. The homepage banner shows Nov 10 to Jan 18.

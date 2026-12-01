@@ -87,6 +87,12 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
       <div class="live" id="live"></div>
     </section>
 
+    <section class="sticker box" aria-labelledby="xh">
+      <div class="sectionhead"><h2 id="xh">Christmas lights</h2><div class="row"><a href="lights.html">Open map</a><button class="btn small" type="button" id="pinBtn">Pin missing locations</button></div></div>
+      <p class="note" id="pinMsg">Displays without a map pin get one from their address. Run this after loading supabase/lights.sql.</p>
+      <div class="live" id="xlist"><p class="note">Loading…</p></div>
+    </section>
+
     <section class="sticker box" aria-labelledby="ih">
       <h2 id="ih">Ad inquiries</h2>
       <div class="qlist" id="ilist"><p class="note">Loading…</p></div>
@@ -122,7 +128,7 @@ async function start(){
   const {data:isAdmin}=await sb.rpc("is_admin");
   if(!isAdmin){$("#adminSql").textContent=`insert into public.admins (user_id) values ('${session.user.id}');`;show("notAdmin");return}
   show("panel");
-  await Promise.all([loadPending(),loadLive(),loadNews(),loadInquiries()]);
+  await Promise.all([loadPending(),loadLive(),loadNews(),loadInquiries(),loadLights()]);
 }
 
 $("#signinForm").addEventListener("submit",async e=>{
@@ -139,13 +145,13 @@ async function loadPending(){
   if(error){$("#qlist").innerHTML=`<p class="err">Couldn't load the queue: ${esc(error.message)}</p>`;return}
   PENDING=data;renderPending();
 }
-function whenText(x){if(x.kind==="truck")return (x.date||"")+(x.time?" · "+x.time:"");if(!x.start)return x.hours||"";let t=x.start+(x.end&&x.end!==x.start?" → "+x.end:"");if(x.time)t+=" · "+x.time;return t}
+function whenText(x){if(x.kind==="lights")return [x.starts,x.ends].filter(Boolean).join(" → ")+(x.hours?" · "+x.hours:"");if(x.kind==="lights-remove")return x.what==="remove"?"Owner asks to remove this display":"Owner asks to fix the details";if(x.kind==="truck")return (x.date||"")+(x.time?" · "+x.time:"");if(!x.start)return x.hours||"";let t=x.start+(x.end&&x.end!==x.start?" → "+x.end:"");if(x.time)t+=" · "+x.time;return t}
 function renderPending(){
   $("#stPending").textContent=PENDING.length;
   if(!PENDING.length){$("#qlist").innerHTML=`<p class="note">Nothing waiting. Tap Import new finds after the sweep runs on the 1st and 15th.</p>`;return}
   $("#qlist").innerHTML=PENDING.map(s=>{const x=s.item||{},url=safeUrl(x.url);const d0=x.kind==="truck"?x.date:x.start;const past=d0&&(x.kind==="truck"?x.date:(x.end||x.start))<todayIso();
     return `<div class="qitem"><div>
-      <div class="src">${x.closure?"Possible closure · ":""}${x.kind==="truck"?"Food truck stop":(s.source==="sweep"?"Sweep":"Venue submission")} · ${esc(x.kind==="truck"?(x.cuisine||"truck"):(x.kind||"event"))} · ${esc(x.county||"")}</div>
+      <div class="src">${x.closure?"Possible closure · ":""}${x.kind==="truck"?"Food truck stop":x.kind==="lights"?"Christmas lights":x.kind==="lights-remove"?"Lights · owner request":(s.source==="sweep"?"Sweep":"Venue submission")} · ${esc(x.kind==="truck"?(x.cuisine||"truck"):x.kind==="lights"?(x.lightKind||"")+(x.town?" · "+x.town:"")+(x.radio?" · "+x.radio:""):x.kind==="lights-remove"?"":(x.kind||"event"))} · ${esc(x.county||"")}</div>
       <h3>${esc(x.name)}</h3>
       <div class="when">${esc(whenText(x))}${x.venue?" · "+esc(x.venue):""}</div>${x.address?`<p class="note">${esc(x.address)}</p>`:""}
       <p class="note">${esc(x.desc||"")} ${x.price===0?"Free.":typeof x.price==="number"?"$"+x.price+".":""} ${esc(x.ageNote||(x.ages||[]).map(a=>AGE[a]).join(", "))}</p>
@@ -154,7 +160,7 @@ function renderPending(){
       ${x.contact?`<p class="note">Contact: ${esc(x.contact)}</p>`:""}
       ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Source</a>`:""}
     </div><div class="qact">
-      <button class="btn small" type="button" data-approve="${s.id}">${x.closure?"Unpublish listing":"Approve"}</button>
+      <button class="btn small" type="button" data-approve="${s.id}">${x.closure?"Unpublish listing":x.kind==="lights-remove"?(x.what==="remove"?"Remove display":"Mark done"):"Approve"}</button>
       <button class="btn warn small" type="button" data-reject="${s.id}">Reject</button>
     </div></div>`}).join("");
 }
@@ -165,6 +171,16 @@ $("#qlist").addEventListener("click",async e=>{
   if(approve&&s.item&&s.item.closure&&s.item.listingId){
     const {error}=await sb.from("listings").delete().eq("id",s.item.listingId);
     if(error){alertRow(b,"Couldn't unpublish: "+error.message);return}
+  }else if(approve&&s.item&&s.item.kind==="lights"){
+    const x=s.item;const g=await geocode(x.address);
+    const kinds=["house","street","walk","ticketed"];
+    const {error}=await sb.from("light_displays").insert({name:x.name,kind:kinds.includes(x.lightKind)?x.lightKind:"house",address:x.address||null,area:x.area||null,
+      lat:g?g[0]:x.lat??null,lng:g?g[1]:x.lng??null,starts:x.starts||null,ends:x.ends||null,hours:x.hours||null,radio:x.radio||null,
+      description:x.desc||null,url:/^https?:\/\//i.test(x.url||"")?x.url:null,source:"community"});
+    if(error){alertRow(b,"Couldn't publish: "+error.message+(/light_displays/.test(error.message)?" (run supabase/lights.sql first)":""));return}
+    loadLights();
+  }else if(approve&&s.item&&s.item.kind==="lights-remove"){
+    if(s.item.what==="remove"){const {error}=await sb.from("light_displays").delete().eq("id",s.item.displayId);if(error){alertRow(b,"Couldn't remove: "+error.message);return}loadLights()}
   }else if(approve&&s.item&&s.item.kind==="truck"){
     const x=s.item;let lat=x.lat,lng=x.lng;
     try{
@@ -183,6 +199,16 @@ $("#qlist").addEventListener("click",async e=>{
   if(error){alertRow(b,"Couldn't update: "+error.message);return}
   PENDING=PENDING.filter(p=>p.id!==id);renderPending();if(approve)loadLive();
 });
+async function geocode(address){
+  if(!address)return null;
+  try{
+    const q=/\bFL\b|Florida/i.test(address)?address:address+", FL";
+    const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q="+encodeURIComponent(q),{headers:{"Accept":"application/json"}});
+    const g=r.ok?await r.json():[];
+    if(g[0]&&Math.abs(+g[0].lat-30.2)<1.2&&Math.abs(+g[0].lon+81.5)<1.2)return [+g[0].lat,+g[0].lon];
+  }catch(err){}
+  return null;
+}
 function alertRow(b,text){const q=b.closest(".qitem");q.querySelectorAll("button").forEach(x=>x.disabled=false);let m=q.querySelector(".err");if(!m){m=document.createElement("p");m.className="err";q.firstElementChild.appendChild(m)}m.textContent=text}
 
 $("#importBtn").addEventListener("click",async()=>{
@@ -231,6 +257,44 @@ $("#live").addEventListener("click",async e=>{
   if(u){if(u.dataset.confirm!=="1"){u.dataset.confirm="1";u.textContent="Tap again to unpublish";return}
     u.disabled=true;const {error}=await sb.from("listings").delete().eq("id",u.dataset.unpublish);
     if(!error){LIVE=LIVE.filter(x=>x.id!==u.dataset.unpublish);$("#stLive").textContent=LIVE.length;renderLive()}else u.disabled=false}
+});
+
+/* ---------- Christmas lights ---------- */
+let LIGHTS=[];
+async function loadLights(){
+  const [{data,error},{data:cnt}]=await Promise.all([sb.from("light_displays").select("*").order("name"),sb.rpc("light_vote_counts")]);
+  if(error){$("#xlist").innerHTML=`<p class="note">The lights map isn't set up yet. Run supabase/lights.sql in the SQL editor.</p>`;return}
+  const votes={};(cnt||[]).forEach(r=>votes[r.display_id]=Number(r.votes));
+  LIGHTS=data.map(r=>({...r,votes:votes[r.id]||0}));renderLights();
+}
+function renderLights(){
+  const missing=LIGHTS.filter(r=>typeof r.lat!=="number").length;
+  $("#pinMsg").textContent=`${LIGHTS.length} displays live${missing?` · ${missing} still need a map pin`:" · all pinned"}.`;
+  $("#xlist").innerHTML=LIGHTS.length?LIGHTS.slice().sort((a,b)=>b.votes-a.votes).map(r=>`<div class="lrow"><div><b>${r.featured?"★ ":""}${esc(r.name)}</b>
+      <span class="note">${esc(r.kind)} · ${r.votes} lit · ${typeof r.lat==="number"?"pinned":"no pin"} · ${esc(r.address||"")}</span></div>
+      <div class="qact"><button class="btn ghost small" type="button" data-lfeature="${r.id}">${r.featured?"Remove featured":"Make featured"}</button>
+      <button class="btn warn small" type="button" data-lremove="${r.id}">Remove</button></div></div>`).join(""):`<p class="note">No displays yet.</p>`;
+}
+$("#xlist").addEventListener("click",async e=>{
+  const f=e.target.closest("[data-lfeature]");
+  if(f){const r=LIGHTS.find(x=>x.id===f.dataset.lfeature);f.disabled=true;const {error}=await sb.from("light_displays").update({featured:!r.featured}).eq("id",r.id);if(!error){r.featured=!r.featured;renderLights()}else f.disabled=false;return}
+  const u=e.target.closest("[data-lremove]");
+  if(u){if(u.dataset.confirm!=="1"){u.dataset.confirm="1";u.textContent="Tap again to remove";return}
+    u.disabled=true;const {error}=await sb.from("light_displays").delete().eq("id",u.dataset.lremove);
+    if(!error){LIGHTS=LIGHTS.filter(x=>x.id!==u.dataset.lremove);renderLights()}else u.disabled=false}
+});
+$("#pinBtn").addEventListener("click",async()=>{
+  const btn=$("#pinBtn"),msg=$("#pinMsg"),todo=LIGHTS.filter(r=>typeof r.lat!=="number"&&r.address);
+  if(!todo.length){msg.textContent="Every display already has a map pin.";return}
+  btn.disabled=true;let ok=0,miss=[];
+  for(let i=0;i<todo.length;i++){
+    const r=todo[i];msg.className="note";msg.textContent=`Pinning ${i+1} of ${todo.length}: ${r.name}…`;
+    const g=await geocode(r.address);
+    if(g){const {error}=await sb.from("light_displays").update({lat:g[0],lng:g[1]}).eq("id",r.id);if(!error){r.lat=g[0];r.lng=g[1];ok++}else miss.push(r.name)}else miss.push(r.name);
+    await new Promise(res=>setTimeout(res,1100)); // OpenStreetMap's lookup allows about one request a second
+  }
+  btn.disabled=false;renderLights();
+  msg.className=miss.length?"err":"ok";msg.textContent=`Pinned ${ok}.`+(miss.length?` Couldn't find: ${miss.join(", ")}. Fix the address in Supabase (Table editor → light_displays) or remove it.`:"");
 });
 
 /* ---------- ad inquiries ---------- */
