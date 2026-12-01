@@ -1039,9 +1039,7 @@ async function loadListings(){
   LISTINGS=data.map(FCF.fromRow).map(x=>IM[x.id]&&(!x.image||/\.png([?#]|$)/i.test(x.image))?{...x,image:IM[x.id]}:x);PLACE_PHOTOS=null;loaded=true;render();
   const m=/[#&]e=([^&]+)/.exec(location.hash);
   if(m&&!deepDone){deepDone=true;const x=LISTINGS.find(l=>l.id===decodeURIComponent(m[1]));
-    if(x&&x.kind==="place"){state.view="places";state.q=x.name;update();toViewTop()}
-    else if(x){const t=today();let d=parse(x.start);if(d<t)d=t;state.view="cal";calY=d.getFullYear();calM=d.getMonth();openDays.clear();openDays.add(iso(d));update();
-      setTimeout(()=>{const p=document.querySelector(".panels");if(p)p.scrollIntoView({block:"start"})},60)}}
+    if(x){if(x.kind!=="place"){const t=today();const d=nextOn(x,t,addDays(t,13));if(d){DAY=iso(d);renderDay()}}openSheet(x.id)}}
 }
 let deepDone=false;
 if(/#saved\b/.test(location.hash))state.view="saved";
