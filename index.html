@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/site.css?v=20261201d">
+<link rel="stylesheet" href="css/site.css?v=20261201e">
 </head>
 <body>
 
@@ -231,51 +231,30 @@
 
 
 <section class="wrap" id="advertise" style="padding-block:48px 8px">
-  <div class="split">
-    <div>
-      <h2>Reach First Coast families</h2>
-      <p class="note" style="font-size:1rem;max-width:46ch;margin-top:10px">Parents from Fernandina to St. Augustine use this site to plan their weekends. If you run a camp, class, party venue or family business, we can put you in front of them.</p>
-      <ul class="note" style="font-size:.98rem;margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
-        <li><strong style="color:var(--ink)">Featured listings</strong> pinned to the top with a gold star</li>
-        <li><strong style="color:var(--ink)">Sponsorships</strong> on the calendar and around the site</li>
-        <li><strong style="color:var(--ink)">Camp guide listings</strong>: spring break and summer camps in front of parents while they're choosing</li>
-        <li><strong style="color:var(--ink)">Christmas Lights Map sponsor</strong>: your name on the map families drive by every December night</li>
-      </ul>
-    </div>
-    <form class="stack sticker" id="adForm" novalidate style="padding:18px">
-      <h3 style="font-size:1.25rem">Ask about advertising</h3>
-      <div class="row">
-        <label class="f">Business name<input type="text" id="ad_business" maxlength="150" required></label>
-        <label class="f">Your name<input type="text" id="ad_name" maxlength="120"></label>
-      </div>
-      <div class="row">
-        <label class="f">Email<input type="email" id="ad_email" maxlength="190" required></label>
-        <label class="f">Phone (optional)<input type="text" id="ad_phone" maxlength="40" inputmode="tel"></label>
-      </div>
-      <div class="chk" aria-label="What you're interested in">
-        <label><input type="checkbox" id="ai_featured" value="Featured listing"> Featured listing</label>
-        <label><input type="checkbox" id="ai_sponsor" value="Sponsorship"> Sponsorship</label>
-        <label><input type="checkbox" id="ai_news" value="Lights Map sponsor"> Lights Map sponsor</label>
-        <label><input type="checkbox" id="ai_camps" value="Camp guide listing"> Camp guide listing</label>
-        <label><input type="checkbox" id="ai_unsure" value="Not sure yet"> Not sure yet</label>
-      </div>
-      <label class="f">Tell us a little about your business<textarea id="ad_msg" rows="3" maxlength="1500"></textarea></label>
-      <div><button class="btn" type="submit">Send inquiry</button></div>
-      <p class="note" id="adMsg">We'll reply by email, usually within two business days.</p>
-    </form>
-  </div>
+  <a class="card sticker adpromo" href="advertise.html">
+    <span class="label">For local businesses</span>
+    <h2>Advertise on First Coast Families</h2>
+    <p>Put your camp, class, party venue or family business in front of Northeast Florida parents while they plan their day.</p>
+    <ul>
+      <li><b>Featured listing</b> from $40/week</li>
+      <li><b>Today page sponsor</b> $200/month</li>
+      <li><b>Christmas Lights Map sponsor</b> $350/season</li>
+      <li><b>Camp guide spots</b> from $75</li>
+    </ul>
+    <span class="btn">See ad spots &amp; prices</span>
+  </a>
 </section>
 
 <footer class="wrap">
-  <nav class="flinks" aria-label="More"><a href="#browse">Calendar</a><a href="lights.html">Christmas lights map</a><a href="camps.html">Camps</a><a href="#submit">List your event free</a><a href="#advertise">Advertise</a></nav>
+  <nav class="flinks" aria-label="More"><a href="#browse">Calendar</a><a href="lights.html">Christmas lights map</a><a href="camps.html">Camps</a><a href="#submit">List your event free</a><a href="advertise.html">Advertise</a></nav>
   <p class="note">Some "Tickets" links earn us a small commission at no extra cost to you. Featured listings are paid placements and are marked with a ★.</p>
   <p>First Coast Families · Jacksonville, Ponte Vedra, Nocatee, World Golf Village, St. Augustine, St. Augustine Beach, Amelia Island, Orange Park and everywhere between.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="js/config.js?v=20261201d"></script>
-<script src="js/data.js?v=20261201d"></script>
-<script src="js/track.js?v=20261201d"></script>
+<script src="js/config.js?v=20261201e"></script>
+<script src="js/data.js?v=20261201e"></script>
+<script src="js/track.js?v=20261201e"></script>
 <script>
 const AREAS={
   jax:{n:"Jacksonville",c:[30.33,-81.66]}, beaches:{n:"Jax Beaches & Fort George",c:[30.33,-81.41]},
@@ -417,7 +396,7 @@ function placeType(x){
   if(/beach|splash|pier|ocean/.test(t))return "beach";
   return "leaf";
 }
-function adCard(){return `<div class="card sticker ad" role="complementary" aria-label="Advertise with First Coast Families"><span class="label">For local businesses</span><h3>Run a camp, class or birthday venue?</h3><p>Get in front of parents planning their weekends across Northeast Florida.</p><a class="btn ghost" href="#advertise" style="align-self:flex-start">Ask about advertising</a></div>`}
+function adCard(){return `<div class="card sticker ad" role="complementary" aria-label="Advertise with First Coast Families"><span class="label">For local businesses</span><h3>Run a camp, class or birthday venue?</h3><p>Get in front of parents planning their weekends across Northeast Florida.</p><a class="btn ghost" href="advertise.html" style="align-self:flex-start">See ad spots &amp; prices</a></div>`}
 const hasPlace=x=>(x.venue&&!/to confirm/i.test(x.venue))||(x.kind==="place"&&typeof x.lat==="number");
 const dirUrl=x=>FCF.dirUrl(x.venue&&!/to confirm/i.test(x.venue)?x.venue+(/,\s*FL\b/i.test(x.venue)?"":", FL"):x.lat+","+x.lng);
 function icsFor(x){
@@ -985,19 +964,6 @@ $("#cal").addEventListener("click",async e=>{
 /* ---------- forms ---------- */
 const checked=prefix=>["tot","little","big","teen"].filter(a=>$("#"+prefix+a).checked);
 const offline=()=>!sb;
-$("#adForm").addEventListener("submit",async e=>{
-  e.preventDefault();const msg=$("#adMsg"), btn=e.target.querySelector('button[type="submit"]');
-  const business=$("#ad_business").value.trim(), email=$("#ad_email").value.trim();
-  if(!business){msg.className="err";msg.textContent="Add your business name so we know who you are.";return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.className="err";msg.textContent="Enter a full email address so we can reply.";return}
-  if(offline()){msg.className="err";msg.textContent="Inquiries aren't connected yet. Please try again soon.";return}
-  const interests=["ai_featured","ai_sponsor","ai_news","ai_camps","ai_unsure"].filter(id=>$("#"+id).checked).map(id=>$("#"+id).value);
-  btn.disabled=true;
-  const {error}=await sb.from("ad_inquiries").insert({business,contact_name:$("#ad_name").value.trim()||null,email:email.toLowerCase(),phone:$("#ad_phone").value.trim()||null,interests,message:$("#ad_msg").value.trim()||null});
-  btn.disabled=false;
-  if(error){msg.className="err";msg.textContent="That didn't go through. Check your connection and try again.";return}
-  msg.className="ok";msg.textContent="Thanks! We'll be in touch by email soon.";FCF_track("ad_inquiry",business);e.target.reset();
-});
 $("#evForm").addEventListener("submit",async e=>{
   e.preventDefault();const msg=$("#evMsg"), btn=e.target.querySelector('button[type="submit"]');
   const name=$("#ev_name").value.trim(), date=$("#ev_date").value, venue=$("#ev_venue").value.trim();
