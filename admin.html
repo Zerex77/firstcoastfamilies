@@ -26,6 +26,40 @@
 #lfilter button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
 @media (max-width:600px){.lrow{grid-template-columns:1fr}}
+/* Tabs */
+.atabs{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 2px;margin-inline:-2px;background:var(--bg)}
+.atabs::-webkit-scrollbar{display:none}
+.atabs button{flex:none;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;font:800 .9rem var(--f-body);cursor:pointer;min-height:40px;display:inline-flex;gap:6px;align-items:center}
+.atabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.atabs .bdg{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--coral);color:#fff;font-size:.72rem;display:inline-grid;place-items:center}
+.atabs .bdg:empty{display:none}
+.pane{display:flex;flex-direction:column;gap:20px}
+/* To do */
+.todo{display:flex;flex-direction:column;gap:8px}
+.todo button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:var(--soft);color:var(--ink);border-radius:14px;padding:12px 14px;font:700 .95rem var(--f-body);cursor:pointer}
+.todo button b{font-family:var(--f-display);font-size:1.3rem;min-width:2ch;text-align:right}
+.todo button.done{opacity:.55}
+/* Traffic */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--paper);border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 var(--shadow);display:flex;flex-direction:column;gap:2px}
+.kpi b{font-family:var(--f-display);font-size:2rem;line-height:1.05}
+.kpi .lab{font-size:.85rem;font-weight:800;color:var(--muted)}
+.kpi .delta{font-size:.8rem;font-weight:800;color:var(--muted)}
+.kpi .delta.up{color:var(--mint-ink)}.kpi .delta.down{color:var(--coral)}
+.chartbox{position:relative}
+.chartbox svg{display:block;width:100%;height:auto;overflow:visible}
+.chartbox .bar{fill:var(--blue)}
+.chartbox .bar.hov{fill:var(--blue-deep)}
+.chartbox .grid line{stroke:var(--line);stroke-width:1}
+.chartbox text{fill:var(--muted);font:700 11px var(--f-body)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font:700 .8rem var(--f-body);white-space:nowrap;transform:translate(-50%,-110%)}
+.tlists{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tlist h3{font-size:1.05rem;margin-bottom:8px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:.9rem;margin-bottom:8px}
+.trow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.trow b{font-variant-numeric:tabular-nums}
+.trow i{grid-column:1/-1;display:block;height:6px;border-radius:0 4px 4px 0;background:var(--blue);opacity:.85}
+.rangeseg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -61,6 +95,16 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
   </section>
 
   <div id="panel" hidden style="display:flex;flex-direction:column;gap:20px">
+    <nav class="atabs" role="tablist" aria-label="Admin sections">
+      <button type="button" role="tab" data-tab="overview">Overview</button>
+      <button type="button" role="tab" data-tab="traffic">Traffic</button>
+      <button type="button" role="tab" data-tab="review">Review <span class="bdg" id="bdgReview"></span></button>
+      <button type="button" role="tab" data-tab="listings">Listings</button>
+      <button type="button" role="tab" data-tab="lights">Christmas lights</button>
+      <button type="button" role="tab" data-tab="audience">Audience &amp; ads <span class="bdg" id="bdgAds"></span></button>
+    </nav>
+
+    <div class="pane" data-pane="overview">
     <section class="stats">
       <div class="stat"><b id="stPending">0</b><span class="note">Waiting for review</span></div>
       <div class="stat"><b id="stLive">0</b><span class="note">Live listings</span></div>
@@ -69,12 +113,35 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
       <div class="stat"><b id="stAds">0</b><span class="note">New ad inquiries</span></div>
     </section>
 
+    <section class="sticker box" aria-labelledby="todoh">
+      <h2 id="todoh">To do</h2>
+      <div class="todo" id="todo"></div>
+    </section>
+    <section class="sticker box" aria-labelledby="glh">
+      <div class="sectionhead"><h2 id="glh">Last 7 days</h2><button type="button" class="btn ghost small" data-jump="traffic">Full traffic report</button></div>
+      <div class="kpis" id="miniKpis"><p class="note">Loading…</p></div>
+    </section>
+    </div>
+
+    <div class="pane" data-pane="traffic">
+    <section class="sticker box" aria-labelledby="th">
+      <div class="sectionhead"><h2 id="th">Traffic</h2>
+        <div class="tabs rangeseg" id="range"><button class="btn ghost small" type="button" data-d="7" aria-pressed="false">7 days</button><button class="btn ghost small" type="button" data-d="30" aria-pressed="true">30 days</button><button class="btn ghost small" type="button" data-d="90" aria-pressed="false">90 days</button></div>
+      </div>
+      <div id="traffic"><p class="note">Loading…</p></div>
+    </section>
+    </div>
+
+    <div class="pane" data-pane="review">
     <section class="sticker box" aria-labelledby="qh">
       <div class="sectionhead"><h2 id="qh">Review queue</h2><button class="btn small" type="button" id="importBtn">Import new finds</button></div>
       <p class="note" id="importMsg">New finds from the twice-a-month sweep land in the site's sweep file. Import pulls in anything you haven't seen.</p>
       <div class="qlist" id="qlist"><p class="note">Loading…</p></div>
     </section>
 
+    </div>
+
+    <div class="pane" data-pane="listings">
     <section class="sticker box" aria-labelledby="lh">
       <div class="sectionhead"><h2 id="lh">Live listings</h2>
         <div class="tabs" id="lfilter">
@@ -94,12 +161,18 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
       <div class="live" id="loclist"></div>
     </section>
 
+    </div>
+
+    <div class="pane" data-pane="lights">
     <section class="sticker box" aria-labelledby="xh">
       <div class="sectionhead"><h2 id="xh">Christmas lights</h2><div class="row"><a href="lights.html">Open map</a><button class="btn small" type="button" id="pinBtn">Pin missing locations</button></div></div>
       <p class="note" id="pinMsg">Displays without a map pin get one from their address. Run this after loading supabase/lights.sql.</p>
       <div class="live" id="xlist"><p class="note">Loading…</p></div>
     </section>
 
+    </div>
+
+    <div class="pane" data-pane="audience">
     <section class="sticker box" aria-labelledby="ih">
       <h2 id="ih">Ad inquiries</h2>
       <div class="qlist" id="ilist"><p class="note">Loading…</p></div>
@@ -110,6 +183,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
       <div class="row"><button class="btn ghost small" type="button" id="copyEmails">Copy subscriber emails</button><span class="note" id="copyMsg"></span></div>
       <textarea id="emailsOut" hidden readonly rows="4" aria-label="Subscriber emails"></textarea>
     </section>
+    </div>
   </div>
 </main>
 
@@ -135,7 +209,9 @@ async function start(){
   const {data:isAdmin}=await sb.rpc("is_admin");
   if(!isAdmin){$("#adminSql").textContent=`insert into public.admins (user_id) values ('${session.user.id}');`;show("notAdmin");return}
   show("panel");
-  await Promise.all([loadPending(),loadLive(),loadNews(),loadInquiries(),loadLights()]);
+  setTab(localStorage.getItem("fcf-admin-tab")||"overview");
+  await Promise.all([loadPending(),loadLive(),loadNews(),loadInquiries(),loadLights(),loadTraffic(7,true)]);
+  renderTodo();
 }
 
 $("#signinForm").addEventListener("submit",async e=>{
@@ -147,6 +223,94 @@ $("#signinForm").addEventListener("submit",async e=>{
 $("#signOut").addEventListener("click",async()=>{await sb.auth.signOut();location.reload()});
 
 /* ---------- review queue ---------- */
+/* ---------- tabs ---------- */
+function setTab(t){
+  if(!document.querySelector(`[data-pane="${t}"]`))t="overview";
+  document.querySelectorAll(".atabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  document.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==t);
+  try{localStorage.setItem("fcf-admin-tab",t)}catch(e){}
+  if(t==="traffic"&&!TRAFFIC_LOADED)loadTraffic(RANGE);
+  if(t==="overview")renderTodo();
+}
+document.querySelector(".atabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){setTab(b.dataset.tab);window.scrollTo({top:0})}});
+document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]");if(j){setTab(j.dataset.jump);window.scrollTo({top:0});const f=j.dataset.focus&&document.getElementById(j.dataset.focus);if(f)setTimeout(()=>f.scrollIntoView({block:"start"}),50)}});
+
+/* ---------- to do ---------- */
+function renderTodo(){
+  const t=todayIso();
+  const up=LIVE.filter(r=>r.kind==="place"||(r.end_date||r.start_date)>=t);
+  const items=[
+    [PENDING.length,"submissions waiting for review","review","qh"],
+    [INQ.filter(i=>!i.handled).length,"new ad inquiries to answer","audience","ih"],
+    [LIVE.filter(r=>typeof needsLoc==="function"&&needsLoc(r)).length,"listings need an address","listings","loch"],
+    [up.filter(r=>!r.image_url&&r.kind!=="concert").length,"current listings without a photo","listings","lh"],
+    [LIGHTS.filter(r=>typeof r.lat!=="number").length,"light displays not on the map","lights","xh"]
+  ];
+  $("#todo").innerHTML=items.map(([n,label,tab,focus])=>`<button type="button" class="${n?"":"done"}" data-jump="${tab}" data-focus="${focus}"><span>${n?"":"✓ "}${n?label.charAt(0).toUpperCase()+label.slice(1):"No "+label.replace(/^(new |current )/,"")}</span><b>${n||""}</b></button>`).join("");
+  $("#bdgReview").textContent=PENDING.length||"";$("#bdgAds").textContent=INQ.filter(i=>!i.handled).length||"";
+}
+
+/* ---------- traffic ---------- */
+let RANGE=30,TRAFFIC_LOADED=false;
+const ACTION_LABEL={save:"Saved a listing",share:"Shared",directions:"Got directions",calendar:"Added to calendar",website:"Opened a website",search:"Searched",near_me:"Used Near me",signup:"Joined the newsletter",tour:"Started a lights tour",vote:"Voted on lights",lights_add:"Added a light display",event_add:"Submitted an event",ad_inquiry:"Asked about advertising"};
+const PAGE_LABEL={"/":"Homepage","/lights":"Christmas lights map"};
+const fmt=n=>Number(n||0).toLocaleString("en-US");
+function delta(cur,prev){if(!prev)return cur?`<span class="delta">New this period</span>`:`<span class="delta">&nbsp;</span>`;const d=Math.round((cur-prev)/prev*100);return `<span class="delta ${d>0?"up":d<0?"down":""}">${d>0?"▲ ":d<0?"▼ ":""}${Math.abs(d)}% vs previous ${RANGE} days</span>`}
+async function loadTraffic(days,mini){
+  const {data,error}=await sb.rpc("admin_traffic",{p_days:days});
+  if(error){const m=`<p class="note">Traffic isn't set up yet. Run <code>supabase/traffic.sql</code> in the Supabase SQL editor, then reload.</p>`;if(mini)$("#miniKpis").innerHTML=m;else $("#traffic").innerHTML=m;return}
+  if(mini){
+    $("#miniKpis").innerHTML=`<div class="kpi"><span class="lab">Visitors today</span><b>${fmt(data.today)}</b></div><div class="kpi"><span class="lab">Visitors</span><b>${fmt(data.visitors)}</b></div><div class="kpi"><span class="lab">Page views</span><b>${fmt(data.views)}</b></div><div class="kpi"><span class="lab">Actions</span><b>${fmt(data.actions)}</b></div>`;
+    return;
+  }
+  TRAFFIC_LOADED=true;renderTraffic(data);
+}
+function list(title,rows,labeler,empty){
+  rows=rows||[];const max=Math.max(1,...rows.map(r=>r.n));
+  return `<div class="tlist"><h3>${title}</h3>${rows.length?rows.map(r=>`<div class="trow"><span title="${esc(labeler?labeler(r.k):r.k)}">${esc(labeler?labeler(r.k):r.k)}</span><b>${fmt(r.n)}</b><i style="width:${Math.max(3,r.n/max*100)}%"></i></div>`).join(""):`<p class="note">${empty}</p>`}</div>`;
+}
+function renderTraffic(d){
+  const days=d.daily||[];
+  const W=760,H=200,pl=34,pb=24,pt=8,iw=W-pl-8,ih=H-pb-pt;
+  const max=Math.max(4,...days.map(x=>x.visitors));const step=Math.pow(10,Math.floor(Math.log10(max)));const top=Math.ceil(max/step)*step;
+  const bw=iw/Math.max(1,days.length),gap=Math.min(2,bw*.25);
+  const ticks=[0,top/2,top];
+  const lab=x=>new Date(x+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  const every=Math.ceil(days.length/7);
+  const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Visitors per day">
+    <g class="grid">${ticks.map(t=>{const y=pt+ih-t/top*ih;return `<line x1="${pl}" x2="${W-8}" y1="${y}" y2="${y}"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${fmt(t)}</text>`}).join("")}</g>
+    ${days.map((x,i)=>{const h=x.visitors/top*ih,X=pl+i*bw+gap/2,Y=pt+ih-h,w=Math.max(1,bw-gap),r=Math.min(4,w/2,h);
+      return `<path class="bar" data-i="${i}" d="M${X},${pt+ih}V${Y+r}Q${X},${Y} ${X+r},${Y}H${X+w-r}Q${X+w},${Y} ${X+w},${Y+r}V${pt+ih}Z"/><rect class="hit" data-i="${i}" x="${pl+i*bw}" y="${pt}" width="${bw}" height="${ih}" fill="transparent"/>`}).join("")}
+    ${days.map((x,i)=>i%every===0||i===days.length-1?`<text x="${pl+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${lab(x.day)}</text>`:"").join("")}
+  </svg>`;
+  $("#traffic").innerHTML=`
+    <div class="kpis">
+      <div class="kpi"><span class="lab">Visitors</span><b>${fmt(d.visitors)}</b>${delta(d.visitors,d.prev_visitors)}</div>
+      <div class="kpi"><span class="lab">Page views</span><b>${fmt(d.views)}</b>${delta(d.views,d.prev_views)}</div>
+      <div class="kpi"><span class="lab">Came back another day</span><b>${d.visitors?Math.round(d.returning/d.visitors*100):0}%</b><span class="delta">${fmt(d.returning)} returning visitors</span></div>
+      <div class="kpi"><span class="lab">Actions taken</span><b>${fmt(d.actions)}</b><span class="delta">saves, shares, directions…</span></div>
+    </div>
+    <div><h3 style="font-size:1.05rem;margin:6px 0 4px">Visitors per day</h3><div class="chartbox" id="chartbox">${svg}<div class="tip" id="tip" hidden></div></div></div>
+    <div class="tlists">
+      ${list("Where visitors come from",d.referrers,null,"No visits yet.")}
+      ${list("Pages",d.pages,k=>PAGE_LABEL[k]||k,"No visits yet.")}
+      ${list("What people do",d.actions_by,k=>ACTION_LABEL[k]||k,"No actions yet.")}
+      ${list("Most popular listings",d.top_listings,null,"Saves, shares and directions will show here.")}
+      ${list("What people search for",d.searches,null,"No searches yet.")}
+      ${list("Devices",d.devices,k=>k.charAt(0).toUpperCase()+k.slice(1),"No visits yet.")}
+    </div>
+    <p class="note">Counts unique browsers, not people. No IP addresses or personal details are stored. History is kept for 6 months.</p>`;
+  const box=$("#chartbox"),tip=$("#tip");
+  const onMove=e=>{const h=e.target.closest(".hit");box.querySelectorAll(".bar.hov").forEach(b=>b.classList.remove("hov"));
+    if(!h){tip.hidden=true;return}const i=+h.dataset.i,x=days[i];box.querySelector(`.bar[data-i="${i}"]`).classList.add("hov");
+    const r=box.getBoundingClientRect();tip.hidden=false;tip.style.left=(e.clientX-r.left)+"px";tip.style.top=(e.clientY-r.top)+"px";
+    tip.textContent=`${lab(x.day)}: ${fmt(x.visitors)} visitor${x.visitors==1?"":"s"}, ${fmt(x.views)} views`};
+  box.addEventListener("mousemove",onMove);box.addEventListener("click",onMove);
+  box.addEventListener("mouseleave",()=>{tip.hidden=true;box.querySelectorAll(".bar.hov").forEach(b=>b.classList.remove("hov"))});
+}
+$("#range").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;RANGE=+b.dataset.d;
+  document.querySelectorAll("#range [data-d]").forEach(x=>x.setAttribute("aria-pressed",x===b));loadTraffic(RANGE)});
+
 async function loadPending(){
   const {data,error}=await sb.from("submissions").select("*").eq("status","pending").order("created_at");
   if(error){$("#qlist").innerHTML=`<p class="err">Couldn't load the queue: ${esc(error.message)}</p>`;return}
@@ -154,7 +318,7 @@ async function loadPending(){
 }
 function whenText(x){if(x.kind==="lights")return [x.starts,x.ends].filter(Boolean).join(" → ")+(x.hours?" · "+x.hours:"");if(x.kind==="lights-remove")return x.what==="remove"?"Owner asks to remove this display":"Owner asks to fix the details";if(x.kind==="truck")return (x.date||"")+(x.time?" · "+x.time:"");if(!x.start)return x.hours||"";let t=x.start+(x.end&&x.end!==x.start?" → "+x.end:"");if(x.time)t+=" · "+x.time;return t}
 function renderPending(){
-  $("#stPending").textContent=PENDING.length;
+  $("#stPending").textContent=PENDING.length;if(typeof renderTodo==="function"&&LIVE)setTimeout(renderTodo,0);
   if(!PENDING.length){$("#qlist").innerHTML=`<p class="note">Nothing waiting. Tap Import new finds after the sweep runs on the 1st and 15th.</p>`;return}
   $("#qlist").innerHTML=PENDING.map(s=>{const x=s.item||{},url=safeUrl(x.url);const d0=x.kind==="truck"?x.date:x.start;const past=d0&&(x.kind==="truck"?x.date:(x.end||x.start))<todayIso();
     return `<div class="qitem"><div>
