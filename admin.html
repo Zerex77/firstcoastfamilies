@@ -597,8 +597,7 @@ $("#pinBtn").addEventListener("click",async()=>{
   msg.className="note";msg.textContent=`Looking up ${todo.length} ${todo.length===1?"address":"addresses"}… (about a minute)`;
   const rpc=await sb.rpc("fcf_pin_lights");
   if(!rpc.error&&rpc.data){
-    const {data}=await sb.from("light_displays").select("*").limit(1000);if(data)LIGHTS=data;
-    btn.disabled=false;renderLights();const m=rpc.data.missing||[];
+    await loadLights();btn.disabled=false;const m=rpc.data.missing||[];
     msg.className=m.length?"err":"ok";msg.textContent=`Pinned ${rpc.data.pinned}.`+(m.length?` Couldn't find: ${m.join(", ")}. Fix the address in Supabase (Table editor → light_displays) or remove it.`:" Every display is on the map.");
     return;
   }
