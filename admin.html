@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/site.css?v=20261201d">
+<link rel="stylesheet" href="css/site.css?v=20261201e">
 <style>
 .adm{max-width:900px;margin:0 auto;padding-block:24px 60px;display:flex;flex-direction:column;gap:20px}
 .adm header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -23,7 +23,7 @@
 .lrow b{display:block;overflow-wrap:anywhere}
 .lrow .note{font-size:.8rem}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
-#lfilter button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#lfilter button[aria-pressed="true"],#ofilter button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
 @media (max-width:600px){.lrow{grid-template-columns:1fr}}
 /* Tabs */
@@ -101,8 +101,9 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
       <button type="button" role="tab" data-tab="review">Review <span class="bdg" id="bdgReview"></span></button>
       <button type="button" role="tab" data-tab="listings">Listings</button>
       <button type="button" role="tab" data-tab="lights">Christmas lights</button>
-      <button type="button" role="tab" data-tab="audience">Audience &amp; ads <span class="bdg" id="bdgAds"></span></button>
+      <button type="button" role="tab" data-tab="ads">Ads <span class="bdg" id="bdgAds"></span></button>
       <button type="button" role="tab" data-tab="money">Money</button>
+      <button type="button" role="tab" data-tab="audience">Signups</button>
     </nav>
 
     <div class="pane" data-pane="overview">
@@ -111,7 +112,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
       <div class="stat"><b id="stLive">0</b><span class="note">Live listings</span></div>
       <div class="stat"><b id="stUpcoming">0</b><span class="note">Upcoming events</span></div>
       <div class="stat"><b id="stNews">0</b><span class="note">Email signups (retired)</span></div>
-      <div class="stat"><b id="stAds">0</b><span class="note">New ad inquiries</span></div>
+      <div class="stat"><b id="stAds">0</b><span class="note">New ad requests</span></div>
     </section>
 
     <section class="sticker box" aria-labelledby="todoh">
@@ -178,6 +179,31 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
 
     </div>
 
+    <div class="pane" data-pane="ads">
+    <section class="sticker box" aria-labelledby="oh">
+      <div class="sectionhead"><h2 id="oh">Ad orders</h2><button class="btn small" type="button" id="oAdd">Add an ad</button></div>
+      <p class="note" id="oSum"></p>
+      <div class="tabs" id="ofilter" role="group" aria-label="Show">
+        <button type="button" class="btn ghost small" data-of="open" aria-pressed="true">To do</button>
+        <button type="button" class="btn ghost small" data-of="active" aria-pressed="false">Running</button>
+        <button type="button" class="btn ghost small" data-of="done" aria-pressed="false">Ended &amp; cancelled</button>
+        <button type="button" class="btn ghost small" data-of="all" aria-pressed="false">All</button>
+      </div>
+      <div id="oFormSlot"></div>
+      <div class="qlist" id="olist"><p class="note">Loading…</p></div>
+      <p class="note">How it works: a business picks a spot on <a href="advertise.html" target="_blank">the Advertise page</a> and sends a request (they can pay right away if the spot has a Stripe link). <b>Approve</b> emails them the pay link. When the money shows in Stripe, tap <b>Mark paid</b>, then <b>Put it live</b>: featured listings get their ★ and sponsors go up automatically, and everything comes down on the end date.</p>
+    </section>
+    <section class="sticker box" aria-labelledby="ph">
+      <div class="sectionhead"><h2 id="ph">Ad spots &amp; prices</h2><button class="btn ghost small" type="button" id="pAdd">Add a spot</button></div>
+      <p class="note">What the Advertise page sells. Paste each spot's <b>Stripe Payment Link</b> so advertisers can pay right after they send a request. Hidden spots stay off the page.</p>
+      <div class="qlist" id="plist"><p class="note">Loading…</p></div>
+    </section>
+    <section class="sticker box" aria-labelledby="ih">
+      <h2 id="ih">Older inquiries</h2><p class="note">From the old "Ask about advertising" form. New requests come in as orders above.</p>
+      <div class="qlist" id="ilist"><p class="note">Loading…</p></div>
+    </section>
+    </div>
+
     <div class="pane" data-pane="money">
     <section class="sticker box" aria-labelledby="sph">
       <h2 id="sph">Sponsors</h2>
@@ -225,10 +251,6 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
     </div>
 
     <div class="pane" data-pane="audience">
-    <section class="sticker box" aria-labelledby="ih">
-      <h2 id="ih">Ad inquiries</h2>
-      <div class="qlist" id="ilist"><p class="note">Loading…</p></div>
-    </section>
 
     <section class="sticker box" aria-labelledby="nh">
       <h2 id="nh">Past email signups</h2><p class="note">The newsletter is retired. These are the people who signed up before it was removed.</p>
@@ -240,8 +262,8 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="js/config.js?v=20261201d"></script>
-<script src="js/data.js?v=20261201d"></script>
+<script src="js/config.js?v=20261201e"></script>
+<script src="js/data.js?v=20261201e"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -262,7 +284,7 @@ async function start(){
   if(!isAdmin){$("#adminSql").textContent=`insert into public.admins (user_id) values ('${session.user.id}');`;show("notAdmin");return}
   show("panel");
   setTab(localStorage.getItem("fcf-admin-tab")||"overview");
-  await Promise.all([loadPending(),loadLive(),loadNews(),loadInquiries(),loadLights(),loadTraffic(7,true),loadAutopilot(),loadMoney().catch(()=>{})]);
+  await Promise.all([loadPending(),loadLive(),loadNews(),loadInquiries(),loadAds(),loadLights(),loadTraffic(7,true),loadAutopilot(),loadMoney().catch(()=>{})]);
   renderTodo();
 }
 
@@ -293,13 +315,14 @@ function renderTodo(){
   const up=LIVE.filter(r=>r.kind==="place"||(r.end_date||r.start_date)>=t);
   const items=[
     [PENDING.length,"submissions waiting for review","review","qh"],
-    [INQ.filter(i=>!i.handled).length,"new ad inquiries to answer","audience","ih"],
+    [ORD.filter(o=>o.status==="requested").length+INQ.filter(i=>!i.handled).length,"new ad requests to answer","ads","oh"],
+    [ORD.filter(o=>o.status==="paid").length,"paid ads to put live","ads","oh"],
     [LIVE.filter(r=>typeof needsLoc==="function"&&needsLoc(r)).length,"listings need an address","listings","loch"],
     [up.filter(r=>!r.image_url&&r.kind!=="concert").length,"current listings without a photo","listings","lh"],
     [LIGHTS.filter(r=>typeof r.lat!=="number").length,"light displays not on the map","lights","xh"]
   ];
   $("#todo").innerHTML=items.map(([n,label,tab,focus])=>`<button type="button" class="${n?"":"done"}" data-jump="${tab}" data-focus="${focus}"><span>${n?"":"✓ "}${n?label.charAt(0).toUpperCase()+label.slice(1):"No "+label.replace(/^(new |current )/,"")}</span><b>${n||""}</b></button>`).join("");
-  $("#bdgReview").textContent=PENDING.length||"";$("#bdgAds").textContent=INQ.filter(i=>!i.handled).length||"";
+  $("#bdgReview").textContent=PENDING.length||"";$("#bdgAds").textContent=(ORD.filter(o=>o.status==="requested"||o.status==="paid").length+INQ.filter(i=>!i.handled).length)||"";
 }
 
 /* ---------- autopilot ---------- */
@@ -687,7 +710,8 @@ async function loadInquiries(){
   INQ=data;renderInquiries();
 }
 function renderInquiries(){
-  $("#stAds").textContent=INQ.filter(i=>!i.handled).length;
+  $("#stAds").textContent=ORD.filter(o=>o.status==="requested").length+INQ.filter(i=>!i.handled).length;
+  if(!INQ.length){$("#ih").closest("section").hidden=true;return}
   if(!INQ.length){$("#ilist").innerHTML=`<p class="note">No inquiries yet. They arrive from the "Ask about advertising" form on the site.</p>`;return}
   $("#ilist").innerHTML=INQ.map(i=>`<div class="qitem" style="${i.handled?"opacity:.6":""}"><div>
       <div class="src">${new Date(i.created_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}${i.handled?" · handled":""}</div>
@@ -702,6 +726,262 @@ $("#ilist").addEventListener("click",async e=>{
   b.disabled=true;const {error}=await sb.from("ad_inquiries").update({handled:!i.handled}).eq("id",i.id);
   if(!error){i.handled=!i.handled;renderInquiries()}else b.disabled=false;
 });
+
+/* ---------- ads: orders + products ---------- */
+let ORD=[],PROD=[],ofilt="open",oEditing=null;
+const ST={requested:"New request",approved:"Approved · waiting on payment",paid:"Paid · ready to go live",active:"Running",ended:"Ended",cancelled:"Cancelled"};
+const STC={requested:"var(--coral)",approved:"var(--butter-ink)",paid:"var(--blue-deep)",active:"var(--mint-ink)",ended:"var(--muted)",cancelled:"var(--muted)"};
+const KIND={featured:"Featured listing",camp_featured:"Featured camp",sponsor_lights:"Lights Map sponsor",sponsor_home:"Today page sponsor",sponsor_camps:"Camp guide sponsor"};
+const SLOTOF={sponsor_lights:"lights",sponsor_home:"home",sponsor_camps:"camps"};
+const usd=c=>c==null?"":"$"+(c/100).toLocaleString("en-US",{minimumFractionDigits:c%100?2:0});
+const addDays=(iso,n)=>{const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const nice=iso=>iso?new Date(iso+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:iso.slice(0,4)===todayIso().slice(0,4)?undefined:"numeric"}):"";
+const prodOf=o=>PROD.find(p=>p.id===o.product_id)||null;
+const kindOf=o=>(prodOf(o)||{}).kind||"";
+function payLink(o){const p=prodOf(o);if(!p||!p.pay_url)return "";return p.pay_url+(p.pay_url.includes("?")?"&":"?")+"prefilled_email="+encodeURIComponent(o.email)+"&client_reference_id="+o.id}
+
+async function loadAds(){
+  const [o,p]=await Promise.all([sb.from("ad_orders").select("*").order("created_at",{ascending:false}).limit(500),sb.from("ad_products").select("*").order("sort")]);
+  if(o.error||p.error){$("#olist").innerHTML=`<p class="note">Run <b>supabase/ads.sql</b> in the Supabase SQL editor to turn on ad orders.</p>`;$("#plist").innerHTML="";$("#oAdd").hidden=$("#pAdd").hidden=true;return}
+  ORD=o.data||[];PROD=p.data||[];renderOrders();renderProducts();
+}
+function adCounts(){
+  const n=ORD.filter(o=>o.status==="requested").length+INQ.filter(i=>!i.handled).length;
+  if($("#stAds"))$("#stAds").textContent=n;
+  $("#bdgAds").textContent=(n+ORD.filter(o=>o.status==="paid").length)||"";
+}
+function renderOrders(){
+  adCounts();
+  const y=todayIso().slice(0,4),paid=ORD.filter(o=>o.paid_at&&o.paid_at.slice(0,4)===y&&o.status!=="cancelled");
+  const total=paid.reduce((a,o)=>a+((prodOf(o)||{}).price_cents||0),0);
+  $("#oSum").textContent=`${ORD.filter(o=>o.status==="active").length} running now · ${usd(total)} paid in ${y}`+(PROD.some(p=>p.active&&!p.pay_url)?" · Some spots have no Stripe link yet (see Ad spots below)":"");
+  document.querySelectorAll("#ofilter [data-of]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.of===ofilt));
+  const show=ORD.filter(o=>ofilt==="all"||(ofilt==="open"?["requested","approved","paid"].includes(o.status):ofilt==="active"?o.status==="active":["ended","cancelled"].includes(o.status)));
+  const empty={open:"Nothing to do. New requests from the Advertise page show up here.",active:"No ads running right now.",done:"Nothing here yet.",all:"No ad orders yet."}[ofilt];
+  $("#olist").innerHTML=show.length?show.map(orderRow).join(""):`<p class="note">${empty}</p>`;
+}
+function orderRow(o){
+  const p=prodOf(o),k=kindOf(o),L=o.listing_id&&LIVE.find(r=>r.id===o.listing_id);
+  const b=(act,label,cls="ghost")=>`<button class="btn ${cls} small" type="button" data-oact="${act}" data-oid="${o.id}">${label}</button>`;
+  const acts={requested:[b("approve","Approve & send pay link",""),b("paid","Mark paid"),b("cancel","Decline","warn")],
+    approved:[b("resend","Resend pay link"),b("paid","Mark paid",""),b("cancel","Cancel","warn")],
+    paid:[b("live","Put it live",""),b("cancel","Cancel & refund","warn")],
+    active:[b("extend","Extend"),b("end","End now","warn")],
+    ended:[b("reopen","Run again"),b("del","Delete","warn")],cancelled:[b("reopen","Reopen"),b("del","Delete","warn")]}[o.status]||[];
+  return `<div class="qitem" data-order="${o.id}"><div>
+    <div class="src"><span style="color:${STC[o.status]}">● ${esc(ST[o.status]||o.status)}</span> · ${new Date(o.created_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</div>
+    <h3>${esc(o.business)}</h3>
+    <div class="when">${p?esc(p.name)+" · "+usd(p.price_cents):"Not sure yet"}${o.starts||o.ends?" · "+esc(nice(o.starts)||"start TBD")+" → "+esc(nice(o.ends)||"end TBD"):""}</div>
+    <p class="note">${esc(o.contact_name||"")}${o.contact_name?" · ":""}<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>${o.phone?` · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a>`:""}${safeUrl(o.website)?` · <a href="${esc(o.website)}" target="_blank" rel="noopener">website</a>`:""}</p>
+    ${/featured/.test(k)?`<p class="note">Listing: ${L?(o.status==="active"?"★ ":"")+esc(L.name):o.listing_name?esc(o.listing_name)+" <b>(not matched yet; tap Edit to pick it)</b>":"<b>none picked; tap Edit</b>"}</p>`:""}
+    ${o.tagline?`<p class="note">“${esc(o.tagline)}”</p>`:""}
+    ${o.message?`<p class="note">${esc(o.message)}</p>`:""}
+    ${o.admin_note?`<p class="note"><b>Note:</b> ${esc(o.admin_note)}</p>`:""}
+    ${o.paid_at?`<p class="note">Paid ${new Date(o.paid_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</p>`:""}
+  </div><div class="qact">${acts.join("")}${b("edit","Edit")}</div></div>`;
+}
+document.querySelector("#ofilter").addEventListener("click",e=>{const b=e.target.closest("[data-of]");if(b){ofilt=b.dataset.of;renderOrders()}});
+
+async function saveOrder(o,patch){
+  const {data,error}=await sb.from("ad_orders").update(patch).eq("id",o.id).select();
+  if(error)throw error;Object.assign(o,data&&data[0]?data[0]:patch);return o;
+}
+function runDates(o){
+  const p=prodOf(o)||{},t=todayIso();
+  const starts=o.starts&&o.starts>t?o.starts:t;
+  let ends=o.ends&&o.ends>=starts?o.ends:null;
+  if(!ends)ends=p.weeks?addDays(starts,p.weeks*7-1):p.season_end&&p.season_end>=starts?p.season_end:addDays(starts,27);
+  return {starts,ends};
+}
+// Push an order's details to the live site (featured ★ or sponsor row)
+async function goLive(o,d){
+  const k=kindOf(o);
+  if(/featured/.test(k)){
+    if(!o.listing_id)throw new Error("Pick which listing to feature first (tap Edit).");
+    const {error}=await sb.from("listings").update({sponsored:true,featured_until:d.ends,featured_order:o.id}).eq("id",o.listing_id);
+    if(error)throw error;const L=LIVE.find(r=>r.id===o.listing_id);if(L){L.sponsored=true;L.featured_until=d.ends}
+    return {};
+  }
+  if(SLOTOF[k]){
+    let pt=null;if(k==="sponsor_lights"&&o.address)pt=await geocode(o.address);
+    const row={slot:SLOTOF[k],name:o.business.slice(0,80),tagline:o.tagline||null,url:safeUrl(o.website)||null,logo_url:o.logo_url||null,address:o.address||null,lat:pt?pt[0]:null,lng:pt?pt[1]:null,starts:d.starts,ends:d.ends,order_id:o.id};
+    const ex=o.sponsor_id&&SPONS.find(s=>s.id===o.sponsor_id);
+    const r=ex?await sb.from("sponsors").update(row).eq("id",ex.id).select():await sb.from("sponsors").insert(row).select();
+    if(r.error)throw r.error;const s=r.data[0];SPONS=SPONS.filter(x=>x.id!==s.id);SPONS.unshift(s);renderSponsors();
+    return {sponsor_id:s.id};
+  }
+  throw new Error("Pick an ad spot for this order first (tap Edit).");
+}
+async function takeDown(o){
+  const k=kindOf(o),y=addDays(todayIso(),-1);
+  if(/featured/.test(k)&&o.listing_id){
+    const L=LIVE.find(r=>r.id===o.listing_id);
+    if(!L||!L.featured_order||L.featured_order===o.id){
+      await sb.from("listings").update({sponsored:false,featured_until:null,featured_order:null}).eq("id",o.listing_id);
+      if(L){L.sponsored=false;L.featured_until=null}
+    }
+  }
+  if(o.sponsor_id){await sb.from("sponsors").update({ends:y}).eq("id",o.sponsor_id);const s=SPONS.find(x=>x.id===o.sponsor_id);if(s)s.ends=y;renderSponsors()}
+}
+function mailPay(o,again){
+  const p=prodOf(o),link=payLink(o),first=(o.contact_name||"").split(" ")[0];
+  const body=`Hi${first?" "+first:""},\n\n${again?"Here's the payment link again for":"Thanks for reaching out! Your"} ${p?p.name:"ad"} for ${o.business}${again?".":" is approved."}\n\n`+
+    (link?`Price: ${usd(p.price_cents)} ${p.unit||""}\nPay securely here: ${link}\n\nAs soon as it's paid, your ad goes live within a day.`:`Price: ${p?usd(p.price_cents)+" "+(p.unit||""):"(see below)"}\nI'll send a payment link shortly.`)+
+    `\n\nReply to this email with any changes to your wording, link or dates.\n\nThanks,\nFirst Coast Families\nhttps://firstcoastfamilies.com`;
+  location.href=`mailto:${encodeURIComponent(o.email)}?subject=${encodeURIComponent((again?"Payment link: ":"Approved: ")+(p?p.name:"your ad")+" on First Coast Families")}&body=${encodeURIComponent(body)}`;
+}
+$("#olist").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-oact]");if(!b)return;const o=ORD.find(x=>x.id===b.dataset.oid);if(!o)return;const a=b.dataset.oact;
+  if(a==="edit"){openOrderForm(o);return}
+  if(["cancel","end","del"].includes(a)&&b.dataset.confirm!=="1"){b.dataset.confirm="1";b.textContent={cancel:"Tap again to confirm",end:"Tap again to take it down",del:"Tap again to delete"}[a];return}
+  b.closest(".qact").querySelectorAll("button").forEach(x=>x.disabled=true);
+  try{
+    if(a==="approve"){await saveOrder(o,{status:"approved"});if(!prodOf(o)||!prodOf(o).pay_url)alert("This spot has no Stripe link yet. Add one under Ad spots & prices, or send an invoice. Opening an email now.");mailPay(o,false)}
+    else if(a==="resend")mailPay(o,true);
+    else if(a==="paid")await saveOrder(o,{status:"paid",paid_at:new Date().toISOString()});
+    else if(a==="reopen"&&o.status==="ended"){
+      const keep=["product_id","business","contact_name","email","phone","website","tagline","logo_url","address","listing_id","listing_name"];
+      const row=Object.fromEntries(keep.map(k=>[k,o[k]]));row.status="approved";
+      const {data,error}=await sb.from("ad_orders").insert(row).select();if(error)throw error;ORD.unshift(data[0]);ofilt="open";mailPay(data[0],false);
+    }
+    else if(a==="live"){
+      const d=runDates(o),extra=await goLive(o,d);await saveOrder(o,{status:"active",starts:d.starts,ends:d.ends,...extra});ofilt="active";renderFeatured();
+    }
+    else if(a==="reopen")await saveOrder(o,{status:"requested"});
+    else if(a==="extend"){
+      const w=prompt("Extend by how many weeks?","1");if(!w||!(+w>0)){renderOrders();return}
+      const d={starts:o.starts||todayIso(),ends:addDays(o.ends&&o.ends>=todayIso()?o.ends:todayIso(),Math.round(+w*7))};
+      const extra=await goLive(o,d);await saveOrder(o,{ends:d.ends,...extra});renderFeatured();
+    }
+    else if(a==="end"){await takeDown(o);await saveOrder(o,{status:"ended",ends:addDays(todayIso(),-1)});renderFeatured()}
+    else if(a==="cancel"){if(o.status==="active")await takeDown(o);await saveOrder(o,{status:"cancelled"})}
+    else if(a==="del"){const {error}=await sb.from("ad_orders").delete().eq("id",o.id);if(error)throw error;ORD=ORD.filter(x=>x.id!==o.id)}
+    renderOrders();renderTodo();
+  }catch(err){renderOrders();const q=document.querySelector(`[data-order="${o.id}"]`);if(q){const m=document.createElement("p");m.className="err";m.textContent=err.message||"That didn't work. Try again.";q.firstElementChild.appendChild(m)}}
+});
+
+/* edit / add form */
+function openOrderForm(o){
+  oEditing=o||null;const x=o||{status:"paid"},slot=$("#oFormSlot");
+  const opt=(v,l,cur)=>`<option value="${esc(v)}"${v===cur?" selected":""}>${esc(l)}</option>`;
+  const L=x.listing_id&&LIVE.find(r=>r.id===x.listing_id);
+  slot.innerHTML=`<form class="stack sticker" id="oForm" novalidate style="padding:16px">
+    <h3 style="font-size:1.1rem">${o?"Edit "+esc(o.business):"Add an ad"}</h3>
+    <div class="row">
+      <label class="f">Ad spot<select id="of_product">${PROD.map(p=>opt(p.id,p.name+" · "+usd(p.price_cents),x.product_id)).join("")}${opt("","Not sure yet",x.product_id||"")}</select></label>
+      <label class="f">Status<select id="of_status">${Object.keys(ST).filter(s=>o||["requested","approved","paid"].includes(s)).map(s=>opt(s,ST[s],x.status)).join("")}</select></label>
+    </div>
+    <div class="row">
+      <label class="f">Business<input id="of_business" maxlength="150" value="${esc(x.business||"")}"></label>
+      <label class="f">Contact name<input id="of_name" maxlength="120" value="${esc(x.contact_name||"")}"></label>
+    </div>
+    <div class="row">
+      <label class="f">Email<input id="of_email" type="email" maxlength="190" value="${esc(x.email||"")}"></label>
+      <label class="f">Phone<input id="of_phone" maxlength="40" value="${esc(x.phone||"")}"></label>
+    </div>
+    <label class="f">Website<input id="of_website" type="url" maxlength="390" value="${esc(x.website||"")}" placeholder="https://"></label>
+    <label class="f">Listing to feature (featured spots)<input id="of_listing" list="ofListings" maxlength="190" value="${esc(L?L.name:x.listing_name||"")}" placeholder="Start typing a listing name"><datalist id="ofListings">${LIVE.map(r=>`<option value="${esc(r.name)}">`).join("")}</datalist></label>
+    <label class="f">Sponsor line (sponsor spots)<input id="of_tagline" maxlength="140" value="${esc(x.tagline||"")}"></label>
+    <div class="row">
+      <label class="f">Logo link (https)<input id="of_logo" type="url" maxlength="490" value="${esc(x.logo_url||"")}"></label>
+      <label class="f">Map pin address (Lights Map)<input id="of_address" maxlength="200" value="${esc(x.address||"")}"></label>
+    </div>
+    <div class="row">
+      <label class="f">Starts<input id="of_starts" type="date" value="${esc(x.starts||"")}"></label>
+      <label class="f">Ends<input id="of_ends" type="date" value="${esc(x.ends||"")}"></label>
+    </div>
+    <label class="f">Private note<textarea id="of_note" rows="2" maxlength="900">${esc(x.admin_note||"")}</textarea></label>
+    <div class="row"><button class="btn small" type="submit">${o?"Save changes":"Add ad"}</button><button class="btn ghost small" type="button" id="ofCancel">Close</button></div>
+    <p class="note" id="ofMsg">${o&&o.status==="active"?"Saving updates the live ad too.":"Leave the dates empty to use the spot's normal length from the day it goes live."}</p>
+  </form>`;
+  $("#ofCancel").onclick=()=>{slot.innerHTML="";oEditing=null};
+  $("#oForm").onsubmit=submitOrderForm;
+  slot.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("#oAdd").addEventListener("click",()=>openOrderForm(null));
+async function submitOrderForm(e){
+  e.preventDefault();const msg=$("#ofMsg"),btn=e.target.querySelector('button[type="submit"]'),v=id=>$("#"+id).value.trim();
+  const bad=t=>{msg.className="err";msg.textContent=t};
+  const business=v("of_business"),email=v("of_email").toLowerCase(),web=v("of_website"),logo=v("of_logo");
+  if(!business)return bad("Add the business name.");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return bad("Add a full email address.");
+  if(web&&!/^https?:\/\//i.test(web))return bad("The website needs to start with https://");
+  if(logo&&!/^https:\/\//i.test(logo))return bad("The logo link needs to start with https://");
+  if(v("of_starts")&&v("of_ends")&&v("of_ends")<v("of_starts"))return bad("The end date is before the start date.");
+  const ln=v("of_listing"),m=LIVE.find(r=>r.name.toLowerCase()===ln.toLowerCase());
+  const row={product_id:$("#of_product").value||null,status:$("#of_status").value,business,contact_name:v("of_name")||null,email,phone:v("of_phone")||null,
+    website:web||null,tagline:v("of_tagline")||null,logo_url:logo||null,address:v("of_address")||null,
+    listing_id:m?m.id:null,listing_name:ln||null,starts:v("of_starts")||null,ends:v("of_ends")||null,admin_note:v("of_note")||null};
+  if(row.status==="paid"&&!(oEditing&&oEditing.paid_at))row.paid_at=new Date().toISOString();
+  btn.disabled=true;msg.className="note";msg.textContent="Saving…";
+  try{
+    if(oEditing){
+      const o=oEditing,was=o.status,oldListing=o.listing_id;
+      if(was==="active"&&row.status==="active"){
+        if(oldListing&&oldListing!==row.listing_id)await takeDown({...o});
+        Object.assign(o,row);const d=runDates({...o,starts:o.starts,ends:o.ends});const extra=await goLive(o,{starts:row.starts||d.starts,ends:row.ends||d.ends});
+        await saveOrder(o,{...row,starts:row.starts||d.starts,ends:row.ends||d.ends,...extra});
+      }else if(was==="active"){await takeDown(o);await saveOrder(o,row)}
+      else if(row.status==="active"){Object.assign(o,row);const d=runDates(o),extra=await goLive(o,d);await saveOrder(o,{...row,starts:d.starts,ends:d.ends,...extra})}
+      else await saveOrder(o,row);
+    }else{
+      const {data,error}=await sb.from("ad_orders").insert(row).select();if(error)throw error;ORD.unshift(data[0]);ofilt="open";
+    }
+    $("#oFormSlot").innerHTML="";oEditing=null;renderOrders();renderFeatured();renderTodo();
+  }catch(err){btn.disabled=false;bad("Couldn't save: "+(err.message||err))}
+}
+
+/* products */
+function renderProducts(){
+  $("#plist").innerHTML=PROD.length?PROD.map(p=>`<div class="qitem" data-prod="${esc(p.id)}" style="${p.active?"":"opacity:.6"}"><div>
+      <div class="src">${esc(KIND[p.kind]||p.kind)}${p.active?"":" · hidden"}</div>
+      <h3>${esc(p.name)}</h3>
+      <div class="when">${usd(p.price_cents)} ${esc(p.unit||"")} · ${p.weeks?p.weeks+" week"+(p.weeks>1?"s":""):p.season_end?"through "+esc(nice(p.season_end)):"4 weeks"}</div>
+      <p class="note">${p.pay_url?"Stripe link ✓":"<b>No Stripe link yet</b>: advertisers can request but not pay online"}</p>
+    </div><div class="qact"><button class="btn ghost small" type="button" data-pedit="${esc(p.id)}">Edit</button></div></div>`).join(""):`<p class="note">No ad spots yet.</p>`;
+}
+function openProductForm(p,at){
+  document.querySelectorAll("#pForm").forEach(f=>f.remove());
+  const x=p||{kind:"featured",active:true,sort:(PROD.length+1)*10};
+  const f=document.createElement("form");f.className="stack";f.id="pForm";f.noValidate=true;f.style.cssText="padding:14px;border-radius:16px;background:var(--paper);border:2px solid var(--line)";
+  f.innerHTML=`<div class="row">
+      <label class="f">Name<input id="pf_name" maxlength="80" value="${esc(x.name||"")}"></label>
+      <label class="f">Type<select id="pf_kind">${Object.entries(KIND).map(([k,l])=>`<option value="${k}"${k===x.kind?" selected":""}>${l}</option>`).join("")}</select></label>
+    </div>
+    <label class="f">Description on the Advertise page<textarea id="pf_blurb" rows="2" maxlength="390">${esc(x.blurb||"")}</textarea></label>
+    <div class="row">
+      <label class="f">Price ($)<input id="pf_price" type="number" min="0" step="1" inputmode="decimal" value="${x.price_cents!=null?x.price_cents/100:""}"></label>
+      <label class="f">Price label<input id="pf_unit" maxlength="38" value="${esc(x.unit||"")}" placeholder="per week"></label>
+    </div>
+    <div class="row">
+      <label class="f">Runs for (weeks)<input id="pf_weeks" type="number" min="1" max="104" value="${x.weeks||""}" placeholder="or use an end date"></label>
+      <label class="f">Season ends<input id="pf_season" type="date" value="${esc(x.season_end||"")}"></label>
+      <label class="f">Order on page<input id="pf_sort" type="number" value="${x.sort||0}"></label>
+    </div>
+    <label class="f">Stripe Payment Link<input id="pf_pay" type="url" maxlength="390" value="${esc(x.pay_url||"")}" placeholder="https://buy.stripe.com/…"></label>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="pf_active"${x.active?" checked":""}> Show on the Advertise page</label>
+    <div class="row"><button class="btn small" type="submit">${p?"Save":"Add spot"}</button><button class="btn ghost small" type="button" data-pclose>Close</button></div>
+    <p class="note" id="pfMsg"></p>`;
+  at.after(f);
+  f.querySelector("[data-pclose]").onclick=()=>f.remove();
+  f.onsubmit=async e=>{
+    e.preventDefault();const m=f.querySelector("#pfMsg"),bad=t=>{m.className="err";m.textContent=t};
+    const name=$("#pf_name").value.trim(),price=$("#pf_price").value,pay=$("#pf_pay").value.trim(),wk=$("#pf_weeks").value;
+    if(!name)return bad("Give the spot a name.");
+    if(price===""||+price<0)return bad("Add a price.");
+    if(pay&&!/^https:\/\//i.test(pay))return bad("The Stripe link should start with https://");
+    const row={name,kind:$("#pf_kind").value,blurb:$("#pf_blurb").value.trim()||null,price_cents:Math.round(+price*100),unit:$("#pf_unit").value.trim()||null,
+      weeks:wk?Math.max(1,Math.min(104,Math.round(+wk))):null,season_end:$("#pf_season").value||null,sort:+$("#pf_sort").value||0,pay_url:pay||null,active:$("#pf_active").checked};
+    let r;
+    if(p)r=await sb.from("ad_products").update(row).eq("id",p.id).select();
+    else{row.id=(name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,32)||"spot")+"-"+Math.random().toString(36).slice(2,6);r=await sb.from("ad_products").insert(row).select()}
+    if(r.error)return bad("Couldn't save: "+r.error.message);
+    if(p)Object.assign(p,r.data[0]);else PROD.push(r.data[0]);PROD.sort((a,b)=>a.sort-b.sort);
+    f.remove();renderProducts();renderOrders();
+  };
+}
+$("#plist").addEventListener("click",e=>{const b=e.target.closest("[data-pedit]");if(b)openProductForm(PROD.find(p=>p.id===b.dataset.pedit),b.closest(".qitem"))});
+$("#pAdd").addEventListener("click",e=>openProductForm(null,$("#plist")));
 
 /* ---------- money ---------- */
 let SPONS=[];

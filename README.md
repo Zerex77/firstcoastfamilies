@@ -7,7 +7,8 @@ Live at https://firstcoastfamilies.com (GitHub Pages + Supabase).
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The public site: This weekend picks, month calendar, Events, Places and Saved tabs, search, Near me,, "List your event" form, ad inquiry form |
+| `index.html` | The public site: This weekend picks, month calendar, Events, Places and Saved tabs, search, Near me,, "List your event" form |
+| `advertise.html` | Advertise page: ad spots, prices, request form and Stripe payment |
 | `admin.html` | Private admin page: review queue, import sweep finds, feature/unpublish listings |
 | `css/site.css` | Shared styles (pastel-blue design, light and dark) |
 | `js/config.js` | Your Supabase URL and anon key |
@@ -95,4 +96,9 @@ Each research run also adds **day camps open to the public** for school breaks: 
 - `featured_until`: the star comes off by itself after this date (daily job `fcf-expire-featured`).
 - `sponsors`: one live sponsor per spot (`lights`, `home`, `camps`) between its dates. Managed in admin → Money.
 
-**Releasing changes to js/ or css/:** bump the `?v=` number on their `<script>`/`<link>` tags in the four pages, so phones fetch the new files instead of a cached copy.
+### Ads (supabase/ads.sql, advertise.html)
+- `advertise.html` is the public page: ad spots with prices (from `ad_products`), a request form, and a Stripe Payment Link button after sending. The pay link carries `prefilled_email` and `client_reference_id` = the order id, so the Stripe payment shows which order it belongs to.
+- Admin → **Ads**: orders move requested → approved → paid → active → ended (or cancelled). **Put it live** stars the listing (featured spots) or creates the sponsor row (sponsor spots); **Extend**, **End now**, **Edit** keep the live ad in sync. The daily job marks finished orders ended.
+- Admin → Ads → **Ad spots & prices** edits names, prices, run length, Stripe links and which spots show on the page.
+
+**Releasing changes to js/ or css/:** bump the `?v=` number on their `<script>`/`<link>` tags in the five pages (index, lights, camps, admin, advertise), so phones fetch the new files instead of a cached copy.
