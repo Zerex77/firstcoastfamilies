@@ -468,8 +468,18 @@ function mediaHTML(x){
   const badge=x.kind!=="place"&&d?`<span class="dbadge"><b>${ongoing?"Now":d.toLocaleDateString("en-US",{month:"short"})}</b><i>${d.getDate()}</i></span>`:"";
   return `<div class="cmedia art-${k}" aria-hidden="true">${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<svg class="ico" viewBox="0 0 24 24">${ART[k].svg}</svg>${badge}</div>`;
 }
+// An event with no photo of its own borrows the photo of the place it happens at (the Zoo, a library, a park).
+let PLACE_PHOTOS=null;
+function placePhotoFor(x){
+  if(x.kind==="place"||x.kind==="concert")return "";
+  if(!PLACE_PHOTOS)PLACE_PHOTOS=LISTINGS.filter(p=>p.kind==="place"&&p.image&&/^https:/i.test(p.image)).map(p=>({key:p.name.toLowerCase().replace(/\s[–—-]\s.*$/,"").replace(/^the\s+/,"").replace(/\s*(&|and)\s*(botanical )?gardens?$/,"").trim(),img:p.image,lat:p.lat,lng:p.lng}));
+  const hay=((x.venue||"")+" "+x.name).toLowerCase();
+  let hit=PLACE_PHOTOS.find(p=>p.key.length>5&&hay.includes(p.key));
+  if(!hit&&typeof x.lat==="number")hit=PLACE_PHOTOS.find(p=>typeof p.lat==="number"&&Math.abs(p.lat-x.lat)<0.0015&&Math.abs(p.lng-x.lng)<0.0015);
+  return hit?hit.img:"";
+}
 function photoHTML(x){
-  const raw=safeUrl(x.image);if(!raw||!/^https:/i.test(raw))return "";
+  const raw=safeUrl(x.image)||placePhotoFor(x);if(!raw||!/^https:/i.test(raw))return "";
   const m=/#wm=(.+)$/.exec(raw),src=raw.replace(/#.*$/,"");
   const credit=m?`<a class="pcredit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(decodeURIComponent(m[1]))}" target="_blank" rel="noopener">Photo: Wikimedia Commons</a>`:"";
   return `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.closest('.pphoto,.ephoto').classList.add('nophoto');this.remove()">${credit}`;
@@ -864,7 +874,7 @@ async function loadListings(){
     fetch("data/images.json?"+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():{}).catch(()=>({}))]);
   if(error){$("#monthCount").textContent="Couldn't load listings. Reload the page to try again.";return}
   const IM=(imgs&&imgs.listings)||{};
-  LISTINGS=data.map(FCF.fromRow).map(x=>x.image||!IM[x.id]?x:{...x,image:IM[x.id]});loaded=true;render();
+  LISTINGS=data.map(FCF.fromRow).map(x=>x.image||!IM[x.id]?x:{...x,image:IM[x.id]});PLACE_PHOTOS=null;loaded=true;render();
   const m=/[#&]e=([^&]+)/.exec(location.hash);
   if(m&&!deepDone){deepDone=true;const x=LISTINGS.find(l=>l.id===decodeURIComponent(m[1]));
     if(x&&x.kind==="place"){state.view="places";state.q=x.name;update();toViewTop()}
