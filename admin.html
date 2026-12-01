@@ -256,7 +256,7 @@ function renderTodo(){
 }
 
 /* ---------- autopilot ---------- */
-const AP_LABEL={run:"Ran",added:"Added",updated:"Updated",queued:"Sent to review",cancelled:"Marked canceled",pinned:"Pinned on map",removed:"Cleared",error:"Problem"};
+const AP_LABEL={run:"Ran",added:"Added",updated:"Updated",queued:"Sent to review",cancelled:"Marked canceled",pinned:"Pinned on map",removed:"Cleared",error:"Problem",photo:"Found a photo"};
 async function loadAutopilot(){
   const {data,error}=await sb.from("autopilot_log").select("*").order("at",{ascending:false}).limit(40);
   if(error){$("#apLog").innerHTML=`<p class="note">Autopilot isn't set up yet. Run <code>supabase/autopilot.sql</code> in the Supabase SQL editor.</p>`;return}
@@ -475,6 +475,12 @@ async function wikiPhoto(name){
 const weakPhoto=u=>!u||/\.png(\?|#|$)/i.test(u); // PNGs are usually cut-outs or graphics
 $("#photoBtn").addEventListener("click",async()=>{
   const btn=$("#photoBtn"),msg=$("#photoMsg"),t=todayIso();
+  // Preferred: the database looks them up itself (no daily limits). Falls back to the browser below if that isn't set up.
+  btn.disabled=true;msg.className="note";msg.textContent="Looking for photos… this can take a minute.";
+  const srv=await sb.rpc("fcf_find_photos",{p_limit:40});
+  if(!srv.error){btn.disabled=false;await Promise.all([loadLive(),loadAutopilot()]);renderTodo();
+    msg.className="ok";msg.textContent=`Added ${srv.data} photo${srv.data===1?"":"s"}. Listings with no photo on their website keep their colored band; use Add photo on those. This also runs by itself every 3 hours.`;return}
+  btn.disabled=false;
   const todo=LIVE.filter(r=>weakPhoto(r.image_url)&&r.kind!=="concert"&&(r.kind==="place"||(r.end_date||r.start_date)>=t));
   const ltodo=(typeof LIGHTS!=="undefined"?LIGHTS:[]).filter(r=>weakPhoto(r.image_url)&&r.kind!=="house"&&r.kind!=="street");
   if(!todo.length&&!ltodo.length){msg.className="ok";msg.textContent="Every current listing already has a photo.";return}
