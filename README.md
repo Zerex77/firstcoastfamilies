@@ -82,3 +82,15 @@ The site keeps itself current:
 `id` (lowercase-dashes, stable), `kind` (event|concert|place), `name`, `county`, `area` (jax|beaches|pv|wgv|sa|amelia|clay), `venue` (full street address), `lat`/`lng` (optional), `price` (number, 0 = free), `priceNote`, `priceDetail`, `ages` (tot|little|big|teen), `io` (in|out), `start`/`end` (YYYY-MM-DD), `days` (weekly repeats, 0 = Sunday … 6 = Saturday), `time`, `desc` (original wording), `tags` (≤4), `url` (host's page), `image` (https), `auto` (true only when checked on the host's own page), `changeNote`.
 
 `cancellations`: `[{"id": "...", "note": "Canceled for weather"}]`
+
+### Camps (for the camp guide at /camps.html)
+Each research run also adds **day camps open to the public** for school breaks: winter break (late Dec–early Jan), spring break (March) and summer (June–early August). Look for spring break and summer camps on every run from January 1; before January, winter break camps only. Good sources: city and county parks and recreation, YMCA of Florida's First Coast, Jacksonville Zoo, MOSH, Alligator Farm, GTM Reserve, Cummer, MOCA, St. Augustine Lighthouse, Tree Hill, Jacksonville Arboretum, libraries, art studios, theater companies, sports clubs.
+
+- One item per camp session: `"kind": "event"`, `tags` include `"Camp"` (plus a topic tag), `start`/`end` for the session, `time` ("9 am–3 pm"), `price` per child as a number with the unit in `priceNote` ("per week"), before/after care or member pricing in `priceDetail`, `ages` plus `ageNote` (grades or exact ages), `url` to the registration page, full street address in `venue`. Ids like `camp-mosh-summer-science-2027`.
+- A program that repeats many weeks can be one item spanning the season, with the weeks listed in `desc`.
+- Camps are left out of the daily agenda automatically and appear on /camps.html, so up to 60 new camp items per run is fine (within the overall cap).
+
+### Money features (supabase/monetize.sql)
+- `booking_url` on a listing: its ticket link (Viator or GetYourGuide page). The partner IDs saved in admin → Money are added automatically. `none` hides the Tickets button. Empty = automatic search link for paid St. Augustine tours and attractions and the big sellers elsewhere, only once an ID is saved.
+- `featured_until`: the star comes off by itself after this date (daily job `fcf-expire-featured`).
+- `sponsors`: one live sponsor per spot (`lights`, `home`, `camps`) between its dates. Managed in admin → Money.

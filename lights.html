@@ -21,6 +21,9 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="css/site.css">
 <style>
+.sponsor-pin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFC940;color:#0E1A2E;font-weight:900;font-size:16px;border:3px solid #0E1A2E;box-shadow:0 0 12px rgba(255,201,64,.8)}
+#lsponsor .sponsorbar{margin:14px 0 4px}
+#lsponsor .sponsorbar.open{border-color:var(--butter-ink)}
 /* Night band with a swagged bulb string */
 .nightband{background:#0E1A2E;color:#EAF2FB;position:relative;overflow:hidden}
 .nightband .wrap{padding-block:18px 8px}
@@ -161,6 +164,7 @@ dialog h2{font-size:1.5rem}
 </header>
 
 <main class="wrap" id="map">
+  <div id="lsponsor"></div>
   <section class="lbar" aria-label="Filters">
     <div class="lrow1">
       <div class="seg" id="kindSeg">

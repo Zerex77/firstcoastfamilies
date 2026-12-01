@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kids' camps in Northeast Florida · First Coast Families</title>
+<meta name="description" content="Winter break, spring break and summer camps for kids in Jacksonville, St. Augustine, Ponte Vedra, Nocatee, Amelia Island and Orange Park. Filter by age, area, dates and price.">
+<link rel="canonical" href="https://firstcoastfamilies.com/camps.html">
+<meta property="og:title" content="Kids' camps on the First Coast">
+<meta property="og:description" content="Winter break, spring break and summer camps across Northeast Florida, in one place.">
+<meta property="og:url" content="https://firstcoastfamilies.com/camps.html">
+<meta property="og:image" content="https://firstcoastfamilies.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#CFE6FA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.camphero{padding-block:14px 10px}
+.camphero h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.05}
+.camphero h1 span{color:var(--coral)}
+.camphero p{color:var(--muted);font-weight:600;max-width:56ch;margin:10px 0 0}
+.cfilters{display:flex;flex-direction:column;gap:10px;margin:16px 0 14px}
+.cfilters .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cfilters .kl{font-weight:800;font-size:.84rem;margin-right:2px}
+.chipb{min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:800;font-size:.88rem;cursor:pointer}
+.chipb[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.cfilters select{min-height:38px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:700;padding:4px 12px;max-width:100%}
+.campgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.camp{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:20px;background:var(--paper);border:2px solid var(--line);min-width:0}
+.camp.feat{border-color:var(--butter-ink);box-shadow:0 0 0 3px var(--butter)}
+.camp .ct{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;font-weight:800;color:var(--muted)}
+.camp h3{font-size:1.15rem;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.camp .cw{font-weight:800;color:var(--coral);font-size:.92rem}
+.camp .cv{font-size:.88rem;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+.camp .cfacts{display:flex;flex-wrap:wrap;gap:6px}
+.camp .cfacts span{background:var(--soft);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}
+.camp p{margin:2px 0 0;font-size:.92rem;color:var(--ink)}
+.camp .cgo{margin-top:auto;padding-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.campcta{margin:26px 0 8px;padding:20px;border-radius:22px;background:var(--butter);color:var(--butter-ink)}
+.campcta h2{font-size:1.4rem;margin:0 0 6px;color:var(--butter-ink)}
+.campcta p{margin:0 0 12px;font-weight:600}
+.campcta .btn{margin-right:8px;margin-top:4px}
+</style>
+</head>
+<body>
+
+<header class="topband">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="./" style="text-decoration:none;color:inherit">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="var(--sunlogo)"/><path d="M3.5 22c4-3 7-3 10.5 0s7 3 10.5 0 6.5-2.6 8-1.3A16 16 0 0 1 3.5 22z" fill="var(--sky)"/></svg>
+        First Coast Families
+      </a>
+      <nav class="nav"><a href="./">Calendar</a><a href="lights.html">Christmas lights</a><a href="#list">List your camp</a></nav>
+    </div>
+    <div class="camphero">
+      <h1>Kids' <span>camps</span> on the First Coast</h1>
+      <p>Winter break, spring break and summer camps from Fernandina to St. Augustine. Pick your kids' ages and the weeks you need.</p>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 600 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q 25 2 50 12 T 100 12 T 150 12 T 200 12 T 250 12 T 300 12 T 350 12 T 400 12 T 450 12 T 500 12 T 550 12 T 600 12 V22 H0z" fill="var(--bg)"/></svg>
+</header>
+
+<main class="wrap">
+  <div id="campSponsor"></div>
+  <div class="cfilters">
+    <div class="row" id="seasonRow" role="group" aria-label="Season"></div>
+    <div class="row" id="ageRow" role="group" aria-label="Kids' ages"><span class="kl">Ages</span></div>
+    <div class="row">
+      <select id="area" aria-label="Area"><option value="any">All areas</option></select>
+      <select id="cost" aria-label="Price"><option value="any">Any price</option><option value="0">Free</option><option value="200">Under $200</option><option value="350">Under $350</option></select>
+    </div>
+    <div class="searchrow" style="margin-top:0"><input type="search" id="q" placeholder="Search camps (soccer, art, science…)" aria-label="Search camps" autocomplete="off"></div>
+  </div>
+  <p class="note" id="count" aria-live="polite">Loading camps…</p>
+  <div class="campgrid" id="grid" style="margin-top:12px"></div>
+
+  <section class="campcta" id="list">
+    <h2>Run a camp?</h2>
+    <p>Put your camp in front of parents while they're choosing. Basic listings are free. Featured camps get a gold star and the top spots, and one business can sponsor the whole guide.</p>
+    <a class="btn" href="./#submit">List your camp free</a><a class="btn ghost" href="./#advertise">Ask about featured spots</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <nav class="flinks" aria-label="More"><a href="./">Family events calendar</a><a href="lights.html">Christmas lights map</a><a href="./#advertise">Advertise</a></nav>
+  <p class="note">Featured camps are paid placements and are marked with a ★. Always confirm dates and prices with the camp before you sign up.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/track.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AREAS={jax:"Jacksonville",beaches:"Jax Beaches",pv:"Ponte Vedra & Nocatee",wgv:"World Golf Village & St. Johns",sa:"St. Augustine",amelia:"Amelia Island & Nassau",clay:"Orange Park & Clay"};
+const AGE={tot:"0–3",little:"4–7",big:"8–12",teen:"13+"};
+const pad=n=>String(n).padStart(2,"0");
+const todayIso=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+const isCamp=x=>(x.tags||[]).some(t=>/^camps?$/i.test(t))||/\bcamps?\b/i.test(x.name);
+function season(x){const m=parse(x.start).getMonth()+1;return m===12||m===1?"winter":m===3||m===4?"spring":m>=6&&m<=8?"summer":"other"}
+const SEASONS=[["all","All upcoming"],["winter","Winter break"],["spring","Spring break"],["summer","Summer"]];
+const S={season:"all",ages:new Set(),area:"any",cost:"any",q:""};
+let CAMPS=[],SPON=null;
+
+function render(){
+  $("#seasonRow").innerHTML=SEASONS.filter(([k])=>k==="all"||CAMPS.some(x=>season(x)===k)).map(([k,n])=>`<button type="button" class="chipb" data-season="${k}" aria-pressed="${S.season===k}">${n}${k==="all"?"":" · "+CAMPS.filter(x=>season(x)===k).length}</button>`).join("");
+  $("#ageRow").innerHTML=`<span class="kl">Ages</span>`+Object.entries(AGE).map(([k,n])=>`<button type="button" class="chipb" data-age="${k}" aria-pressed="${S.ages.has(k)}">${n}</button>`).join("");
+  const q=S.q.toLowerCase();
+  const rows=CAMPS.filter(x=>(S.season==="all"||season(x)===S.season)&&(S.area==="any"||x.area===S.area)
+    &&(!S.ages.size||!(x.ages||[]).length||[...S.ages].some(a=>x.ages.includes(a)))
+    &&(S.cost==="any"||(typeof x.price==="number"&&x.price<=+S.cost))
+    &&(!q||(x.name+" "+(x.desc||"")+" "+(x.venue||"")+" "+(x.tags||[]).join(" ")).toLowerCase().includes(q)))
+    .sort((a,b)=>(b.sponsored?1:0)-(a.sponsored?1:0)||a.start.localeCompare(b.start)||a.name.localeCompare(b.name));
+  $("#count").textContent=CAMPS.length?`${rows.length} ${rows.length===1?"camp":"camps"}${S.season!=="all"?" · "+SEASONS.find(s=>s[0]===S.season)[1].toLowerCase():""}`:"";
+  $("#grid").innerHTML=rows.length?rows.map(card).join(""):`<div class="empty" style="grid-column:1/-1"><h3>${CAMPS.length?"No camps match these filters":"Camp listings are filling in"}</h3><p>${CAMPS.length?"Try another age or area.":"Spring break and summer camps start posting in January, and we add them as they open. Check back soon."}</p></div>`;
+}
+function card(x){
+  const s=parse(x.start),e=x.end?parse(x.end):s,u=/^https?:\/\//i.test(x.url||"")?x.url:"";
+  const dates=x.end&&x.end!==x.start?`${fmt(s)} – ${fmt(e)}`:fmt(s);
+  const ages=(x.ages||[]).length?(x.ageNote||"Ages "+x.ages.map(a=>AGE[a]).join(", ")):(x.ageNote||"");
+  const price=typeof x.price==="number"?(x.price===0?"Free":"$"+Math.round(x.price)+(x.priceNote?" "+x.priceNote:"")):(x.priceNote||"");
+  return `<article class="camp${x.sponsored?" feat":""}">
+    <div class="ct"><span>${esc(AREAS[x.area]||x.county||"")}</span>${x.sponsored?`<span style="color:var(--butter-ink)">★ Featured</span>`:""}</div>
+    <h3>${esc(x.name)}</h3>
+    <div class="cw">${esc(dates)}${x.time?" · "+esc(x.time):""}</div>
+    ${x.venue?`<div class="cv">${esc(x.venue)}</div>`:""}
+    <div class="cfacts">${ages?`<span>${esc(ages)}</span>`:""}${price?`<span>${esc(price)}</span>`:""}${x.io==="in"?"<span>Indoors</span>":""}</div>
+    ${x.desc?`<p>${esc(x.desc)}</p>`:""}
+    ${x.priceDetail?`<p class="note">${esc(x.priceDetail)}</p>`:""}
+    <div class="cgo">${u?`<a class="btn small" href="${esc(u)}" target="_blank" rel="noopener" data-camp="${esc(x.name)}">Details &amp; sign up</a>`:""}</div>
+  </article>`;
+}
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-season]");if(s){S.season=s.dataset.season;render();return}
+  const a=e.target.closest("[data-age]");if(a){const k=a.dataset.age;S.ages.has(k)?S.ages.delete(k):S.ages.add(k);render();return}
+  const c=e.target.closest("[data-camp]");if(c&&window.FCF_track)FCF_track("camp_signup",c.dataset.camp);
+  const sp=e.target.closest("[data-sponsor]");if(sp&&window.FCF_track)FCF_track("sponsor",sp.dataset.sponsor);
+});
+$("#area").innerHTML+=Object.entries(AREAS).map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+$("#area").addEventListener("change",e=>{S.area=e.target.value;render()});
+$("#cost").addEventListener("change",e=>{S.cost=e.target.value;render()});
+let qT;$("#q").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>{S.q=e.target.value.trim();render()},150)});
+
+async function load(){
+  const sb=FCF.client();
+  if(!sb){$("#count").textContent="";render();return}
+  const t=todayIso();
+  const [{data,error},sp]=await Promise.all([sb.from("listings").select("*").limit(2000),(()=>{try{return Promise.resolve(sb.from("sponsors").select("*").eq("slot","camps")).then(r=>(r&&r.data)||[],()=>[])}catch(e){return Promise.resolve([])}})()]);
+  if(error){$("#count").textContent="Couldn't load camps. Check your connection and reload.";return}
+  CAMPS=(data||[]).map(FCF.fromRow).filter(x=>x.kind!=="place"&&x.start&&isCamp(x)&&(x.end||x.start)>=t&&x.status!=="cancelled");
+  SPON=(sp||[]).find(s=>(!s.starts||s.starts<=t)&&(!s.ends||s.ends>=t))||null;
+  if(SPON){const u=/^https?:\/\//i.test(SPON.url||"")?SPON.url:"";
+    $("#campSponsor").innerHTML=`<a class="sponsorbar" ${u?`href="${esc(u)}" target="_blank" rel="sponsored noopener"`:""} data-sponsor="${esc(SPON.name)}">${SPON.logo_url&&/^https:/i.test(SPON.logo_url)?`<img src="${esc(SPON.logo_url)}" alt="" loading="lazy" onerror="this.remove()">`:""}<span><small>The camp guide is presented by</small><b>${esc(SPON.name)}</b>${SPON.tagline?`<em>${esc(SPON.tagline)}</em>`:""}</span></a>`}
+  render();
+}
+render();load();
+</script>
+</body>
+</html>

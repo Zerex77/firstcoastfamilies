@@ -12,13 +12,16 @@
 
   // Database row -> the shape the pages use.
   function fromRow(r) {
+    const todayIso = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    if (r.sponsored && r.featured_until && r.featured_until < todayIso) r = { ...r, sponsored: false };
     return {
       id: r.id, kind: r.kind, name: r.name, county: str(r.county), area: str(r.area), venue: str(r.venue),
       lat: num(r.lat), lng: num(r.lng), price: num(r.price), priceNote: str(r.price_note), priceDetail: str(r.price_detail),
       hours: str(r.hours), ageNote: str(r.age_note), tips: str(r.tips), ages: r.ages || [], io: str(r.io),
       start: str(r.start_date), end: str(r.end_date), time: str(r.time_text), desc: str(r.description),
       tags: r.tags || [], url: str(r.url), image: str(r.image_url), sponsored: !!r.sponsored, source: str(r.source),
-      days: Array.isArray(r.repeat_days) && r.repeat_days.length ? r.repeat_days.map(Number) : null, status: str(r.status), statusNote: str(r.status_note)
+      days: Array.isArray(r.repeat_days) && r.repeat_days.length ? r.repeat_days.map(Number) : null, status: str(r.status), statusNote: str(r.status_note),
+      booking: str(r.booking_url), featuredUntil: str(r.featured_until)
     };
   }
 
@@ -43,6 +46,37 @@
     return (String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "item") + "-" + Math.random().toString(36).slice(2, 6);
   }
 
-  window.FCF = { ready, client, fromRow, toRow };
+  // Ticket links that earn a commission. IDs come from the site_settings table (admin → Money).
+  let SET = {};
+  function setSettings(rows) { SET = {}; (rows || []).forEach(r => { if (r && r.key) SET[r.key] = (r.value || "").trim(); }); }
+  function affiliatize(u) {
+    try {
+      const x = new URL(u);
+      if (/(^|\.)viator\.com$/i.test(x.hostname) && SET.viator_pid) {
+        x.searchParams.set("pid", SET.viator_pid); if (SET.viator_mcid) x.searchParams.set("mcid", SET.viator_mcid); x.searchParams.set("medium", "link");
+      } else if (/(^|\.)getyourguide\.com$/i.test(x.hostname) && SET.gyg_partner_id) {
+        x.searchParams.set("partner_id", SET.gyg_partner_id);
+      }
+      return x.toString();
+    } catch (e) { return u; }
+  }
+  const TICKETED = /tour|trolley|museum|zoo|alligator|aquarium|ripley|pirate|castillo|lighthouse|cruise|boat|train|wax|old jail|fountain of youth|distillery|ghost|kayak|paddle|dolphin|zipline|sea turtle|marineland/i;
+  const STRONG = /\bzoo\b|alligator|trolley|cruise|boat tour|dolphin|kayak|paddleboard|ghost tour|marineland|segway/i;
+  const CITY = { sa: "St. Augustine", amelia: "Amelia Island", beaches: "Jacksonville Beach", pv: "Ponte Vedra", wgv: "St. Augustine", jax: "Jacksonville", clay: "Jacksonville" };
+  // The best ticket link for a listing, or null. An admin-set link wins; "none" turns tickets off.
+  function ticketUrl(x) {
+    if (!x || x.booking === "none") return null;
+    if (x.booking) return affiliatize(x.booking);
+    if (!SET.viator_pid && !SET.gyg_partner_id) return null;
+    const paid = typeof x.price === "number" ? x.price > 0 : /ticket|admission/i.test((x.priceNote || "") + " " + (x.priceDetail || ""));
+    const words = x.name + " " + (x.tags || []).join(" ");
+    // Tour sites sell St. Augustine attractions and tours widely; elsewhere only the big sellers.
+    if (!paid || !(x.area === "sa" ? TICKETED.test(words) : STRONG.test(words))) return null;
+    const q = x.name.replace(/\s*\(.*?\)/g, "") + (/(st\.? augustine|jacksonville|amelia|fernandina)/i.test(x.name) ? "" : " " + (CITY[x.area] || "Jacksonville"));
+    if (SET.viator_pid) return affiliatize("https://www.viator.com/searchResults/all?text=" + encodeURIComponent(q));
+    return affiliatize("https://www.getyourguide.com/s/?q=" + encodeURIComponent(q));
+  }
+
+  window.FCF = { ready, client, fromRow, toRow, setSettings, ticketUrl, settings: () => SET };
   window.slug = slug;
 })();

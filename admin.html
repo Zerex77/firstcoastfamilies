@@ -102,6 +102,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
       <button type="button" role="tab" data-tab="listings">Listings</button>
       <button type="button" role="tab" data-tab="lights">Christmas lights</button>
       <button type="button" role="tab" data-tab="audience">Audience &amp; ads <span class="bdg" id="bdgAds"></span></button>
+      <button type="button" role="tab" data-tab="money">Money</button>
     </nav>
 
     <div class="pane" data-pane="overview">
@@ -177,6 +178,52 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
 
     </div>
 
+    <div class="pane" data-pane="money">
+    <section class="sticker box" aria-labelledby="sph">
+      <h2 id="sph">Sponsors</h2>
+      <p class="note">One sponsor per spot shows at a time, between its start and end dates. <b>Lights Map</b> shows a banner and a gold ★ pin (if you add an address). <b>Home page</b> shows "Today is brought to you by…". <b>Camp guide</b> tops the camps page.</p>
+      <div class="qlist" id="splist"><p class="note">Loading…</p></div>
+      <form class="stack" id="spForm" novalidate>
+        <h3 style="font-size:1.1rem">Add a sponsor</h3>
+        <div class="row">
+          <label class="f">Spot<select id="sp_slot"><option value="lights">Lights Map</option><option value="home">Home page (Today)</option><option value="camps">Camp guide</option></select></label>
+          <label class="f">Business name<input id="sp_name" maxlength="80" required></label>
+        </div>
+        <label class="f">One line about them (optional)<input id="sp_tag" maxlength="140" placeholder="Gentle checkups for little smiles in Ponte Vedra"></label>
+        <div class="row">
+          <label class="f">Website<input id="sp_url" type="url" placeholder="https://"></label>
+          <label class="f">Logo link (optional, https)<input id="sp_logo" type="url" placeholder="https://"></label>
+        </div>
+        <label class="f">Address for a map pin (Lights Map only, optional)<input id="sp_addr" maxlength="200"></label>
+        <div class="row">
+          <label class="f">Starts<input id="sp_start" type="date"></label>
+          <label class="f">Ends<input id="sp_end" type="date"></label>
+        </div>
+        <div><button class="btn small" type="submit">Add sponsor</button></div>
+        <p class="note" id="spMsg"></p>
+      </form>
+    </section>
+    <section class="sticker box" aria-labelledby="afh">
+      <h2 id="afh">Ticket links (affiliate)</h2>
+      <p class="note">Paste the IDs from your Viator Partner or GetYourGuide Partner account. Once saved, "Tickets" buttons appear on paid tours and attractions and earn a commission. Set or remove a single listing's link under <b>Listings → Ticket link</b>.</p>
+      <form class="stack" id="afForm" novalidate>
+        <div class="row">
+          <label class="f">Viator PID<input id="st_viator_pid" placeholder="P00123456"></label>
+          <label class="f">Viator MCID<input id="st_viator_mcid" placeholder="42383"></label>
+          <label class="f">GetYourGuide partner ID<input id="st_gyg_partner_id" placeholder="ABC123"></label>
+        </div>
+        <div><button class="btn small" type="submit">Save IDs</button></div>
+        <p class="note" id="afMsg2"></p>
+      </form>
+      <p class="note" id="tixStats"></p>
+    </section>
+    <section class="sticker box" aria-labelledby="fth">
+      <h2 id="fth">Featured listings</h2>
+      <p class="note">Featured listings get a gold ★ and sit at the top. Under <b>Listings</b>, tap <b>Make featured</b> and enter how many weeks they paid for. The star comes off by itself when the time runs out.</p>
+      <div class="qlist" id="ftlist"></div>
+    </section>
+    </div>
+
     <div class="pane" data-pane="audience">
     <section class="sticker box" aria-labelledby="ih">
       <h2 id="ih">Ad inquiries</h2>
@@ -215,7 +262,7 @@ async function start(){
   if(!isAdmin){$("#adminSql").textContent=`insert into public.admins (user_id) values ('${session.user.id}');`;show("notAdmin");return}
   show("panel");
   setTab(localStorage.getItem("fcf-admin-tab")||"overview");
-  await Promise.all([loadPending(),loadLive(),loadNews(),loadInquiries(),loadLights(),loadTraffic(7,true),loadAutopilot()]);
+  await Promise.all([loadPending(),loadLive(),loadNews(),loadInquiries(),loadLights(),loadTraffic(7,true),loadAutopilot(),loadMoney().catch(()=>{})]);
   renderTodo();
 }
 
@@ -453,16 +500,16 @@ $("#importBtn").addEventListener("click",async()=>{
 async function loadLive(){
   const {data,error}=await sb.from("listings").select("*").order("start_date",{nullsFirst:false}).limit(2000);
   if(error){$("#live").innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
-  LIVE=data;$("#stLive").textContent=LIVE.length;renderLoc();
+  LIVE=data;$("#stLive").textContent=LIVE.length;renderLoc();if($("#ftlist"))renderFeatured();
   $("#stUpcoming").textContent=LIVE.filter(r=>r.kind!=="place"&&(r.end_date||r.start_date)>=todayIso()).length;
   renderLive();
 }
 function renderLive(){
   const q=$("#lsearch").value.trim().toLowerCase();
   const rows=LIVE.filter(r=>(lkind==="all"||(lkind==="place"?r.kind==="place":r.kind!=="place"))&&(!q||r.name.toLowerCase().includes(q)));
-  $("#live").innerHTML=rows.length?rows.slice(0,200).map(r=>`<div class="lrow"><div><b>${r.sponsored?"★ ":""}${esc(r.name)}</b>
+  $("#live").innerHTML=rows.length?rows.slice(0,200).map(r=>`<div class="lrow"><div><b>${r.sponsored?"★ ":""}${esc(r.name)}</b>${r.sponsored&&r.featured_until?`<span class="note">Featured until ${esc(r.featured_until)}</span>`:""}
       <span class="note">${esc(r.kind)} · ${esc(r.start_date?r.start_date+(r.end_date?" → "+r.end_date:""):(r.hours||"any day"))}</span></div>
-      <div class="qact"><button class="btn ghost small" type="button" data-photo="${esc(r.id)}">${r.image_url?"Change photo":"Add photo"}</button><button class="btn ghost small" type="button" data-feature="${esc(r.id)}">${r.sponsored?"Remove featured":"Make featured"}</button>
+      <div class="qact"><button class="btn ghost small" type="button" data-photo="${esc(r.id)}">${r.image_url?"Change photo":"Add photo"}</button><button class="btn ghost small" type="button" data-feature="${esc(r.id)}">${r.sponsored?"Remove featured":"Make featured"}</button><button class="btn ghost small" type="button" data-tixlink="${esc(r.id)}">${r.booking_url==="none"?"Tickets off":r.booking_url?"Ticket link ✓":"Ticket link"}</button>
       <button class="btn warn small" type="button" data-unpublish="${esc(r.id)}">Unpublish</button></div></div>`).join("")
     :`<p class="note">No listings match.</p>`;
 }
@@ -563,7 +610,18 @@ $("#live").addEventListener("click",async e=>{
     ph.disabled=true;const {error}=await sb.from("listings").update({image_url:v||null}).eq("id",r.id);ph.disabled=false;
     if(error){alert("Couldn't save: "+error.message+(/image_url/.test(error.message)?" (run supabase/upgrade-2026-12.sql first)":""));return}r.image_url=v||null;renderLive();return}
   const f=e.target.closest("[data-feature]");
-  if(f){const r=LIVE.find(x=>x.id===f.dataset.feature);f.disabled=true;const {error}=await sb.from("listings").update({sponsored:!r.sponsored}).eq("id",r.id);if(!error){r.sponsored=!r.sponsored;renderLive()}else f.disabled=false;return}
+  if(f){const r=LIVE.find(x=>x.id===f.dataset.feature);let patch;
+    if(r.sponsored)patch={sponsored:false,featured_until:null};
+    else{const w=prompt("How many weeks did they pay for? (Leave blank for no end date.)","4");if(w===null)return;const n=parseInt(w,10);
+      patch={sponsored:true,featured_until:n>0?(()=>{const d=new Date();d.setDate(d.getDate()+n*7);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})():null}}
+    f.disabled=true;let {error}=await sb.from("listings").update(patch).eq("id",r.id);
+    if(error&&/featured_until/.test(error.message)){delete patch.featured_until;({error}=await sb.from("listings").update(patch).eq("id",r.id))}
+    if(!error){Object.assign(r,patch);renderLive();renderFeatured()}else{f.disabled=false;alert("Couldn't save: "+error.message)}return}
+  const tl=e.target.closest("[data-tixlink]");
+  if(tl){const r=LIVE.find(x=>x.id===tl.dataset.tixlink);const u=prompt("Ticket link for this listing (https://…, e.g. its Viator or GetYourGuide page). Your affiliate ID is added automatically. Type none to hide the Tickets button. Leave blank for automatic.",r.booking_url||"");if(u===null)return;
+    const v=u.trim();if(v&&v!=="none"&&!/^https:\/\//i.test(v)){alert("The link needs to start with https://, or type none.");return}
+    tl.disabled=true;const {error}=await sb.from("listings").update({booking_url:v||null}).eq("id",r.id);tl.disabled=false;
+    if(error){alert("Couldn't save: "+error.message+(/booking_url/.test(error.message)?" (run supabase/monetize.sql first)":""));return}r.booking_url=v||null;renderLive();return}
   const u=e.target.closest("[data-unpublish]");
   if(u){if(u.dataset.confirm!=="1"){u.dataset.confirm="1";u.textContent="Tap again to unpublish";return}
     u.disabled=true;const {error}=await sb.from("listings").delete().eq("id",u.dataset.unpublish);
@@ -643,6 +701,53 @@ $("#ilist").addEventListener("click",async e=>{
   const b=e.target.closest("[data-handled]");if(!b)return;const i=INQ.find(x=>x.id===b.dataset.handled);if(!i)return;
   b.disabled=true;const {error}=await sb.from("ad_inquiries").update({handled:!i.handled}).eq("id",i.id);
   if(!error){i.handled=!i.handled;renderInquiries()}else b.disabled=false;
+});
+
+/* ---------- money ---------- */
+let SPONS=[];
+const SLOT={lights:"Lights Map",home:"Home page",camps:"Camp guide"};
+async function loadMoney(){
+  const [sp,st]=await Promise.all([sb.from("sponsors").select("*").order("starts",{ascending:false}),sb.from("site_settings").select("key,value")]);
+  if(sp.error){$("#splist").innerHTML=`<p class="note">Run supabase/monetize.sql in the SQL editor to turn this on.</p>`;return}
+  SPONS=sp.data||[];renderSponsors();
+  (st.data||[]).forEach(r=>{const el=$("#st_"+r.key);if(el)el.value=r.value||""});
+  const set=Object.fromEntries((st.data||[]).map(r=>[r.key,r.value]));
+  $("#tixStats").textContent=set.viator_pid||set.gyg_partner_id?"Tickets buttons are on.":"Tickets buttons stay hidden until you save an ID (listings with their own ticket link still show one).";
+  renderFeatured();
+}
+function renderSponsors(){
+  const t=todayIso();
+  $("#splist").innerHTML=SPONS.length?SPONS.map(s=>{const live=(!s.starts||s.starts<=t)&&(!s.ends||s.ends>=t);
+    return `<div class="lrow"><div><b>${esc(s.name)}</b><span class="note">${esc(SLOT[s.slot]||s.slot)} · ${esc(s.starts||"now")} → ${esc(s.ends||"no end")} · ${live?"Showing now":s.ends&&s.ends<t?"Ended":"Scheduled"}${s.slot==="lights"&&s.address?" · "+(typeof s.lat==="number"?"pinned":"no pin yet"):""}</span></div>
+      <div class="qact"><button class="btn warn small" type="button" data-spdel="${esc(s.id)}">Remove</button></div></div>`}).join(""):`<p class="note">No sponsors yet. The Lights Map shows a "Sponsor this map" box until you add one.</p>`;
+}
+function renderFeatured(){
+  const rows=LIVE.filter(r=>r.sponsored);
+  $("#ftlist").innerHTML=rows.length?rows.map(r=>`<div class="lrow"><div><b>★ ${esc(r.name)}</b><span class="note">${r.featured_until?"Until "+esc(r.featured_until):"No end date"}</span></div></div>`).join(""):`<p class="note">No featured listings right now.</p>`;
+}
+$("#spForm").addEventListener("submit",async e=>{
+  e.preventDefault();const msg=$("#spMsg"),btn=e.target.querySelector("button");
+  const name=$("#sp_name").value.trim(),url=$("#sp_url").value.trim(),logo=$("#sp_logo").value.trim(),addr=$("#sp_addr").value.trim();
+  if(!name){msg.className="err";msg.textContent="Add the business name.";return}
+  if(url&&!/^https?:\/\//i.test(url)){msg.className="err";msg.textContent="The website needs to start with https://";return}
+  if(logo&&!/^https:\/\//i.test(logo)){msg.className="err";msg.textContent="The logo link needs to start with https://";return}
+  btn.disabled=true;msg.className="note";msg.textContent="Saving…";
+  let pt=null;if(addr&&$("#sp_slot").value==="lights")pt=await geocode(addr);
+  const row={slot:$("#sp_slot").value,name,tagline:$("#sp_tag").value.trim()||null,url:url||null,logo_url:logo||null,address:addr||null,lat:pt?pt[0]:null,lng:pt?pt[1]:null,starts:$("#sp_start").value||null,ends:$("#sp_end").value||null};
+  const {data,error}=await sb.from("sponsors").insert(row).select();btn.disabled=false;
+  if(error){msg.className="err";msg.textContent="Couldn't save: "+error.message;return}
+  SPONS.unshift(data[0]);renderSponsors();e.target.reset();
+  msg.className="ok";msg.textContent="Added."+(addr&&!pt?" Couldn't find that address, so there's no map pin.":"");
+});
+$("#splist").addEventListener("click",async e=>{const d=e.target.closest("[data-spdel]");if(!d)return;
+  if(d.dataset.confirm!=="1"){d.dataset.confirm="1";d.textContent="Tap again to remove";return}
+  d.disabled=true;const {error}=await sb.from("sponsors").delete().eq("id",d.dataset.spdel);if(!error){SPONS=SPONS.filter(s=>s.id!==d.dataset.spdel);renderSponsors()}else d.disabled=false});
+$("#afForm").addEventListener("submit",async e=>{
+  e.preventDefault();const msg=$("#afMsg2");
+  const rows=["viator_pid","viator_mcid","gyg_partner_id"].map(k=>({key:k,value:$("#st_"+k).value.trim(),updated_at:new Date().toISOString()}));
+  const {error}=await sb.from("site_settings").upsert(rows);
+  msg.className=error?"err":"ok";msg.textContent=error?"Couldn't save: "+error.message:"Saved. Visitors see Tickets buttons the next time they open the site.";
+  if(!error)loadMoney();
 });
 
 /* ---------- newsletter ---------- */
