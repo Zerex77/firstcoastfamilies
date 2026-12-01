@@ -262,18 +262,29 @@ async function loadAutopilot(){
   if(error){$("#apLog").innerHTML=`<p class="note">Autopilot isn't set up yet. Run <code>supabase/autopilot.sql</code> in the Supabase SQL editor.</p>`;return}
   const last=data.find(r=>r.action==="run");
   $("#apMsg").textContent=last?`Last run ${new Date(last.at).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}: ${last.detail}.`:"No runs yet. Tap Run now to try it.";
-  const rows=data.filter(r=>r.action!=="run").slice(0,25);
+  const rows=data.filter(r=>!["run","requested","started"].includes(r.action)).slice(0,25);
   $("#apLog").innerHTML=rows.length?rows.map(r=>`<div class="lrow"><div><b>${esc(AP_LABEL[r.action]||r.action)}${r.name?": "+esc(r.name):""}</b><span class="note">${esc(new Date(r.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}))}${r.detail?" · "+esc(r.detail):""}</span></div></div>`).join(""):`<p class="note">Nothing to report yet.</p>`;
   const err=data.find(r=>r.action==="error"&&Date.now()-new Date(r.at)<2*864e5);
   if(err){$("#apMsg").className="err";$("#apMsg").textContent="Autopilot hit a problem: "+err.detail}
 }
-$("#apRun").addEventListener("click",async()=>{
-  const b=$("#apRun");b.disabled=true;b.textContent="Running…";
-  const {data,error}=await sb.rpc("fcf_autopilot");
-  b.disabled=false;b.textContent="Run now";
-  if(error){$("#apMsg").className="err";$("#apMsg").textContent="Couldn't run: "+error.message;return}
-  $("#apMsg").className="ok";await Promise.all([loadAutopilot(),loadPending(),loadLive()]);renderTodo();
-});
+// Long jobs can't run inside a website request, so the buttons queue them; the database starts them within a minute.
+async function queueJob(job,btn,msgEl,doneText){
+  btn.disabled=true;const label=btn.textContent;btn.textContent="Starting…";
+  const {error}=await sb.rpc("fcf_request_run",{p_job:job});
+  if(error){btn.disabled=false;btn.textContent=label;msgEl.className="err";
+    msgEl.textContent=/fcf_request_run/.test(error.message)?"Run supabase/autopilot-runner.sql in Supabase to turn this button on.":"Couldn't start: "+error.message;return}
+  msgEl.className="note";msgEl.textContent="Started. This takes a minute or two; results appear here on their own.";btn.textContent="Running…";
+  const t0=Date.now();
+  const tick=async()=>{
+    const {data}=await sb.from("autopilot_log").select("action,detail,at").in("action",["requested","started"]).eq("detail",job).limit(1);
+    if(data&&data.length&&Date.now()-t0<6*60e3){setTimeout(tick,10000);return}
+    btn.disabled=false;btn.textContent=label;
+    await Promise.all([loadAutopilot(),loadPending(),loadLive(),loadLights()]);renderTodo();
+    if(msgEl.id!=="apMsg"){msgEl.className="ok";msgEl.textContent=doneText}
+  };
+  setTimeout(tick,15000);
+}
+$("#apRun").addEventListener("click",()=>queueJob("autopilot",$("#apRun"),$("#apMsg"),""));
 
 /* ---------- traffic ---------- */
 let RANGE=30,TRAFFIC_LOADED=false;
@@ -477,10 +488,14 @@ $("#photoBtn").addEventListener("click",async()=>{
   const btn=$("#photoBtn"),msg=$("#photoMsg"),t=todayIso();
   // Preferred: the database looks them up itself (no daily limits). Falls back to the browser below if that isn't set up.
   btn.disabled=true;msg.className="note";msg.textContent="Looking for photos… this can take a minute.";
-  const srv=await sb.rpc("fcf_find_photos",{p_limit:40});
-  if(!srv.error){btn.disabled=false;await Promise.all([loadLive(),loadAutopilot()]);renderTodo();
-    msg.className="ok";msg.textContent=`Added ${srv.data} photo${srv.data===1?"":"s"}. Listings with no photo on their website keep their colored band; use Add photo on those. This also runs by itself every 3 hours.`;return}
   btn.disabled=false;
+  const probe=await sb.rpc("fcf_request_run",{p_job:"photos"});
+  if(!probe.error){btn.disabled=true;btn.textContent="Running…";msg.className="note";msg.textContent="Looking for photos. This takes a minute or two; it also runs by itself every 3 hours.";
+    const t0=Date.now();const tick=async()=>{const {data}=await sb.from("autopilot_log").select("id").in("action",["requested","started"]).eq("detail","photos").limit(1);
+      if(data&&data.length&&Date.now()-t0<6*60e3){setTimeout(tick,10000);return}
+      btn.disabled=false;btn.textContent="Find photos";await Promise.all([loadLive(),loadAutopilot(),loadLights()]);renderTodo();
+      msg.className="ok";msg.textContent="Done. New photos are listed under Overview → Autopilot. Anything still without one: use Add photo."};
+    setTimeout(tick,15000);return}
   const todo=LIVE.filter(r=>weakPhoto(r.image_url)&&r.kind!=="concert"&&(r.kind==="place"||(r.end_date||r.start_date)>=t));
   const ltodo=(typeof LIGHTS!=="undefined"?LIGHTS:[]).filter(r=>weakPhoto(r.image_url)&&r.kind!=="house"&&r.kind!=="street");
   if(!todo.length&&!ltodo.length){msg.className="ok";msg.textContent="Every current listing already has a photo.";return}
