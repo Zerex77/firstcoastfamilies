@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-01",
+  "note": "Photos from each venue's own website. A photo set in admin (image_url) wins over this file. Broken links fall back to category art automatically.",
+  "listings": {
+    "aberdeen-park": "https://www.sjcfl.us/wp-content/uploads/2023/08/Aberdeen-Playground-1024x683.jpg",
+    "alligator-farm": "https://www.alligatorfarm.com/wp-content/uploads/2022/09/Daily-Wildife-Shows-2.jpg",
+    "alpine-groves-park": "https://www.sjcfl.us/wp-content/uploads/2023/07/Alpine-1.png"
+  },
+  "lights": {}
+}
