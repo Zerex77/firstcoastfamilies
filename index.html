@@ -796,9 +796,11 @@ $("#calView").hidden=state.view!=="cal";$("#listView").hidden=state.view==="cal"
 const sb=FCF.client();
 async function loadListings(){
   if(!sb){$("#monthCount").textContent="Listings are being set up. Check back soon.";$("#cal").innerHTML=`<div class="empty" style="padding:40px 16px"><h3>Almost ready</h3><p>This month's events will appear here shortly.</p></div>`;return}
-  const {data,error}=await sb.from("listings").select("*").limit(2000);
+  const [{data,error},imgs]=await Promise.all([sb.from("listings").select("*").limit(2000),
+    fetch("data/images.json?"+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():{}).catch(()=>({}))]);
   if(error){$("#monthCount").textContent="Couldn't load listings. Reload the page to try again.";return}
-  LISTINGS=data.map(FCF.fromRow);loaded=true;render();
+  const IM=(imgs&&imgs.listings)||{};
+  LISTINGS=data.map(FCF.fromRow).map(x=>x.image||!IM[x.id]?x:{...x,image:IM[x.id]});loaded=true;render();
   const m=/[#&]e=([^&]+)/.exec(location.hash);
   if(m&&!deepDone){deepDone=true;const x=LISTINGS.find(l=>l.id===decodeURIComponent(m[1]));
     if(x&&x.kind==="place"){state.view="places";state.q=x.name;update();toViewTop()}
