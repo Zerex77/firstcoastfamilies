@@ -91,6 +91,6 @@ Each research run also adds **day camps open to the public** for school breaks: 
 - Camps are left out of the daily agenda automatically and appear on /camps.html, so up to 60 new camp items per run is fine (within the overall cap).
 
 ### Money features (supabase/monetize.sql)
-- `booking_url` on a listing: its ticket link (Viator or GetYourGuide page). The partner IDs saved in admin → Money are added automatically. `none` hides the Tickets button. Empty = automatic search link for paid St. Augustine tours and attractions and the big sellers elsewhere, only once an ID is saved.
+- `booking_url` on a listing: its ticket link (Viator or GetYourGuide page). The partner IDs saved in admin → Money are added automatically. `none` hides the Tickets button. Empty = no button. Viator doesn't sell admission to most local attractions, so only hand-picked tour or ticket pages get one (see supabase/aff-links.sql).
 - `featured_until`: the star comes off by itself after this date (daily job `fcf-expire-featured`).
 - `sponsors`: one live sponsor per spot (`lights`, `home`, `camps`) between its dates. Managed in admin → Money.

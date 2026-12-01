@@ -6,8 +6,7 @@ update public.listings set booking_url = 'https://www.viator.com/St-Augustine-to
  where id = 'nights-of-lights-2026';                                   -- trolley, boat and cart light tours
 update public.listings set booking_url = 'https://www.viator.com/tours/St-Augustine/Two-Day-History-Mystery-Package/d823-208668P3'
  where id = 'st-augustine-pirate-treasure-museum';                     -- 2-day history pass that includes the Pirate Museum
-update public.listings set booking_url = 'https://www.viator.com/tours/St-Augustine/St-Augustine-Hop-On-Hop-Off-Trolley-Tour/d823-5046STA_OTT'
- where id = 'castillo';                                                -- trolley stops at the Castillo
+-- Viator doesn't sell admission to the zoo, Alligator Farm, Lighthouse or Castillo, so those get no Tickets button.
 
 -- Christmas Lights Map: the Old Town Trolley lights tour books through Viator
 update public.light_displays set url = 'https://www.viator.com/tours/St-Augustine/St-Augustine-Nights-of-Lights-Tour/d823-5046P15'
