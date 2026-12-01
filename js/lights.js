@@ -236,7 +236,7 @@
     btn.disabled = false;
     if (error) { btn.title = /limit/.test(error.message) ? "You've used all your votes." : "Couldn't save your vote. Try again."; return; }
     S.counts[id] = Number(data) || 0;
-    if (S.voted.has(id)) S.voted.delete(id); else S.voted.add(id);
+    if (S.voted.has(id)) S.voted.delete(id); else { S.voted.add(id); const vx = S.rows.find(r => r.id === id); (window.FCF_track||function(){})("vote", vx ? vx.name : id); }
     store.set("fcf-lights-voted", [...S.voted]);
     const mine = S.voted.has(id);
     btn.setAttribute("aria-pressed", mine);
@@ -336,10 +336,11 @@
     }
   });
   $("#tourView").addEventListener("click", () => { S.showRoute = !S.showRoute; render(); if (S.showRoute) $("#lightMap").scrollIntoView({ behavior: "smooth", block: "center" }); });
-  $("#tourGo").addEventListener("click", () => { const u = mapsLink(); if (u) window.open(u, "_blank", "noopener"); });
+  $("#tourGo").addEventListener("click", () => { const u = mapsLink(); if (u) { (window.FCF_track||function(){})("tour", S.tour.length + " stops"); window.open(u, "_blank", "noopener"); } });
   $("#tourClear").addEventListener("click", () => { S.tour = []; S.showRoute = false; store.set("fcf-lights-tour", S.tour); render(); });
   $("#tourShare").addEventListener("click", async () => {
     const url = location.origin + location.pathname + "#tour=" + S.tour.join(",");
+    (window.FCF_track||function(){})("share", "Lights tour");
     const r = await share(url, "Our Christmas lights tour", `${S.tour.length} light displays for tonight`);
     if (r === "copied") flashTray("Tour link copied.");
   });
@@ -371,6 +372,7 @@
     btn.disabled = false;
     if (error) { msg.className = "err"; msg.textContent = "That didn't go through. Check your connection and try again."; return; }
     msg.className = "ok"; msg.textContent = "Thanks! It'll show on the map once it's checked, usually the same day.";
+    (window.FCF_track||function(){})("lights_add", name);
     e.target.reset();
   });
 

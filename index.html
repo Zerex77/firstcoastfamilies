@@ -280,6 +280,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
 <script src="js/data.js"></script>
+<script src="js/track.js"></script>
 <script>
 const AREAS={
   jax:{n:"Jacksonville",c:[30.33,-81.66]}, beaches:{n:"Jax Beaches & Fort George",c:[30.33,-81.41]},
@@ -566,7 +567,11 @@ document.addEventListener("click",e=>{
   const r=e.target.closest("[data-reset]");if(r){const v=state.view;Object.assign(state,fresh(),{view:v});update()}
 });
 let qT=null;
-$("#q").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>{state.q=e.target.value.trim();render()},120)});
+let qLog=null;
+$("#q").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>{state.q=e.target.value.trim();render()},120);
+  clearTimeout(qLog);const v=e.target.value.trim();if(v.length>=3)qLog=setTimeout(()=>FCF_track("search",v),1500)});
+document.addEventListener("click",e=>{const a=e.target.closest("a.act");if(!a)return;const c=a.closest("[data-card]");const x=c&&LISTINGS.find(l=>l.id===c.dataset.card);
+  FCF_track(/directions/i.test(a.textContent)?"directions":"website",x?x.name:a.href)});
 
 /* ---------- calendar view ---------- */
 function closedOn(x,day){const h=(x.hours||"").toLowerCase();const dn=["sun","mon","tue","wed","thu","fri","sat"][day.getDay()];
@@ -701,7 +706,7 @@ function locate(){
   if(!navigator.geolocation){b.title="Location isn't available. Pick a town under Filters.";setPanel(true);$("#origin").focus();return}
   b.disabled=true;b.querySelector("span").textContent="Finding you…";
   navigator.geolocation.getCurrentPosition(p=>{
-    b.disabled=false;ME=[p.coords.latitude,p.coords.longitude];state.origin="me";if(state.sort==="date"&&state.view==="places")state.sort="dist";update();
+    b.disabled=false;ME=[p.coords.latitude,p.coords.longitude];state.origin="me";FCF_track("near_me");if(state.sort==="date"&&state.view==="places")state.sort="dist";update();
   },()=>{b.disabled=false;b.querySelector("span").textContent="Near me";state.origin==="me"&&(state.origin="any");setPanel(true);$("#origin").value="any";$("#origin").focus();
     const n=$("#activeBar");n.insertAdjacentHTML("afterbegin",`<span class="hint">Location is off. Pick a town instead.</span>`)},{timeout:10000,maximumAge:600000});
 }
@@ -721,6 +726,7 @@ $("#ribbon").addEventListener("click",e=>{const b=e.target.closest("[data-jump]"
 async function cardActions(e){
   const a=e.target.closest("[data-act]");
   if(a){const x=LISTINGS.find(l=>l.id===a.dataset.id);if(!x)return true;
+    FCF_track(a.dataset.act==="cal"?"calendar":"share",x.name);
     if(a.dataset.act==="cal"){
       const blob=new Blob([icsFor(x)],{type:"text/calendar"}),u=URL.createObjectURL(blob),l=document.createElement("a");
       l.href=u;l.download=slug(x.name).replace(/-[a-z0-9]{4}$/,"")+".ics";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
@@ -733,6 +739,7 @@ async function cardActions(e){
     return true}
   const s=e.target.closest(".save");
   if(s){const id=s.dataset.id,was=saved.has(id);was?saved.delete(id):saved.add(id);
+    if(!was){const sx=LISTINGS.find(l=>l.id===id);FCF_track("save",sx?sx.name:id)}
     if(sb&&USER){(was?sb.from("user_saves").delete().eq("listing_id",id):sb.from("user_saves").insert({listing_id:id})).then(()=>{})}try{localStorage.setItem("fcf-saved",JSON.stringify([...saved]))}catch(err){}update();return true}
   return false;
 }
@@ -756,7 +763,7 @@ $("#subForm").addEventListener("submit",async e=>{
   const {error}=await sb.from("subscribers").insert({email:em.toLowerCase(),ages:checked("n_")});
   btn.disabled=false;
   if(error&&error.code!=="23505"){msg.className="err";msg.textContent="That didn't go through. Check your connection and try again.";return}
-  msg.className="ok";msg.textContent=error?"You're already on the list. See you Thursday.":"You're on the list for Thursday's edition.";e.target.reset();
+  msg.className="ok";msg.textContent=error?"You're already on the list. See you Thursday.":"You're on the list for Thursday's edition.";if(!error)FCF_track("signup");e.target.reset();
 });
 $("#adForm").addEventListener("submit",async e=>{
   e.preventDefault();const msg=$("#adMsg"), btn=e.target.querySelector('button[type="submit"]');
@@ -769,7 +776,7 @@ $("#adForm").addEventListener("submit",async e=>{
   const {error}=await sb.from("ad_inquiries").insert({business,contact_name:$("#ad_name").value.trim()||null,email:email.toLowerCase(),phone:$("#ad_phone").value.trim()||null,interests,message:$("#ad_msg").value.trim()||null});
   btn.disabled=false;
   if(error){msg.className="err";msg.textContent="That didn't go through. Check your connection and try again.";return}
-  msg.className="ok";msg.textContent="Thanks! We'll be in touch by email soon.";e.target.reset();
+  msg.className="ok";msg.textContent="Thanks! We'll be in touch by email soon.";FCF_track("ad_inquiry",business);e.target.reset();
 });
 $("#evForm").addEventListener("submit",async e=>{
   e.preventDefault();const msg=$("#evMsg"), btn=e.target.querySelector('button[type="submit"]');
@@ -787,7 +794,7 @@ $("#evForm").addEventListener("submit",async e=>{
   const {error}=await sb.from("submissions").insert({source:"venue",item});
   btn.disabled=false;
   if(error){msg.className="err";msg.textContent="That didn't go through. Shorten the description and try again.";return}
-  msg.className="ok";msg.textContent="Thanks. Your event is in the review queue and usually goes live within a day.";e.target.reset();
+  msg.className="ok";msg.textContent="Thanks. Your event is in the review queue and usually goes live within a day.";FCF_track("event_add",item.name);e.target.reset();
 });
 
 /* ---------- boot ---------- */
