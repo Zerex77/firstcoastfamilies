@@ -67,16 +67,11 @@
   function ticketUrl(x) {
     if (!x || x.booking === "none") return null;
     if (x.booking) return affiliatize(x.booking);
-    if (!SET.viator_pid && !SET.gyg_partner_id) return null;
-    const paid = typeof x.price === "number" ? x.price > 0 : /ticket|admission/i.test((x.priceNote || "") + " " + (x.priceDetail || ""));
-    const words = x.name + " " + (x.tags || []).join(" ");
-    // Tour sites sell St. Augustine attractions and tours widely; elsewhere only the big sellers.
-    if (!paid || !(x.area === "sa" ? TICKETED.test(words) : STRONG.test(words))) return null;
-    const q = x.name.replace(/\s*\(.*?\)/g, "") + (/(st\.? augustine|jacksonville|amelia|fernandina)/i.test(x.name) ? "" : " " + (CITY[x.area] || "Jacksonville"));
-    if (SET.viator_pid) return affiliatize("https://www.viator.com/searchResults/all?text=" + encodeURIComponent(q));
-    return affiliatize("https://www.getyourguide.com/s/?q=" + encodeURIComponent(q));
+    // Only listings with a hand-picked ticket page get a button: Viator doesn't sell admission
+    // to most local attractions, and a search page is a poor landing spot.
+    return null;
   }
 
-  window.FCF = { ready, client, fromRow, toRow, setSettings, ticketUrl, settings: () => SET };
+  window.FCF = { ready, client, fromRow, toRow, setSettings, ticketUrl, affiliatize, settings: () => SET };
   window.slug = slug;
 })();
