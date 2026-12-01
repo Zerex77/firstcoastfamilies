@@ -77,6 +77,6 @@
     return affiliatize("https://www.getyourguide.com/s/?q=" + encodeURIComponent(q));
   }
 
-  window.FCF = { ready, client, fromRow, toRow, setSettings, ticketUrl, settings: () => SET };
+  window.FCF = { ready, client, fromRow, toRow, setSettings, ticketUrl, affiliatize, settings: () => SET };
   window.slug = slug;
 })();

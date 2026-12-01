@@ -70,9 +70,10 @@
   /* ---------- data ---------- */
   async function load() {
     if (!sb) { S.error = "The lights map isn't connected yet. Check back soon."; S.loaded = true; render(); return; }
-    const [{ data, error }, cnt, spons] = await Promise.all([
+    const [{ data, error }, cnt, , spons] = await Promise.all([
       sb.from("light_displays").select("*").limit(1000),
       sb.rpc("light_vote_counts"),
+      (() => { try { return Promise.resolve(sb.from("site_settings").select("key,value")).then(r => { if (window.FCF && FCF.setSettings) FCF.setSettings((r && r.data) || []); }, () => { }); } catch (e) { return Promise.resolve(); } })(),
       (() => { try { return Promise.resolve(sb.from("sponsors").select("*").eq("slot", "lights")).then(r => (r && r.data) || [], () => []); } catch (e) { return Promise.resolve([]); } })()
     ]);
     const t0 = todayIso();
@@ -165,12 +166,15 @@
       iconSize: [30, 40], iconAnchor: [15, 38], popupAnchor: [0, -32]
     });
   }
+  // Viator/GetYourGuide links carry the site's partner ID and read "Tickets".
+  const linkOf = x => { const u = safeUrl(x.url); if (!u) return null; const t = /viator\.com|getyourguide\.com/i.test(u);
+    return { href: t && window.FCF && FCF.affiliatize ? FCF.affiliatize(u) : u, label: t ? "Tickets" : "More", rel: t ? "sponsored noopener" : "noopener" }; };
   function popupHTML(x) {
-    const inTour = S.tour.includes(x.id), url = safeUrl(x.url);
+    const inTour = S.tour.includes(x.id), lk = linkOf(x);
     return `<div class="lpop"><b>${esc(x.name)}</b><span>${esc(KIND[x.kind].n)} · ${esc(x.st ? x.st.text : "")}</span>
       ${x.hours ? `<span class="v">${esc(x.hours)}</span>` : ""}${x.radio ? `<span class="v">Tune to ${esc(x.radio)}</span>` : ""}
       <span class="v">${esc(x.address || "")}</span>
-      <span class="l"><button type="button" data-tour="${esc(x.id)}">${inTour ? "Remove from tour" : "Add to tour"}</button><a href="${esc(directions(x))}" target="_blank" rel="noopener">Directions</a>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">More</a>` : ""}</span></div>`;
+      <span class="l"><button type="button" data-tour="${esc(x.id)}">${inTour ? "Remove from tour" : "Add to tour"}</button><a href="${esc(directions(x))}" target="_blank" rel="noopener">Directions</a>${lk ? `<a href="${esc(lk.href)}" target="_blank" rel="${lk.rel}">${lk.label}</a>` : ""}</span></div>`;
   }
   // Pins closer than this many pixels merge into one numbered bubble; tapping it zooms in to split them.
   const CLUSTER_PX = 40;
@@ -261,7 +265,7 @@
         <button type="button" class="tourbtn" data-tour="${esc(x.id)}" aria-pressed="${inTour}">${inTour ? "✓ On tour" : "+ Add to tour"}</button>
       </div>
       <div class="cfoot"><span class="dist">${x.mi == null ? "" : x.mi.toFixed(1) + " mi"}</span>
-        <span class="linky">${hasPt(x) ? `<button type="button" class="linkbtn" data-showmap="${esc(x.id)}">Map</button>` : ""}<a href="${esc(directions(x))}" target="_blank" rel="noopener">Directions</a>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">More</a>` : ""}</span></div>
+        <span class="linky">${hasPt(x) ? `<button type="button" class="linkbtn" data-showmap="${esc(x.id)}">Map</button>` : ""}<a href="${esc(directions(x))}" target="_blank" rel="noopener">Directions</a>${(lk => lk ? `<a ${lk.label === "Tickets" ? 'class="ticketlink" ' : ""}href="${esc(lk.href)}" target="_blank" rel="${lk.rel}">${lk.label}</a>` : "")(linkOf(x))}</span></div>
       ${x.kind === "house" || x.kind === "street" ? `<div><button type="button" class="owner" data-owner="${esc(x.id)}">Is this your home?</button></div>` : ""}
     </article>`;
   }
