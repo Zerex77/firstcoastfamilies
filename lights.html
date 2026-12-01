@@ -42,11 +42,15 @@
 
 /* Controls */
 .lbar{display:flex;flex-direction:column;gap:10px;padding-block:14px 4px}
+.lbar,.lrow1,.lrow2{min-width:0;max-width:100%}
 .lrow1{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
 #kindSeg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #togs button[aria-pressed="true"]{background:var(--mint);color:var(--mint-ink);border-color:var(--mint-ink)}
-.lrow2{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
-.lrow2 select{min-height:40px}
+.lrow2{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center}
+.selwrap{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:0 6px 0 14px;min-height:40px;min-width:0}
+.selwrap span{font-size:.8rem;font-weight:800;color:var(--muted);flex:none}
+.selwrap select{border:0;background:transparent;font:800 .88rem var(--f-body);color:var(--ink);min-height:36px;padding:0 4px;min-width:0;max-width:100%;box-shadow:none}
+.selwrap:focus-within{border-color:var(--blue)}
 .chipbtn{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-weight:800;font-size:.88rem;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px}
 .chipbtn[aria-pressed="true"]{background:var(--blue);color:var(--blue-ink);border-color:var(--blue)}
 
@@ -57,6 +61,11 @@
 .lightmap .leaflet-control-zoom a{color:#1B2E4B}
 .lightmap .leaflet-popup-content-wrapper{border-radius:16px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
 .bulb-pin{background:none;border:0}
+.bulb-cluster{background:none;border:0}
+.bc{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#0E1A2E;border:3px solid #FFC940;box-shadow:0 0 0 4px rgba(255,201,64,.25),0 0 16px rgba(255,201,64,.5);cursor:pointer;transition:transform .12s}
+.bc:hover{transform:scale(1.08)}
+.bc b{font:800 15px/1 var(--f-body);color:#FFF6DA;margin-top:-6px}
+.bc i{position:absolute;bottom:8px;width:6px;height:6px;border-radius:50%}
 .bp{position:relative;display:block;width:30px;height:40px;transform-origin:50% 100%;transition:transform .12s}
 .bulb-pin:hover .bp,.bulb-pin:focus .bp{transform:scale(1.15)}
 .bp svg{display:block;overflow:visible}
@@ -100,6 +109,7 @@
 .tray .grow{flex:1 1 180px;min-width:0}
 .tray .btn.ghost{background:#1B2D45;color:#EAF2FB;box-shadow:none}
 body.has-tray{padding-bottom:110px}
+@media (max-width:560px){.tray .inner{position:relative}.tray #tourClear{position:absolute;top:10px;right:10px;width:36px;min-height:36px;padding:0}.tray .grow{flex-basis:100%;padding-right:40px}.tray .inner{gap:8px}.tray #tourGo{flex:1 1 auto}.tray .btn.small{min-height:40px}body.has-tray{padding-bottom:140px}}
 .tourlist{margin:10px 0 0;padding-left:22px;font-weight:700}
 .tourlist li{margin-bottom:4px}
 
@@ -114,11 +124,13 @@ dialog h2{font-size:1.5rem}
 .bizcard strong{font-family:var(--f-display);font-size:1.2rem}
 @media (max-width:760px){
   .nightband .nav{display:none}
-  .lrow1{flex-direction:column;align-items:stretch;gap:8px}
-  #kindSeg,#togs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .lrow1{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  #kindSeg,#togs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;padding:2px 24px 4px 2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
   #kindSeg::-webkit-scrollbar,#togs::-webkit-scrollbar{display:none}
   #kindSeg button,#togs button{flex:none}
-  .lrow2 select{flex:1 1 120px}
+  .lrow2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+  .lrow2 .selwrap:last-child{grid-column:1/-1}
+  .selwrap select{flex:1}
   .lhero .ctas .btn{flex:1 1 auto}
 }
 @media (prefers-reduced-motion:reduce){.string .b,.bp .glow{animation:none}}
@@ -166,10 +178,8 @@ dialog h2{font-size:1.5rem}
     </div>
     <div class="lrow2">
       <button type="button" class="chipbtn" id="nearMe" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Near me</button>
-      <label class="note" for="origin" style="font-weight:800">or from</label>
-      <select id="origin" aria-label="Measure distance from"></select>
-      <label class="note" for="sort" style="font-weight:800">Sort</label>
-      <select id="sort"><option value="votes">Most lit</option><option value="dist">Closest</option><option value="name">A–Z</option></select>
+      <label class="selwrap"><span>From</span><select id="origin" aria-label="Measure distance from"></select></label>
+      <label class="selwrap"><span>Sort</span><select id="sort" aria-label="Sort displays"><option value="votes">Most lit</option><option value="dist">Closest</option><option value="name">A–Z</option></select></label>
     </div>
   </section>
 
