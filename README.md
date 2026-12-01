@@ -14,7 +14,7 @@ Live at https://firstcoastfamilies.com (GitHub Pages + Supabase).
 | `js/data.js` | Database client and row mapping shared by both pages |
 | `lights.html` + `js/lights.js` | Christmas Lights Map: glowing map pins, "Lit" votes, driving-tour builder, add-a-display and owner-removal forms |
 | `supabase/upgrade-2026-12.sql` | Photo columns and the `user_saves` table for signed-in saves (run before merging the Dec 2026 UX update) |
-| `supabase/lights.sql` | Tables for light displays and votes, plus the 18 seeded 2026 displays |
+| `supabase/lights.sql` | Tables for light displays and votes, plus the 18 seeded 2026 displays (`lights-more-2026.sql` adds 21 more and pins them) |
 | `data/trucks.json` | Food truck data (paused: the Trucks tab is off; restore `js/trucks.js` from git history to bring it back) |
 | `data/sweep.json` | New events found by the twice-a-month scheduled task; imported from the admin page |
 | `supabase/schema.sql` | Tables, security rules and nightly cleanup |
