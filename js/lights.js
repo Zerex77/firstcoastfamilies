@@ -70,10 +70,14 @@
   /* ---------- data ---------- */
   async function load() {
     if (!sb) { S.error = "The lights map isn't connected yet. Check back soon."; S.loaded = true; render(); return; }
-    const [{ data, error }, cnt] = await Promise.all([
+    const [{ data, error }, cnt, spons] = await Promise.all([
       sb.from("light_displays").select("*").limit(1000),
-      sb.rpc("light_vote_counts")
+      sb.rpc("light_vote_counts"),
+      (() => { try { return Promise.resolve(sb.from("sponsors").select("*").eq("slot", "lights")).then(r => (r && r.data) || [], () => []); } catch (e) { return Promise.resolve([]); } })()
     ]);
+    const t0 = todayIso();
+    S.sponsor = (spons || []).find(s => s.slot === "lights" && (!s.starts || s.starts <= t0) && (!s.ends || s.ends >= t0)) || null;
+    renderSponsor();
     if (error) { S.error = "Couldn't load the lights right now. Try again in a minute."; S.loaded = true; render(); return; }
     let IM = {};
     try { const r = await fetch("data/images.json?" + Math.floor(Date.now() / 36e5)); if (r.ok) IM = (await r.json()).lights || {}; } catch (e) { }
@@ -84,6 +88,19 @@
     S.loaded = true;
     render();
   }
+
+  /* ---------- sponsor ---------- */
+  function renderSponsor() {
+    const el = $("#lsponsor"); if (!el) return;
+    const sp = S.sponsor;
+    if (!sp) {
+      el.innerHTML = `<a class="sponsorbar open" href="./#advertise" data-sponsor="cta"><span><small>Sponsor this map</small><b>Your business here</b><em>Put your name in front of every family driving the lights this month.</em></span></a>`;
+      return;
+    }
+    const u = /^https?:\/\//i.test(sp.url || "") ? sp.url : "";
+    el.innerHTML = `<a class="sponsorbar" ${u ? `href="${esc(u)}" target="_blank" rel="sponsored noopener"` : ""} data-sponsor="${esc(sp.name)}">${sp.logo_url && /^https:/i.test(sp.logo_url) ? `<img src="${esc(sp.logo_url)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span><small>The Lights Map is presented by</small><b>${esc(sp.name)}</b>${sp.tagline ? `<em>${esc(sp.tagline)}</em>` : ""}</span></a>`;
+  }
+  document.addEventListener("click", e => { const s = e.target.closest("[data-sponsor]"); if (s) (window.FCF_track || function () { })("sponsor", s.dataset.sponsor); });
 
   /* ---------- helpers ---------- */
   function status(x) {
@@ -202,6 +219,13 @@
         .bindPopup(popupHTML(x), { maxWidth: 270 }).addTo(layer);
       markers[x.id] = m; pinList.push({ m, x, stop: !!stopNo[x.id] });
       if (!S.showRoute) pts.push([x.lat, x.lng]);
+    }
+    const sp = S.sponsor;
+    if (sp && typeof sp.lat === "number" && typeof sp.lng === "number") {
+      const u = /^https?:\/\//i.test(sp.url || "") ? sp.url : "";
+      L.marker([sp.lat, sp.lng], { icon: L.divIcon({ className: "sponsor-pin", html: `<span>★</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }), title: sp.name + " (sponsor)", zIndexOffset: 400 })
+        .bindPopup(`<div class="lpop"><small>Map sponsor</small><b>${esc(sp.name)}</b>${sp.tagline ? `<p>${esc(sp.tagline)}</p>` : ""}${sp.address ? `<p>${esc(sp.address)}</p>` : ""}${u ? `<a href="${esc(u)}" target="_blank" rel="sponsored noopener" data-sponsor="${esc(sp.name)}">Visit website</a>` : ""}</div>`, { maxWidth: 240 })
+        .addTo(youLayer);
     }
     const start = originPt();
     if (start) L.circleMarker(start, { radius: 8, color: "#FFC940", weight: 3, fillColor: "#0E1A2E", fillOpacity: 1 }).bindTooltip(S.origin === "me" ? "You" : TOWNS[S.origin].n).addTo(youLayer);

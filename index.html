@@ -33,7 +33,7 @@
         <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="var(--sunlogo)"/><path d="M3.5 22c4-3 7-3 10.5 0s7 3 10.5 0 6.5-2.6 8-1.3A16 16 0 0 1 3.5 22z" fill="var(--sky)"/></svg>
         First Coast Families
       </div>
-      <nav class="nav"><a href="#browse">Calendar</a><a href="lights.html">Christmas lights</a><a href="#newsletter">Newsletter</a><a href="#submit">List your event</a></nav>
+      <nav class="nav"><a href="#browse">Calendar</a><a href="lights.html">Christmas lights</a><a href="camps.html">Camps</a><a href="#submit">List your event</a></nav>
     </div>
     <div class="hero">
       <div>
@@ -188,28 +188,6 @@
 </main>
 
 
-<section class="band" id="newsletter">
-  <div class="wrap split">
-    <div>
-      <h2>The Thursday Tide Sheet</h2>
-      <p>Every Thursday: the 10 best family things happening from Fernandina to St. Augustine that weekend, free events and all-ages concerts first. One email, no clutter.</p>
-    </div>
-    <form class="stack sub" id="subForm" novalidate>
-      <div class="row">
-        <input type="email" id="email" placeholder="you@email.com" aria-label="Email address" required>
-        <button class="btn" type="submit" style="flex:0 0 auto">Subscribe free</button>
-      </div>
-      <div class="chk" aria-label="Kids' ages for your newsletter">
-        <label><input type="checkbox" id="n_tot"> 0–3</label>
-        <label><input type="checkbox" id="n_little"> 4–7</label>
-        <label><input type="checkbox" id="n_big"> 8–12</label>
-        <label><input type="checkbox" id="n_teen"> 13+</label>
-      </div>
-      <p class="note" id="subMsg">Pick ages to get a tailored edition.</p>
-    </form>
-  </div>
-</section>
-
 <section class="wrap" id="submit" style="padding-block:48px 8px">
   <div class="split">
     <div>
@@ -260,7 +238,8 @@
       <ul class="note" style="font-size:.98rem;margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
         <li><strong style="color:var(--ink)">Featured listings</strong> pinned to the top with a gold star</li>
         <li><strong style="color:var(--ink)">Sponsorships</strong> on the calendar and around the site</li>
-        <li><strong style="color:var(--ink)">Newsletter spots</strong> in the Thursday Tide Sheet</li>
+        <li><strong style="color:var(--ink)">Camp guide listings</strong>: spring break and summer camps in front of parents while they're choosing</li>
+        <li><strong style="color:var(--ink)">Christmas Lights Map sponsor</strong>: your name on the map families drive by every December night</li>
       </ul>
     </div>
     <form class="stack sticker" id="adForm" novalidate style="padding:18px">
@@ -276,7 +255,8 @@
       <div class="chk" aria-label="What you're interested in">
         <label><input type="checkbox" id="ai_featured" value="Featured listing"> Featured listing</label>
         <label><input type="checkbox" id="ai_sponsor" value="Sponsorship"> Sponsorship</label>
-        <label><input type="checkbox" id="ai_news" value="Newsletter"> Newsletter</label>
+        <label><input type="checkbox" id="ai_news" value="Lights Map sponsor"> Lights Map sponsor</label>
+        <label><input type="checkbox" id="ai_camps" value="Camp guide listing"> Camp guide listing</label>
         <label><input type="checkbox" id="ai_unsure" value="Not sure yet"> Not sure yet</label>
       </div>
       <label class="f">Tell us a little about your business<textarea id="ad_msg" rows="3" maxlength="1500"></textarea></label>
@@ -287,7 +267,8 @@
 </section>
 
 <footer class="wrap">
-  <nav class="flinks" aria-label="More"><a href="#browse">Calendar</a><a href="lights.html">Christmas lights map</a><a href="#newsletter">Newsletter</a><a href="#submit">List your event free</a><a href="#advertise">Advertise</a></nav>
+  <nav class="flinks" aria-label="More"><a href="#browse">Calendar</a><a href="lights.html">Christmas lights map</a><a href="camps.html">Camps</a><a href="#submit">List your event free</a><a href="#advertise">Advertise</a></nav>
+  <p class="note">Some "Tickets" links earn us a small commission at no extra cost to you. Featured listings are paid placements and are marked with a ★.</p>
   <p>First Coast Families · Jacksonville, Ponte Vedra, Nocatee, World Golf Village, St. Augustine, St. Augustine Beach, Amelia Island, Orange Park and everywhere between.</p>
 </footer>
 
@@ -528,7 +509,7 @@ function cardHTML(x,opts){
     <div class="cacts">${hasPlace(x)?`<a class="act" href="${esc(dirUrl(x))}" target="_blank" rel="noopener">Directions</a>`:""}${!place&&x.start?`<button type="button" class="act" data-act="cal" data-id="${esc(x.id)}">Add to calendar</button>`:""}<button type="button" class="act" data-act="share" data-id="${esc(x.id)}">Share</button></div>
     </div>
     <div class="cfoot"><button type="button" class="morebtn" aria-expanded="false">More</button><span class="price${x.price===0?" free":""}${typeof x.price!=="number"&&url?" nop":""}">${esc(priceText(x))}</span><span class="dist">${x.mi==null?"":x.mi.toFixed(1)+" mi"}</span>
-      <span class="linky">${url?`<a class="weblink" href="${esc(url)}" target="_blank" rel="noopener">Website</a>`:""}<button class="save" type="button" data-id="${esc(x.id)}" aria-pressed="${isSaved}">${isSaved?"★ Saved":"☆ Save"}</button></span></div>
+      <span class="linky">${(()=>{const t=FCF.ticketUrl(x);return t?`<a class="ticketlink" href="${esc(t)}" target="_blank" rel="sponsored noopener" data-tix="${esc(x.name)}">Tickets</a>`:""})()}${url?`<a class="weblink" href="${esc(url)}" target="_blank" rel="noopener">Website</a>`:""}<button class="save" type="button" data-id="${esc(x.id)}" aria-pressed="${isSaved}">${isSaved?"★ Saved":"☆ Save"}</button></span></div>
     ${isEditor?`<div class="ownerbar"><button class="btn ghost small" type="button" data-feature="${esc(x.id)}">${x.sponsored?"Remove featured":"Make featured"}</button><button class="btn warn small" type="button" data-unpublish="${esc(x.id)}">Unpublish</button></div>`:""}`;
   if(place){
     const pt=placeType(x);
@@ -657,8 +638,9 @@ async function loadWeather(){
 }
 const wxIcon=w=>!w?"":/thunder|storm/i.test(w.txt)?"⛈️":w.pop>=50||/rain|shower/i.test(w.txt)?"🌧️":/cloud|overcast/i.test(w.txt)?(/partly|mostly sunny/i.test(w.txt)?"⛅":"☁️"):"☀️";
 
+const isCamp=x=>(x.tags||[]).some(t=>/^camps?$/i.test(t))||/\bcamps?\b/i.test(x.name);
 function dayEvents(d){
-  return withDistance(LISTINGS.filter(x=>x.kind!=="place"&&x.start&&occursOn(x,d)&&(state.kind==="all"||x.kind===state.kind)&&baseFilter(x)&&matchesQ(x)));
+  return withDistance(LISTINGS.filter(x=>x.kind!=="place"&&x.start&&!isCamp(x)&&occursOn(x,d)&&(state.kind==="all"||x.kind===state.kind)&&baseFilter(x)&&matchesQ(x)));
 }
 function rowHTML(x,timeTxt,sub,inGroup){
   const src=thumbSrc(x);
@@ -687,7 +669,9 @@ function renderDay(){
   const A=agendaHTML(d),total=A.total;
   $("#dayTitle").textContent=isToday?"Today":d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
   $("#daySub").textContent=`${isToday?d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" · ":""}${total} ${total===1?"thing":"things"} to do${state.ages.size?` for ${[...state.ages].map(a=>AGE_LABEL[a]).join(", ")}`:""}${nearName()?` near ${nearName()}`:""}`;
-  $("#dayBody").innerHTML=A.html;
+  const nc=LISTINGS.filter(x=>x.kind!=="place"&&x.start&&isCamp(x)&&x.status!=="cancelled"&&(x.end||x.start)>=DAY&&x.start<=iso(addDays(d,21))).length;
+  const campLink=nc?`<a class="camplink" href="camps.html">🏕️ ${nc} ${nc===1?"camp":"camps"} coming up for school breaks <span aria-hidden="true">→</span></a>`:"";
+  $("#dayBody").innerHTML=sponsorHTML(sponsorFor("home"),"Today is brought to you by")+A.html+campLink;
 }
 function agendaHTML(d,opt){
   opt=opt||{};const t=today(),isToday=iso(d)===iso(t),now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
@@ -765,7 +749,9 @@ $("#sheetX").addEventListener("click",closeSheet);
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
 $("#sheet").addEventListener("close",()=>document.body.classList.remove("sheet-open"));
 $("#sheetBody").addEventListener("click",async e=>{if(await cardActions(e)){const id=$("#sheetBody .card")&&$("#sheetBody .card").dataset.card;if(id&&e.target.closest(".save"))openSheet(id)}});
-document.addEventListener("click",e=>{const r=e.target.closest("[data-sheet]");if(r){openSheet(r.dataset.sheet)}});
+document.addEventListener("click",e=>{const r=e.target.closest("[data-sheet]");if(r){openSheet(r.dataset.sheet)}
+  const tx=e.target.closest("[data-tix]");if(tx)FCF_track("tickets",tx.dataset.tix);
+  const sp=e.target.closest("[data-sponsor]");if(sp)FCF_track("sponsor",sp.dataset.sponsor);});
 loadWeather();
 
 /* ---------- quick topics ---------- */
@@ -823,7 +809,7 @@ function anyDay(day){
   return ps.slice(0,3);
 }
 function dated(){
-  return withDistance(LISTINGS.filter(x=>x.kind!=="place"&&x.start&&(state.kind==="all"||x.kind===state.kind)&&baseFilter(x)&&matchesQ(x)));
+  return withDistance(LISTINGS.filter(x=>x.kind!=="place"&&x.start&&!isCamp(x)&&(state.kind==="all"||x.kind===state.kind)&&baseFilter(x)&&matchesQ(x)));
 }
 function renderCal(){
   const first=new Date(calY,calM,1), last=new Date(calY,calM+1,0), t=today();
@@ -999,23 +985,13 @@ $("#cal").addEventListener("click",async e=>{
 /* ---------- forms ---------- */
 const checked=prefix=>["tot","little","big","teen"].filter(a=>$("#"+prefix+a).checked);
 const offline=()=>!sb;
-$("#subForm").addEventListener("submit",async e=>{
-  e.preventDefault();const em=$("#email").value.trim(), msg=$("#subMsg"), btn=e.target.querySelector("button");
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.className="err";msg.textContent="Enter a full email address, like name@example.com.";return}
-  if(offline()){msg.className="err";msg.textContent="Signups aren't connected yet. Please try again soon.";return}
-  btn.disabled=true;
-  const {error}=await sb.from("subscribers").insert({email:em.toLowerCase(),ages:checked("n_")});
-  btn.disabled=false;
-  if(error&&error.code!=="23505"){msg.className="err";msg.textContent="That didn't go through. Check your connection and try again.";return}
-  msg.className="ok";msg.textContent=error?"You're already on the list. See you Thursday.":"You're on the list for Thursday's edition.";if(!error)FCF_track("signup");e.target.reset();
-});
 $("#adForm").addEventListener("submit",async e=>{
   e.preventDefault();const msg=$("#adMsg"), btn=e.target.querySelector('button[type="submit"]');
   const business=$("#ad_business").value.trim(), email=$("#ad_email").value.trim();
   if(!business){msg.className="err";msg.textContent="Add your business name so we know who you are.";return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.className="err";msg.textContent="Enter a full email address so we can reply.";return}
   if(offline()){msg.className="err";msg.textContent="Inquiries aren't connected yet. Please try again soon.";return}
-  const interests=["ai_featured","ai_sponsor","ai_news","ai_unsure"].filter(id=>$("#"+id).checked).map(id=>$("#"+id).value);
+  const interests=["ai_featured","ai_sponsor","ai_news","ai_camps","ai_unsure"].filter(id=>$("#"+id).checked).map(id=>$("#"+id).value);
   btn.disabled=true;
   const {error}=await sb.from("ad_inquiries").insert({business,contact_name:$("#ad_name").value.trim()||null,email:email.toLowerCase(),phone:$("#ad_phone").value.trim()||null,interests,message:$("#ad_msg").value.trim()||null});
   btn.disabled=false;
@@ -1045,22 +1021,30 @@ $("#evForm").addEventListener("submit",async e=>{
 syncControls();
 $("#calView").hidden=state.view!=="cal";$("#listView").hidden=state.view==="cal";
 const sb=FCF.client();
-let lastLoad=0;
+let lastLoad=0,SPONSORS=[];
+// Extras (sponsors, settings) never block the listings, even if their tables aren't set up yet.
+const opt=f=>{try{return Promise.resolve(f()).then(r=>(r&&r.data)||[],()=>[])}catch(e){return Promise.resolve([])}};
+function sponsorFor(slot){const t=iso(today());return SPONSORS.find(s=>s.slot===slot&&(!s.starts||s.starts<=t)&&(!s.ends||s.ends>=t))||null}
+function sponsorHTML(sp,label){if(!sp)return "";const u=safeUrl(sp.url);
+  return `<a class="sponsorbar" ${u?`href="${esc(u)}" target="_blank" rel="sponsored noopener"`:""} data-sponsor="${esc(sp.name)}">${sp.logo_url&&/^https:/i.test(sp.logo_url)?`<img src="${esc(sp.logo_url)}" alt="" loading="lazy" onerror="this.remove()">`:""}<span><small>${esc(label)}</small><b>${esc(sp.name)}</b>${sp.tagline?`<em>${esc(sp.tagline)}</em>`:""}</span></a>`}
 function applyListings(data,imgs){
   const IM=(imgs&&imgs.listings)||{};
   LISTINGS=data.map(FCF.fromRow).map(x=>IM[x.id]&&(!x.image||/\.png([?#]|$)/i.test(x.image))?{...x,image:IM[x.id]}:x);PLACE_PHOTOS=null;loaded=true;render();
 }
 async function loadListings(){
   // Show the last copy instantly (kept 12h on this device), then refresh from the database.
-  if(!loaded){try{const c=JSON.parse(localStorage.getItem("fcf-cache-v1")||"null");if(c&&Date.now()-c.t<432e5&&c.d&&c.d.length)applyListings(c.d,c.i)}catch(e){}}
+  if(!loaded){try{const c=JSON.parse(localStorage.getItem("fcf-cache-v1")||"null");if(c&&Date.now()-c.t<432e5&&c.d&&c.d.length){FCF.setSettings(c.s);SPONSORS=c.p||[];applyListings(c.d,c.i)}}catch(e){}}
   if(!sb){if(loaded)return;$("#monthCount").textContent="Listings are being set up. Check back soon.";$("#cal").innerHTML=`<div class="empty" style="padding:40px 16px"><h3>Almost ready</h3><p>This month's events will appear here shortly.</p></div>`;return}
   lastLoad=Date.now();
   const get=()=>Promise.all([sb.from("listings").select("*").limit(2000),
-    fetch("data/images.json?"+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():{}).catch(()=>({}))]);
-  let [{data,error},imgs]=await get();
-  if(error){await new Promise(r=>setTimeout(r,1500));[{data,error},imgs]=await get()}
+    fetch("data/images.json?"+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():{}).catch(()=>({})),
+    opt(()=>sb.from("site_settings").select("key,value")),
+    opt(()=>sb.from("sponsors").select("*"))]);
+  let [{data,error},imgs,sets,spons]=await get();
+  if(error){await new Promise(r=>setTimeout(r,1500));[{data,error},imgs,sets,spons]=await get()}
+  FCF.setSettings(sets);SPONSORS=spons||[];
   if(error||!data){if(!loaded)$("#monthCount").textContent="Couldn't load listings. Check your connection and reload.";return}
-  try{localStorage.setItem("fcf-cache-v1",JSON.stringify({t:Date.now(),d:data,i:imgs}))}catch(e){}
+  try{localStorage.setItem("fcf-cache-v1",JSON.stringify({t:Date.now(),d:data,i:imgs,s:sets,p:spons}))}catch(e){}
   applyListings(data,imgs);
   const m=/[#&]e=([^&]+)/.exec(location.hash);
   if(m&&!deepDone){deepDone=true;const x=LISTINGS.find(l=>l.id===decodeURIComponent(m[1]));
