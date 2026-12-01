@@ -21,14 +21,16 @@
    "io": "in",
    "start": "2026-12-05",
    "end": "2026-12-05",
-   "time": "8:00–11:00 am",
+   "time": "8:00–10:30 am",
    "desc": "A holiday breakfast with a visit from Santa. Bring a camera for photos.",
    "tags": [
     "Holiday",
     "Santa"
    ],
-   "url": "https://fun4firstcoastkids.com/calendar/monthcalendar/2026/12/-",
-   "source": "sweep"
+   "url": "https://givebutter.com/breakfast_with_santa",
+   "source": "sweep",
+   "changeNote": "Ends 10:30 am",
+   "auto": false
   },
   {
    "id": "ritz-amelia-breakfast-santa-2026-12-05",
@@ -56,8 +58,9 @@
     "Holiday",
     "Santa"
    ],
-   "url": "https://ritzcarltonameliaisland.ipoolside.com",
-   "source": "sweep"
+   "url": "https://www.ritzcarlton.com/en/hotels/jaxam-the-ritz-carlton-amelia-island/experiences/holidays",
+   "source": "sweep",
+   "auto": true
   },
   {
    "id": "ritz-amelia-breakfast-santa-2026-12-19",
@@ -85,8 +88,9 @@
     "Holiday",
     "Santa"
    ],
-   "url": "https://ritzcarltonameliaisland.ipoolside.com",
-   "source": "sweep"
+   "url": "https://www.ritzcarlton.com/en/hotels/jaxam-the-ritz-carlton-amelia-island/experiences/holidays",
+   "source": "sweep",
+   "auto": true
   },
   {
    "id": "camdens-corner-sunday-with-santa-2026",
@@ -115,7 +119,8 @@
     "Santa"
    ],
    "url": "https://www.facebook.com/events/1178180134867880",
-   "source": "sweep"
+   "source": "sweep",
+   "auto": false
   },
   {
    "id": "jax-zoo-wildlife-conservation-day-2026",
@@ -144,8 +149,9 @@
     "Animals",
     "Learning"
    ],
-   "url": "https://www.jacksonvillezoo.org",
-   "source": "sweep"
+   "url": "https://www.jacksonvillezoo.org/events/event/6521165",
+   "source": "sweep",
+   "auto": true
   },
   {
    "id": "jax-on-ice-2026",
@@ -156,9 +162,9 @@
    "venue": "718 Riverside Ave, Jacksonville, FL 32204",
    "lat": 30.33,
    "lng": -81.66,
-   "price": 18.5,
+   "price": 18,
    "priceNote": null,
-   "priceDetail": "$18.50",
+   "priceDetail": "$18 online plus taxes/fees (75 min, skate rental included)",
    "ages": [
     "tot",
     "little",
@@ -167,15 +173,17 @@
    ],
    "io": "out",
    "start": "2026-12-06",
-   "end": "2026-12-27",
-   "time": "Select days; often 10 am–8 pm",
-   "desc": "A winter art walk on ice in Riverside, back for its second season. Check the calendar for open days and times.",
+   "end": "2027-01-18",
+   "time": "Mon–Thu 4–9 pm, Fri 4–10 pm, Sat 10 am–10 pm, Sun 10 am–8 pm",
+   "desc": "An outdoor holiday ice rink in Riverside with 75-minute skating sessions; skate rental is included. Book a time online.",
    "tags": [
     "Holiday",
     "Skating"
    ],
    "url": "https://jaxonice.com",
-   "source": "sweep"
+   "source": "sweep",
+   "changeNote": "Runs through Jan 18; new hours and price",
+   "auto": true
   },
   {
    "id": "jax-cooking-studio-winter-wonderland-2026",
@@ -203,7 +211,8 @@
     "Cooking"
    ],
    "url": "https://jaxcookingstudio.com",
-   "source": "sweep"
+   "source": "sweep",
+   "auto": false
   },
   {
    "id": "dickens-on-centre-snow-globe-2026",
@@ -211,12 +220,12 @@
    "name": "Dickens on Centre: Enchanted Village Snow Globes",
    "county": "Nassau",
    "area": "amelia",
-   "venue": "S 2nd St, Fernandina Beach, FL 32034",
+   "venue": "5 S 2nd St, Fernandina Beach, FL 32034",
    "lat": 30.67,
    "lng": -81.46,
    "price": 300,
    "priceNote": null,
-   "priceDetail": "$300 per globe (private group)",
+   "priceDetail": "$300 per globe for up to 4 guests; $75 each for up to 2 more (plus tax, fees, gratuity)",
    "ages": [
     "tot",
     "little",
@@ -224,7 +233,7 @@
     "teen"
    ],
    "io": "out",
-   "start": "2026-12-11",
+   "start": "2026-12-13",
    "end": "2026-12-13",
    "time": "All day",
    "desc": "Book a private Victorian-style snow globe for your group during Fernandina's Dickens on Centre festival.",
@@ -232,8 +241,10 @@
     "Holiday",
     "Festival"
    ],
-   "url": "https://ticketsignup.io",
-   "source": "sweep"
+   "url": "https://www.ticketsignup.io/TicketEvent/DickensOnCentreEnchantedVillageExperience2026",
+   "source": "sweep",
+   "changeNote": "Globes only on Sun Dec 13; new address",
+   "auto": true
   },
   {
    "id": "claus-cause-5k-elf-dash-2026",
@@ -262,7 +273,8 @@
     "Holiday"
    ],
    "url": "https://theclauscause.itsyourrace.com",
-   "source": "sweep"
+   "source": "sweep",
+   "auto": false
   },
   {
    "id": "run-like-the-dickens-2026",
@@ -289,8 +301,9 @@
     "Race",
     "Holiday"
    ],
-   "url": "https://ticketsignup.io",
-   "source": "sweep"
+   "url": "https://www.ticketsignup.io/Race/FL/FernandinaBeach/RunLikeTheDickensFL",
+   "source": "sweep",
+   "auto": true
   },
   {
    "id": "volt-sensory-quiet-jump-2026-12",
@@ -323,7 +336,8 @@
    "source": "sweep",
    "days": [
     0
-   ]
+   ],
+   "auto": true
   },
   {
    "id": "volt-toddler-time-2026-12",
@@ -344,7 +358,7 @@
    "start": "2026-12-05",
    "end": "2026-12-26",
    "time": "9:30–11:00 am",
-   "desc": "A toddler-only jump session with a character meet-and-greet.",
+   "desc": "A jump session just for little ones ages 7 and under, so toddlers can bounce without big kids around.",
    "tags": [
     "Toddlers",
     "Indoor play"
@@ -353,7 +367,8 @@
    "source": "sweep",
    "days": [
     6
-   ]
+   ],
+   "auto": true
   },
   {
    "id": "amelia-river-cruises-cumberland-2026-12",
@@ -375,14 +390,24 @@
    "io": "out",
    "start": "2026-12-14",
    "end": "2026-12-26",
-   "time": "Select days 10:00 am–12:30 pm",
+   "time": "10:00 am–12:30 pm, Mon–Sat",
    "desc": "A narrated boat tour along Cumberland Island, often with wild horses and dolphins in view.",
    "tags": [
     "Boat",
     "Nature"
    ],
-   "url": "https://ameliarivercruises.com",
-   "source": "sweep"
+   "url": "https://ameliarivercruises.com/cruises/cumberland-island-tour/",
+   "source": "sweep",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changeNote": "Departs 10 am, Mon–Sat",
+   "auto": true
   },
   {
    "id": "gtm-beach-exploration-2026-12",
@@ -411,7 +436,8 @@
     "Free"
    ],
    "url": "https://gtmnerr.org/events",
-   "source": "sweep"
+   "source": "sweep",
+   "auto": true
   },
   {
    "id": "heart-to-art-kidz-klub-2026-12",
@@ -438,11 +464,12 @@
     "Crafts",
     "Free"
    ],
-   "url": "https://hearttoartjax.net",
+   "url": "https://hearttoartjax.net/book",
    "source": "sweep",
    "days": [
     6
-   ]
+   ],
+   "auto": true
   },
   {
    "id": "planet-bicycle-luminaria-ride-2026",
@@ -471,7 +498,8 @@
     "Holiday"
    ],
    "url": "https://www.facebook.com/events/2236152727333409",
-   "source": "sweep"
+   "source": "sweep",
+   "auto": false
   },
   {
    "id": "crossroad-very-merry-vbs-2026",
@@ -499,7 +527,8 @@
     "Winter break"
    ],
    "url": "https://crossroadchurchjacksonvi.subspla.sh",
-   "source": "sweep"
+   "source": "sweep",
+   "auto": false
   },
   {
    "id": "volt-homeschool-recess-2026-12",
@@ -522,7 +551,7 @@
    "start": "2026-12-01",
    "end": "2026-12-31",
    "time": "11:00 am–1:00 pm",
-   "desc": "Weekday open-jump time for homeschool families.",
+   "desc": "Weekday open-jump time for homeschool families. Not offered on Duval school break days, so skip winter break.",
    "tags": [
     "Homeschool",
     "Indoor play"
@@ -535,7 +564,8 @@
     3,
     4,
     5
-   ]
+   ],
+   "auto": true
   },
   {
    "id": "glowing-gardens-arboretum-2026",
@@ -565,7 +595,8 @@
     "Lights"
    ],
    "url": "https://jacksonvillearboretum.org/events/glowing-gardens",
-   "source": "sweep"
+   "source": "sweep",
+   "auto": false
   },
   {
    "id": "zoolights-jacksonville-2026",
@@ -578,7 +609,7 @@
    "lng": -81.66,
    "price": 30,
    "priceNote": null,
-   "priceDetail": "$30, zoo members $20, 2 and under free",
+   "priceDetail": "$30 online ($35 at gate), members $20 online ($25 at gate), 2 and under free",
    "ages": [
     "tot",
     "little",
@@ -587,7 +618,7 @@
    ],
    "io": "out",
    "start": "2026-12-01",
-   "end": "2026-12-31",
+   "end": "2027-01-03",
    "time": "Select nights 6:00–10:00 pm",
    "desc": "Light tunnels and glowing animal displays across the zoo. Timed entry, select nights only, so check dates before you go.",
    "tags": [
@@ -595,6 +626,2802 @@
     "Lights"
    ],
    "url": "https://www.jacksonvillezoo.org/zoolights",
+   "source": "sweep",
+   "changeNote": "Extended through Jan 3",
+   "auto": true
+  },
+  {
+   "id": "jax-zoo-stingray-bay-feeding-2026-12",
+   "kind": "event",
+   "name": "Stingray Bay Feedings at Jacksonville Zoo",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jacksonville Zoo and Gardens, 370 Zoo Pkwy, Jacksonville, FL 32218",
+   "priceNote": "Needs Total Experience ticket",
+   "priceDetail": "Total Experience kids 3–12 $35.95–$40.95, under 3 free (price varies by date)",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "9:30 am, 11:30 am, 1:30 pm & 3:30 pm",
+   "desc": "Kids can hand-feed the rays at the shallow Stingray Bay touch pool during four set feedings each day. Feedings need a Total Experience ticket, and the zoo is closed Christmas Day.",
+   "tags": [
+    "Animals"
+   ],
+   "url": "https://www.jacksonvillezoo.org/plan-your-visit",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-zoo-lorikeet-feeding-2026-12",
+   "kind": "event",
+   "name": "Lorikeet Feedings at Jacksonville Zoo",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jacksonville Zoo and Gardens, 370 Zoo Pkwy, Jacksonville, FL 32218",
+   "priceNote": "Needs Total Experience ticket",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "10:30 am, 12:30 pm & 2:30 pm",
+   "desc": "Step into the Lorikeet Aviary and let the colorful parrots land on you for nectar during three daily feeding sessions. Included with a Total Experience ticket; closed Christmas Day.",
+   "tags": [
+    "Animals"
+   ],
+   "url": "https://www.jacksonvillezoo.org/plan-your-visit",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-zoo-otter-feeding-2026-12",
+   "kind": "event",
+   "name": "Otter Feeding at Jacksonville Zoo",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jacksonville Zoo and Gardens, 370 Zoo Pkwy, Jacksonville, FL 32218",
+   "priceNote": "With admission",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "11:30 am",
+   "desc": "Watch keepers feed the Asian small-clawed otters in the Land of the Tiger area each late morning. No add-on ticket needed; the schedule can change without notice.",
+   "tags": [
+    "Animals"
+   ],
+   "url": "https://www.jacksonvillezoo.org/plan-your-visit",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-zoo-penguin-feeding-weekends-2026-12",
+   "kind": "event",
+   "name": "Weekend Penguin Feedings at Jacksonville Zoo",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jacksonville Zoo and Gardens, 370 Zoo Pkwy, Jacksonville, FL 32218",
+   "priceNote": "With admission",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-05",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    6
+   ],
+   "time": "11:00 am & 3:00 pm",
+   "desc": "On Saturdays and Sundays, catch keepers feeding the penguins at Tuxedo Coast inside the Play Park, which makes for an easy stop near the splash and play areas. No extra ticket needed.",
+   "tags": [
+    "Animals"
+   ],
+   "url": "https://www.jacksonvillezoo.org/plan-your-visit",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-zoo-cassowary-keeper-chat-2026-12",
+   "kind": "event",
+   "name": "Sunday Cassowary Keeper Chat at Jacksonville Zoo",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jacksonville Zoo and Gardens, 370 Zoo Pkwy, Jacksonville, FL 32218",
+   "priceNote": "With admission",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-06",
+   "end": "2027-01-31",
+   "days": [
+    0
+   ],
+   "time": "3:00 pm",
+   "desc": "A keeper talks about the zoo's cassowaries in the Australia section every Sunday afternoon. A good chance for curious kids to ask questions about one of the world's most dinosaur-like birds.",
+   "tags": [
+    "Animals"
+   ],
+   "url": "https://www.jacksonvillezoo.org/plan-your-visit",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-zoo-train-2026-12",
+   "kind": "event",
+   "name": "Jacksonville Zoo Train Rides",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jacksonville Zoo and Gardens, 370 Zoo Pkwy, Jacksonville, FL 32218",
+   "priceNote": "Needs Total Experience ticket",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "10:30 am–5:00 pm",
+   "desc": "The zoo train runs all day, weather permitting, and gives little legs a break. Rides are included with a Total Experience ticket, which also covers the carousel (kids 12 and under) and the 4D theater.",
+   "tags": [
+    "Animals"
+   ],
+   "url": "https://www.jacksonvillezoo.org/plan-your-visit",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "mosh-planetarium-shows-2026-12",
+   "kind": "event",
+   "name": "MOSH Planetarium Shows",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Museum of Science & History (MOSH), 1025 Museum Circle, Jacksonville, FL 32207",
+   "price": 5.95,
+   "priceDetail": "$5.95 per program on top of admission (kids 3–12 $16.95)",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "Shows hourly about 12–4 pm (Sun from 1 pm)",
+   "desc": "The Bryan-Gooding Planetarium runs short shows like Skies Over Jacksonville, Earth, Moon & Sun and a laser show, with Zula Patrol for younger kids on Saturdays at 11 am. Buy show tickets at the front desk; MOSH is closed Tuesdays, Dec 24–25 and Jan 1.",
+   "tags": [
+    "Museum",
+    "Show"
+   ],
+   "url": "https://themosh.org/visit/reopening",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "mosh-animal-touch-tank-encounters-2026-12",
+   "kind": "event",
+   "name": "MOSH Animal Encounters & Touch Tank",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Museum of Science & History (MOSH), 1025 Museum Circle, Jacksonville, FL 32207",
+   "price": 5.95,
+   "priceDetail": "$5.95 per program on top of admission",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "Animal Encounter 1:35 pm; touch tank 11 am & 2:35 pm",
+   "desc": "Meet one of the museum's live animals up close, then visit the intertidal touch tank to handle invertebrates (touch tank not offered Wednesdays, afternoon only on Sundays). Closed Tuesdays and on Dec 24–25 and Jan 1.",
+   "tags": [
+    "Museum",
+    "Animals"
+   ],
+   "url": "https://themosh.org/visit/reopening",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "mosh-science-live-saturdays-2026-12",
+   "kind": "event",
+   "name": "Science Live! Saturdays at MOSH",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Museum of Science & History (MOSH), 1025 Museum Circle, Jacksonville, FL 32207",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-05",
+   "end": "2027-01-30",
+   "days": [
+    6
+   ],
+   "time": "12:30 pm & 2:30 pm",
+   "desc": "Saturday science demonstrations add a bit of live-experiment excitement to a museum visit. MOSH stays open until 6 pm on Saturdays.",
+   "tags": [
+    "Museum",
+    "Show"
+   ],
+   "url": "https://themosh.org/visit/reopening",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "gator-farm-realm-of-the-alligator-2026-12",
+   "kind": "event",
+   "name": "Realm of the Alligator Show at the Alligator Farm",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "St. Augustine Alligator Farm Zoological Park, 999 Anastasia Blvd, St. Augustine, FL 32080",
+   "priceNote": "With admission",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "11:00 am & 4:00 pm",
+   "desc": "A keeper-led talk at Alligator Lagoon all about the park's famous crocodilians. Show times and spots can change with the weather.",
+   "tags": [
+    "Animals",
+    "Show"
+   ],
+   "url": "https://alligatorfarm.com/daily-wildlife-shows/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "gator-farm-alligator-feeding-demo-2026-12",
+   "kind": "event",
+   "name": "Alligator Feeding Demonstration at the Alligator Farm",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "St. Augustine Alligator Farm Zoological Park, 999 Anastasia Blvd, St. Augustine, FL 32080",
+   "priceNote": "With admission",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "12:00 pm & 3:00 pm",
+   "desc": "Twice a day, keepers run a feeding session with the gators. The location changes daily, so check the day's schedule when you arrive.",
+   "tags": [
+    "Animals",
+    "Show"
+   ],
+   "url": "https://alligatorfarm.com/daily-wildlife-shows/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "gator-farm-scales-and-tails-2026-12",
+   "kind": "event",
+   "name": "Scales & Tails Show at the Alligator Farm",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "St. Augustine Alligator Farm Zoological Park, 999 Anastasia Blvd, St. Augustine, FL 32080",
+   "priceNote": "With admission",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "1:00 pm & 5:00 pm",
+   "desc": "A reptile-focused animal show held in the park theater. The 5 pm show depends on the park's hours that day.",
+   "tags": [
+    "Animals",
+    "Show"
+   ],
+   "url": "https://alligatorfarm.com/daily-wildlife-shows/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "gator-farm-florida-forest-friends-2026-12",
+   "kind": "event",
+   "name": "Florida's Forest Friends Show at the Alligator Farm",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "St. Augustine Alligator Farm Zoological Park, 999 Anastasia Blvd, St. Augustine, FL 32080",
+   "priceNote": "With admission",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "10:00 am",
+   "desc": "The first show of the day introduces native Florida wildlife in the park theater, a gentle start for younger kids.",
+   "tags": [
+    "Animals",
+    "Show"
+   ],
+   "url": "https://alligatorfarm.com/daily-wildlife-shows/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "gator-farm-rainforest-review-2026-12",
+   "kind": "event",
+   "name": "Rainforest Review Show at the Alligator Farm",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "St. Augustine Alligator Farm Zoological Park, 999 Anastasia Blvd, St. Augustine, FL 32080",
+   "priceNote": "With admission",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "2:00 pm",
+   "desc": "An afternoon theater show featuring animals from tropical rainforests. Times can shift for weather, so confirm the daily schedule at the gate.",
+   "tags": [
+    "Animals",
+    "Show"
+   ],
+   "url": "https://alligatorfarm.com/daily-wildlife-shows/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "castillo-historic-weapons-demos-2026-12",
+   "kind": "event",
+   "name": "Historic Weapons Demonstrations at Castillo de San Marcos",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Castillo de San Marcos, 1 S Castillo Dr, St. Augustine, FL 32084",
+   "priceNote": "With fort admission",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-13",
+   "end": "2027-01-24",
+   "days": [
+    0
+   ],
+   "time": "10:30 am, 11:30 am, 1:30 pm, 2:30 pm & 3:30 pm",
+   "desc": "Costumed volunteers fire a cannon or muskets on select Sundays (Dec 13 & 27, Jan 10 & 24). Which weapon is fired depends on crew availability, and demos can be called off for storms; the fort's seawall project may also close some areas.",
+   "tags": [
+    "Show",
+    "Tour"
+   ],
+   "url": "https://www.nps.gov/casa/planyourvisit/historic-weapons-demonstrations.htm",
+   "image": "https://www.nps.gov/casa/planyourvisit/images/Spanish-Cannon-Crew.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "fort-matanzas-ferry-2026-12",
+   "kind": "event",
+   "name": "Free Ferry to Fort Matanzas",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Fort Matanzas National Monument, 8635 A1A South, St. Augustine, FL 32080",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-03",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    4,
+    5,
+    6
+   ],
+   "time": "Hourly 9:30 am–3:30 pm",
+   "desc": "A short free boat ride crosses the Matanzas River to the 1740 Spanish watchtower fort, Thursday through Monday only. Every rider, babies included, needs a free boarding pass from the visitor center; no service Christmas Day or in storms and high wind.",
+   "tags": [
+    "Free",
+    "Tour"
+   ],
+   "url": "https://nps.gov/foma/planyourvisit/hours.htm",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "fort-clinch-first-weekend-garrison-2026-12",
+   "kind": "event",
+   "name": "First Weekend Garrison at Fort Clinch",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Fort Clinch State Park, 2601 Atlantic Ave, Fernandina Beach, FL 32034",
+   "priceNote": "Park entry plus fort fee",
+   "priceDetail": "Park $6/vehicle; fort entry $2.50/person (past listings)",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-05",
+   "end": "2027-01-03",
+   "days": [
+    0,
+    6
+   ],
+   "time": "Sat 9 am–5 pm, Sun 9 am–noon (typical)",
+   "desc": "On the first weekend of each month, reenactors garrison the Civil War fort, firing cannons and showing soldier life (expected Dec 5–6 and Jan 2–3). Dates and hours are based on the park's monthly pattern, so confirm with the visitor center before going.",
+   "tags": [
+    "Show",
+    "Tour"
+   ],
+   "url": "https://www.floridastateparks.org/parks-and-trails/fort-clinch-state-park",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "st-aug-lighthouse-luminary-night-2026",
+   "kind": "event",
+   "name": "Luminary Night at St. Augustine Lighthouse",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "St. Augustine Lighthouse & Maritime Museum, 81 Lighthouse Ave, St. Augustine, FL 32080",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-02",
+   "end": "2026-12-02",
+   "time": "6:00–9:00 pm",
+   "desc": "A community holiday night with Santa photos, costumed characters, kids' crafts and games, live music and night tower climbs (kids must be 44 inches tall; last climb 8:40 pm). Parking is free but limited, and the bake sale is cash only.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://www.staugustinelighthouse.org/luminary-night-2/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "kingsley-plantation-weekend-open-house-2026-12",
+   "kind": "event",
+   "name": "Weekend Open House in the Planter's Home at Kingsley Plantation",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Kingsley Plantation, 11676 Palmetto Ave, Jacksonville, FL 32226",
+   "price": 0,
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-05",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    6
+   ],
+   "time": "10 am–12 pm & 2–4 pm",
+   "desc": "Rangers open the fragile planter's house to small groups on weekends; the house is closed on weekdays for structural reasons. The NPS page is dated, so call 904-251-3537 to confirm; the park is closed Dec 25 and Jan 1.",
+   "tags": [
+    "Free",
+    "Tour"
+   ],
+   "url": "https://www.nps.gov/timu/planyourvisit/programs.htm",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "gtm-family-seining-2026-12",
+   "kind": "event",
+   "name": "Family Seining at GTM Research Reserve",
+   "county": "St. Johns",
+   "area": "pv",
+   "venue": "Guana Dam, 505 Guana River Rd, Ponte Vedra Beach, FL 32082",
+   "price": 0,
+   "priceDetail": "Free; $3 per vehicle parking",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "days": [
+    6
+   ],
+   "time": "9:00–11:00 am",
+   "desc": "Families wade into Guana Lake and pull a seine net to see fish, crabs and other estuary critters (kids must be about 3 feet tall to hold the net; waders provided). Registration is required; it repeats on the second Saturday of each month.",
+   "tags": [
+    "Nature",
+    "Free"
+   ],
+   "url": "https://gtmnerr.org/calendars/month/2026-12/",
+   "image": "https://gtmnerr.org/wp-content/uploads/2024/04/Family-Seining-CA.png",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "gtm-guided-exploration-hike-2026-12",
+   "kind": "event",
+   "name": "Guided Exploration Hike at GTM Research Reserve",
+   "county": "St. Johns",
+   "area": "pv",
+   "venue": "GTM Research Reserve Trailhead Pavilion, 505 Guana River Rd, Ponte Vedra Beach, FL 32082",
+   "priceNote": "See site",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "time": "9:00–11:00 am",
+   "desc": "A docent-led walk on the Guana Peninsula covering wildlife, cultural history and the estuary. Meet at the trailhead pavilion west of the Guana Dam and wear closed-toe shoes.",
+   "tags": [
+    "Nature"
+   ],
+   "url": "https://gtmnerr.org/calendars/month/2026-12/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "anastasia-guided-bird-walk-2026-12",
+   "kind": "event",
+   "name": "Guided Bird Walk at Anastasia State Park",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Anastasia State Park, 300 Anastasia Park Rd, St. Augustine, FL 32080",
+   "price": 0,
+   "priceDetail": "Free with park entry ($8 per vehicle)",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-01",
+   "end": "2026-12-13",
+   "days": [
+    0,
+    2
+   ],
+   "time": "8:15–10:00 am",
+   "desc": "A volunteer leads beginners and experienced birders along the beach, boardwalks and trails to spot shorebirds and waders (Dec 1 and Dec 13). Meet at the Island Beach Shop & Grill and bring binoculars; cancelled in bad weather.",
+   "tags": [
+    "Nature"
+   ],
+   "url": "https://www.floridastateparks.org/events/guided-bird-walk-154",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "little-talbot-first-day-hike-2027",
+   "kind": "event",
+   "name": "Dune Ridge First Day Hike at Little Talbot Island",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Little Talbot Island State Park, North Main Beach Pavilion 1, 12157 Heckscher Dr, Jacksonville, FL",
+   "price": 4,
+   "priceDetail": "$4 per person or $5 per vehicle, plus park entry",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "time": "9:00 am–12:00 pm",
+   "desc": "Start 2027 with a ranger-guided 4-mile walk on the Dune Ridge Trail. It's best for kids who can handle a longer hike; meet at North Main Beach Parking Pavilion 1.",
+   "tags": [
+    "Nature",
+    "Holiday"
+   ],
+   "url": "https://www.floridastateparks.org/events/talbot-islands-dune-ridge-first-day-hike",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "cummer-free-first-saturday-2026-12",
+   "kind": "event",
+   "name": "Free First Saturday at the Cummer Museum",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Cummer Museum of Art & Gardens, 829 Riverside Ave, Jacksonville, FL 32204",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-05",
+   "end": "2027-01-02",
+   "days": [
+    6
+   ],
+   "time": "10:00 am–4:00 pm",
+   "desc": "General admission is free all day on the first Saturday of the month (Dec 5 and Jan 2), and Dec 5 also brings a holiday artisan market. A nice time to wander the riverfront gardens with kids.",
+   "tags": [
+    "Free",
+    "Museum"
+   ],
+   "url": "https://www.cummermuseum.org/events/list/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "cummer-free-third-thursday-2026-12",
+   "kind": "event",
+   "name": "Free Third Thursday Evenings at the Cummer Museum",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Cummer Museum of Art & Gardens, 829 Riverside Ave, Jacksonville, FL 32204",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-17",
+   "end": "2027-01-21",
+   "days": [
+    4
+   ],
+   "time": "4:00–8:00 pm",
+   "desc": "Admission is free on the evening of the third Thursday (Dec 17 and Jan 21), a good after-school window to see the galleries.",
+   "tags": [
+    "Free",
+    "Museum"
+   ],
+   "url": "https://www.cummermuseum.org/events/list/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "cummer-artful-storytime-2026-12",
+   "kind": "event",
+   "name": "Artful Storytime at the Cummer Museum",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Cummer Museum of Art & Gardens, 829 Riverside Ave, Jacksonville, FL 32204",
+   "price": 15,
+   "priceDetail": "$15 per child ($10 members)",
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-16",
+   "end": "2027-01-20",
+   "days": [
+    3
+   ],
+   "time": "11:15 am–12:15 pm",
+   "desc": "Kids ages 2–6 and a grown-up hear stories in the galleries or gardens, then sing, move and make art in the studio. Themes change monthly (ocean on Dec 16, MLK on Jan 20); registration is required.",
+   "tags": [
+    "Storytime",
+    "Museum",
+    "Class"
+   ],
+   "url": "https://www.cummermuseum.org/event/artful-storytime-by-the-ocean-december-16-2026/",
+   "image": "https://www.cummermuseum.org/wp-content/uploads/2026/09/storytime-3.webp",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "cummer-creative-kids-2026-12",
+   "kind": "event",
+   "name": "Creative Kids at the Cummer Museum",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Cummer Museum of Art & Gardens, 829 Riverside Ave, Jacksonville, FL 32204",
+   "price": 15,
+   "priceDetail": "$15 per child ($10 members)",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-03",
+   "end": "2027-01-28",
+   "days": [
+    4
+   ],
+   "time": "4:00–5:00 pm",
+   "desc": "An after-school art session for kids in grades K–5 and a caregiver: holiday ornament painting on Dec 3 and a shape-and-form building project on Jan 28. Sign up ahead for each date.",
+   "tags": [
+    "Class",
+    "Museum"
+   ],
+   "url": "https://www.cummermuseum.org/event/creative-kids-holiday-ornament-painting-2026/",
+   "image": "https://www.cummermuseum.org/wp-content/uploads/2026/09/creative-kids.webp",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "cummer-luminaria-2026",
+   "kind": "event",
+   "name": "Luminaria at the Cummer Museum",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Cummer Museum of Art & Gardens, 829 Riverside Ave, Jacksonville, FL 32204",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "time": "5:00–7:00 pm",
+   "desc": "A free evening on the lawn with live music, warm drinks from the café and a holiday art-making table for all ages.",
+   "tags": [
+    "Holiday",
+    "Free",
+    "Museum"
+   ],
+   "url": "https://www.cummermuseum.org/event/luminaria-december-20-2026/",
+   "image": "https://www.cummermuseum.org/wp-content/uploads/2026/09/CMAG_Luminaria_12.21.25-3-e1793014684882.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "moca-vystar-free-saturdays-2026-12",
+   "kind": "event",
+   "name": "VyStar Free Saturdays at MOCA Jacksonville",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "MOCA Jacksonville, 333 N Laura St, Jacksonville, FL 32202",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-05",
+   "end": "2027-01-30",
+   "days": [
+    6
+   ],
+   "time": "11:00 am–5:00 pm",
+   "desc": "Admission to the contemporary art museum is free for everyone every Saturday. Kids 14 and under must stay with an adult; check holiday hours around Christmas and New Year's.",
+   "tags": [
+    "Free",
+    "Museum"
+   ],
+   "url": "https://mocajacksonville.unf.edu/visit/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "moca-free-museum-nights-2026-12",
+   "kind": "event",
+   "name": "Free Museum Nights at MOCA Jacksonville",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "MOCA Jacksonville, 333 N Laura St, Jacksonville, FL 32202",
+   "price": 0,
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-02",
+   "end": "2027-01-20",
+   "days": [
+    3
+   ],
+   "time": "5:00–9:00 pm",
+   "desc": "Free admission and free activities on the first and third Wednesday evenings (Dec 2 & 16, Jan 6 & 20). First Wednesdays also bring the drop-in, all-ages Made @ MOCA art-making during the downtown Art Walk.",
+   "tags": [
+    "Free",
+    "Museum"
+   ],
+   "url": "https://mocajacksonville.unf.edu/education/programs.html",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "moca-kids-art-lab-2026-12",
+   "kind": "event",
+   "name": "Kids Art Lab at MOCA Jacksonville",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "MOCA Jacksonville, 333 N Laura St, Jacksonville, FL 32202",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2027-01-09",
+   "days": [
+    6
+   ],
+   "time": "12:30 pm",
+   "desc": "A hands-on art class for ages 6–10 on the second Saturday of the month (Dec 12 and Jan 9), with gallery admission included. Contact mocaeducation@unf.edu for cost and sign-up; members save 50%.",
+   "tags": [
+    "Class",
+    "Museum"
+   ],
+   "url": "https://mocajacksonville.unf.edu/education/programs.html",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "moca-autism-creates-2026-12",
+   "kind": "event",
+   "name": "Autism Creates at MOCA Jacksonville",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "MOCA Jacksonville, 333 N Laura St, Jacksonville, FL 32202",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2027-01-09",
+   "days": [
+    6
+   ],
+   "time": "11:00 am–12:00 pm",
+   "desc": "An art program for kids 6 and up with autism or other exceptionalities, plus their families, held the second Saturday of each month (Dec 12 and Jan 9). Ask the education team about cost and registration.",
+   "tags": [
+    "Sensory-friendly",
+    "Class",
+    "Museum"
+   ],
+   "url": "https://mocajacksonville.unf.edu/education/programs.html",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "beaches-museum-north-pole-express-2026",
+   "kind": "event",
+   "name": "Beaches North Pole Express",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Museum, 381 Beach Blvd, Jacksonville Beach, FL 32250",
+   "price": 0,
+   "priceDetail": "Kids free; non-member adults $5",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-11",
+   "end": "2026-12-12",
+   "days": [
+    5,
+    6
+   ],
+   "time": "Fri 3–6 pm; Sat 10 am–2 pm",
+   "desc": "Kids can meet Santa and the train conductor, write letters to the North Pole, ride a trackless train, do crafts and enjoy cocoa and cookies. Registration is required for both days.",
+   "tags": [
+    "Holiday",
+    "Museum"
+   ],
+   "url": "https://www.beachesmuseum.org/events/beaches-north-pole-express-7/",
+   "image": "https://www.beachesmuseum.org/wp-content/uploads/2026/10/BNPE-header.png",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "beaches-museum-christmas-at-the-cabin-2026",
+   "kind": "event",
+   "name": "Christmas at the Cabin at the Beaches Museum",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Museum History Park, 381 Beach Blvd, Jacksonville Beach, FL 32250",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "time": "5:00–8:00 pm",
+   "desc": "The History Park gets old-fashioned lights and decor, with music and dance in the chapel and an open fire for roasting marshmallows. Last year it cost $5, so check the page for this year's price.",
+   "tags": [
+    "Holiday",
+    "Museum"
+   ],
+   "url": "https://www.beachesmuseum.org/events/christmas-at-the-cabin-2026/",
+   "image": "https://www.beachesmuseum.org/wp-content/uploads/2026/10/Christmas-at-the-Cabin-header.png",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "amelia-museum-8-flags-tour-2026-12",
+   "kind": "event",
+   "name": "8 Flags Docent Tour at Amelia Island Museum of History",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Amelia Island Museum of History, 233 S 3rd St, Fernandina Beach, FL 32034",
+   "priceNote": "With admission",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "Mon–Sat 11 am & 2 pm; Sun 2 pm",
+   "desc": "A volunteer guide walks you through the island's story under eight different flags. It's included with museum admission and is a good fit for school-age kids with history interests.",
+   "tags": [
+    "Tour",
+    "Museum"
+   ],
+   "url": "https://ameliamuseum.org/our-tours/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "amelia-museum-ghost-tour-2026-12",
+   "kind": "event",
+   "name": "Friday Ghost Tour with Amelia Island Museum of History",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Behind St. Peter's Episcopal Church, Fernandina Beach, FL 32034",
+   "price": 10,
+   "priceDetail": "Adults $15, children $10",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-04",
+   "end": "2027-01-29",
+   "days": [
+    5
+   ],
+   "time": "6:00 pm",
+   "desc": "A one-hour evening walk through historic Fernandina with spooky local legends, leaving from behind St. Peter's Episcopal Church. Holiday Fridays (Dec 25 and Jan 1) aren't confirmed, so check first.",
+   "tags": [
+    "Tour"
+   ],
+   "url": "https://ameliamuseum.org/our-tours/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-mosh",
+   "kind": "place",
+   "name": "Museum of Science & History (MOSH)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "1025 Museum Circle, Jacksonville, FL 32207",
+   "price": 16.95,
+   "priceDetail": "Kids 3–12 $16.95; under 3 free; daily programs $5.95 each",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon, Wed–Fri 10 am–5 pm; Sat 10 am–6 pm; Sun noon–5 pm; closed Tue, Dec 24–25, Jan 1, Easter, Thanksgiving",
+   "desc": "A hands-on science and history museum on the Southbank Riverwalk with a planetarium, live animals and a touch tank. Plan a visit around the planetarium shows and animal encounters.",
+   "tags": [
+    "Museum",
+    "Animals"
+   ],
+   "url": "https://themosh.org/visit/reopening",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "place-cummer-museum",
+   "kind": "place",
+   "name": "Cummer Museum of Art & Gardens",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "829 Riverside Ave, Jacksonville, FL 32204",
+   "price": 18,
+   "priceDetail": "Ages 5 and under free; ages 6–17 $18; free for EBT/SNAP/WIC holders with ID",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Tue, Wed, Fri 11 am–4 pm; Thu 11 am–8 pm; Sat 10 am–4 pm; Sun noon–4 pm; closed Mon",
+   "desc": "An art museum with historic riverfront gardens in Riverside. Families can save by coming on the free first Saturday or third Thursday evening.",
+   "tags": [
+    "Museum"
+   ],
+   "url": "https://www.cummermuseum.org/visit/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-moca-jacksonville",
+   "kind": "place",
+   "name": "MOCA Jacksonville",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "333 N Laura St, Jacksonville, FL 32202",
+   "price": 6,
+   "priceDetail": "Ages 5 and under free; youth 6–17 $6; free every Saturday",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Tue–Sun 11 am–5 pm; 1st & 3rd Wed until 9 pm; closed Mon",
+   "desc": "A downtown contemporary art museum facing Hemming Park, run by UNF. The first floor is always free, and Saturdays are free for everyone.",
+   "tags": [
+    "Museum",
+    "Free"
+   ],
+   "url": "https://mocajacksonville.unf.edu/visit/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-argyle",
+   "kind": "place",
+   "name": "Argyle Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "7973 Old Middleburg Road S, Jacksonville, FL 32222",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/argyle-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/argyle.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-beaches",
+   "kind": "place",
+   "name": "Beaches Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood library a few blocks from the ocean in Neptune Beach, with a children's room and a busy schedule of storytimes, crafts and kids' clubs. Free to visit; a free library card is available to Duval residents.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/beaches-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/beaches.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-murray-hill",
+   "kind": "place",
+   "name": "Bill Brinton Murray Hill Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "918 Edgewood Avenue South, Jacksonville, FL 32205",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/murray-hill-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/murrayhill.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-bradham-brooks",
+   "kind": "place",
+   "name": "Bradham and Brooks Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "1755 Edgewood Avenue W, Jacksonville, FL 32208",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/bradham-and-brooks-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/bradham.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-brentwood",
+   "kind": "place",
+   "name": "Brentwood Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "3725 Pearl Street, Jacksonville, FL 32206",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/brentwood-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/brentwood.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-brown-eastside",
+   "kind": "place",
+   "name": "Brown Eastside Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "1390 Harrison Street, Jacksonville, FL 32206",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/brown-eastside-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/Eastside_Branch_entrance.png",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-wesconnett",
+   "kind": "place",
+   "name": "Charles Webb Wesconnett Regional Library (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "6887 103rd Street, Jacksonville, FL 32210",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Thu 10 am–9 pm; Fri–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Large regional branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/charles-webb-wesconnett-regional",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/Webb.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-dallas-graham",
+   "kind": "place",
+   "name": "Dallas Graham Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "2304 Myrtle Avenue N, Jacksonville, FL 32209",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/dallas-graham-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/graham.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-highlands",
+   "kind": "place",
+   "name": "Highlands Regional Library (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "1826 Dunn Avenue, Jacksonville, FL 32218",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Thu 10 am–9 pm; Fri–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Large regional branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/highlands-regional",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/highlands.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-mandarin",
+   "kind": "place",
+   "name": "Mandarin Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "3330 Kori Road, Jacksonville, FL 32257",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/mandarin-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/mandarin.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-maxville",
+   "kind": "place",
+   "name": "Maxville Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "8375 Maxville Blvd, Jacksonville, FL 32234",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/maxville-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/Maxville_branch_entrance.png",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-pablo-creek",
+   "kind": "place",
+   "name": "Pablo Creek Regional Library (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "13295 Beach Blvd, Jacksonville, FL 32246",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Thu 10 am–9 pm; Fri–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Large regional branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/pablo-creek-regional",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/Pablo.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-regency-square",
+   "kind": "place",
+   "name": "Regency Square Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "9900 Regency Square Blvd, Jacksonville, FL 32225",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/regency-square-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/RegencySquare_branch_entrance.png",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-san-marco",
+   "kind": "place",
+   "name": "San Marco Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "1513 LaSalle Street, Jacksonville, FL 32207",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/san-marco-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/SanMarco_entrance.png",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-southeast",
+   "kind": "place",
+   "name": "Southeast Regional Library (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "10599 Deerwood Park Blvd, Jacksonville, FL 32256",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Thu 10 am–9 pm; Fri–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Large regional branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/southeast-regional",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/Southeast-Regional_Library_location.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-south-mandarin",
+   "kind": "place",
+   "name": "South Mandarin Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "12125 San Jose Blvd, Jacksonville, FL 32223",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/south-mandarin-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/south_mandarin.png",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-university-park",
+   "kind": "place",
+   "name": "University Park Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "3435 University Blvd N, Jacksonville, FL 32277",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/university-park-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/University.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-west",
+   "kind": "place",
+   "name": "West Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "1425 Chaffee Road S, Jacksonville, FL 32221",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/west-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/west_branch_entrance.png",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-westbrook",
+   "kind": "place",
+   "name": "Westbrook Branch (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "2809 Commonwealth Avenue, Jacksonville, FL 32254",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/westbrook-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/westbrook.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "place-jpl-willow",
+   "kind": "place",
+   "name": "Willow Branch Library (Jacksonville Public Library)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "2875 Park Street, Jacksonville, FL 32205",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon–Tue noon–8 pm; Wed–Sat 10 am–6 pm; closed Sun.",
+   "desc": "Neighborhood branch of the Jacksonville Public Library with a children's area, free Wi-Fi and computers, and free storytimes and kids' programs on the events calendar. Entry and programs are free; no card needed to visit.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/locations/willowbranch-branch",
+   "image": "https://jaxpubliclibrary.org/files/styles/large/public/willowbranch.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-argyle-little-readers-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Argyle Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Argyle Branch, 7973 Old Middleburg Road S, Jacksonville, FL 32222",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    3,
+    4
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-murray-hill-little-readers-fri-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Bill Brinton Murray Hill Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Bill Brinton Murray Hill Branch, 918 Edgewood Avenue South, Jacksonville, FL 32205",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    5
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. A craft follows the Friday sessions. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-murray-hill-little-readers-wed-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Bill Brinton Murray Hill Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Bill Brinton Murray Hill Branch, 918 Edgewood Avenue South, Jacksonville, FL 32205",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    3
+   ],
+   "time": "2:00–2:30 pm",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-highlands-little-readers-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Highlands Regional Library",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Highlands Regional Library, 1826 Dunn Avenue, Jacksonville, FL 32218",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    2
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-regency-square-little-readers-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Regency Square Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Regency Square Branch, 9900 Regency Square Blvd, Jacksonville, FL 32225",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    3
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-west-little-readers-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – West Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "West Branch, 1425 Chaffee Road S, Jacksonville, FL 32221",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    3
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-pablo-creek-little-readers-am-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Pablo Creek Regional Library",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Pablo Creek Regional Library, 13295 Beach Blvd, Jacksonville, FL 32246",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    1,
+    4
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-pablo-creek-little-readers-wed-pm-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Pablo Creek Regional Library",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Pablo Creek Regional Library, 13295 Beach Blvd, Jacksonville, FL 32246",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    3
+   ],
+   "time": "2:00–2:30 pm",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-maxville-little-readers-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Maxville Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Maxville Branch, 8375 Maxville Blvd, Jacksonville, FL 32234",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    4
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-san-marco-little-readers-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – San Marco Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "San Marco Branch, 1513 LaSalle Street, Jacksonville, FL 32207",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    4,
+    5
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-south-mandarin-little-readers-thu-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – South Mandarin Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "South Mandarin Branch, 12125 San Jose Blvd, Jacksonville, FL 32223",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    4
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-south-mandarin-little-readers-tue-pm-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – South Mandarin Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "South Mandarin Branch, 12125 San Jose Blvd, Jacksonville, FL 32223",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    2
+   ],
+   "time": "2:00–2:30 pm",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-southeast-little-readers-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Southeast Regional Library",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Southeast Regional Library, 10599 Deerwood Park Blvd, Jacksonville, FL 32256",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    4,
+    6
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-willow-little-readers-thu-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Willow Branch Library",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Willow Branch Library, 2875 Park Street, Jacksonville, FL 32205",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    4
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-willow-little-readers-mon-pm-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Willow Branch Library",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Willow Branch Library, 2875 Park Street, Jacksonville, FL 32205",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    1
+   ],
+   "time": "2:00–2:30 pm",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-mandarin-little-readers-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Mandarin Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Mandarin Branch, 3330 Kori Road, Jacksonville, FL 32257",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    5
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-university-park-little-readers-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – University Park Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "University Park Branch, 3435 University Blvd N, Jacksonville, FL 32277",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    5
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-wesconnett-little-readers-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Charles Webb Wesconnett Regional Library",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Charles Webb Wesconnett Regional Library, 6887 103rd Street, Jacksonville, FL 32210",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    1
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-main-little-readers-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Main Library",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Main Library (Terry Children's Theater), 303 N Laura Street, Jacksonville, FL 32202",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    2,
+    6
+   ],
+   "time": "10:15–10:45 am (Tue); 10:15–10:45 & 11:00–11:30 am (Sat)",
+   "desc": "Free drop-in storytime for babies through age 5 mixing a picture book with songs, movement and play to build school-readiness skills. Seating is first come, first served; check-in opens 30 minutes early and no entry after 15 minutes past start. Held in the Terry Children's Theater downtown. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-little-readers",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-little-readers-am-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Beaches Branch (mornings)",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "days": [
+    3,
+    4
+   ],
+   "time": "10:15–10:45 am & 11:00–11:30 am",
+   "desc": "Free picture-book storytime with music and movement for little ones, offered twice each Wednesday and Thursday morning. Listed Dec 2–31 except Dec 23–24; first come, first served.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-little-readers-pm-2026-12",
+   "kind": "event",
+   "name": "Little Readers Storytime – Beaches Branch (Tuesday afternoon)",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2026-12-29",
+   "days": [
+    2
+   ],
+   "time": "2:00–2:30 pm",
+   "desc": "An afternoon storytime option for families whose little ones nap in the morning: books, songs and movement every Tuesday in December (Dec 1–29).",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-southeast-baby-storytime-2026-12",
+   "kind": "event",
+   "name": "Baby Storytime – Southeast Regional",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Southeast Regional Library, 10599 Deerwood Park Blvd, Jacksonville, FL 32256",
+   "price": 0,
+   "ages": [
+    "tot"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    1
+   ],
+   "time": "10:15–10:55 am & 11:15–11:55 am",
+   "desc": "Lapsit storytime for babies from birth to 12 months and a caregiver, with rhymes, songs and simple books; two back-to-back sessions. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-teens",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-pablo-creek-baby-storytime-2026-12",
+   "kind": "event",
+   "name": "Baby Storytime – Pablo Creek Regional",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Pablo Creek Regional Library, 13295 Beach Blvd, Jacksonville, FL 32246",
+   "price": 0,
+   "ages": [
+    "tot"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    5
+   ],
+   "time": "10:15–10:55 am & 11:15–11:55 am",
+   "desc": "Lapsit storytime for babies from birth to 12 months and a caregiver, with rhymes, songs and simple books; two back-to-back sessions. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-teens",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-highlands-sensory-storytime-2026-12",
+   "kind": "event",
+   "name": "Sensory-Friendly Storytime – Highlands Regional Library",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Highlands Regional Library, 1826 Dunn Avenue, Jacksonville, FL 32218",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    1
+   ],
+   "time": "11:00–11:30 am",
+   "desc": "Smaller, calmer storytime for ages 2–5 designed for children with sensory sensitivities. Space is limited and sessions often fill, so arrive early or check the calendar for sign-up. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Sensory-friendly",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-teens",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-pablo-creek-sensory-storytime-2026-12",
+   "kind": "event",
+   "name": "Sensory-Friendly Storytime – Pablo Creek Regional Library",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Pablo Creek Regional Library, 13295 Beach Blvd, Jacksonville, FL 32246",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    2
+   ],
+   "time": "11:00–11:30 am",
+   "desc": "Smaller, calmer storytime for ages 2–5 designed for children with sensory sensitivities. Space is limited and sessions often fill, so arrive early or check the calendar for sign-up. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Sensory-friendly",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-teens",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-mandarin-sensory-storytime-2026-12",
+   "kind": "event",
+   "name": "Sensory-Friendly Storytime – Mandarin Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Mandarin Branch, 3330 Kori Road, Jacksonville, FL 32257",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    3
+   ],
+   "time": "11:00–11:30 am",
+   "desc": "Smaller, calmer storytime for ages 2–5 designed for children with sensory sensitivities. Space is limited and sessions often fill, so arrive early or check the calendar for sign-up. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Storytime",
+    "Sensory-friendly",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-teens",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-mandarin-toddler-play-2026-12",
+   "kind": "event",
+   "name": "Toddler Drop-In Playtime – Mandarin Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Mandarin Branch, 3330 Kori Road, Jacksonville, FL 32257",
+   "price": 0,
+   "ages": [
+    "tot"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    4
+   ],
+   "time": "10:30–11:30 am",
+   "desc": "Unstructured drop-in play time for toddlers and caregivers in the Mandarin children's area; a low-key way to meet other local families. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-teens",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-highlands-bored-build-2026-12",
+   "kind": "event",
+   "name": "\"Bored? Build!\" LEGO Building – Highlands Regional",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Highlands Regional Library, 1826 Dunn Avenue, Jacksonville, FL 32218",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    3
+   ],
+   "time": "4:00–5:00 pm",
+   "desc": "After-school drop-in building time with LEGO bricks and other construction toys at Highlands Regional. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-teens",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-maxville-lego-challenge-2026-12",
+   "kind": "event",
+   "name": "LEGO Challenge – Maxville Branch",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Maxville Branch, 8375 Maxville Blvd, Jacksonville, FL 32234",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    5
+   ],
+   "time": "3:30–4:30 pm",
+   "desc": "Friday afternoon building challenge with LEGO bricks, recommended for ages 5 and up. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/kids-teens",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-highlands-decide-conquer-teens-2026-12",
+   "kind": "event",
+   "name": "Decide and Conquer Teen Game Hangout – Highlands Regional",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Highlands Regional Library, 1826 Dunn Avenue, Jacksonville, FL 32218",
+   "price": 0,
+   "ages": [
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-01",
+   "end": "2027-01-31",
+   "days": [
+    5
+   ],
+   "time": "3:00–4:00 pm",
+   "desc": "Teen-area hangout with games and activities, held every other Friday afternoon at Highlands Regional. Check the library calendar before going; libraries close Dec 24–25 and Jan 1.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://jaxpubliclibrary.org/teens",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-spanish-storytime-2026-12",
+   "kind": "event",
+   "name": "Spanish Storytime – Beaches Branch",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-02",
+   "end": "2026-12-30",
+   "time": "1:30–2:00 pm",
+   "desc": "Cuentos en español: a short storytime in Spanish for young children, on Wednesdays Dec 2 and Dec 30.",
+   "tags": [
+    "Storytime",
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-junior-scientist-2026-12",
+   "kind": "event",
+   "name": "Junior Scientists – Beaches Branch",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-03",
+   "end": "2026-12-31",
+   "time": "4:00–5:00 pm",
+   "desc": "Hands-on science activities for ages 5–8 on Thursdays Dec 3, 17 and 31 (Junior Artists art session on Dec 10 instead). One December activity uses candy with nuts, so mention allergies.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-saturday-craft-2026-12",
+   "kind": "event",
+   "name": "Saturday Drop-In Craft – Beaches Branch",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-05",
+   "end": "2026-12-26",
+   "time": "10:00 am–2:00 pm",
+   "desc": "Drop in any time for a free self-guided craft on Saturdays Dec 5, 19 and 26, while supplies last.",
+   "tags": [
+    "Free",
+    "Holiday"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-play-dough-2026-12-04",
+   "kind": "event",
+   "name": "Play Dough Play Time – Beaches Branch",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-04",
+   "end": "2026-12-04",
+   "time": "10:30–11:30 am",
+   "desc": "Squishy, hands-on play dough time for ages 1–5 with a caregiver.",
+   "tags": [
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-video-game-night-2026-12-08",
+   "kind": "event",
+   "name": "Video Game Night – Beaches Branch",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-08",
+   "end": "2026-12-08",
+   "time": "6:00–7:00 pm",
+   "desc": "Evening of video games for kids 7–12 and their families.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-mark-alan-magic-2026-12-12",
+   "kind": "event",
+   "name": "Live From the Library: Mark Alan Magic – Beaches Branch",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "11:00 am–12:00 pm",
+   "desc": "Family magic show; space is limited, with check-in starting at 10:30 am.",
+   "tags": [
+    "Show",
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-santa-stop-2026-12-18",
+   "kind": "event",
+   "name": "Santa Stop & Photo Op – Beaches Branch",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "time": "11:00 am–12:00 pm",
+   "desc": "Santa stops by the branch for a photo op, with a winter craft afterward.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-lego-build-2026-12-28",
+   "kind": "event",
+   "name": "Ready, Set, Build with LEGO – Beaches Branch",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "time": "12:30–2:30 pm",
+   "desc": "Winter-break LEGO building session; in November the branch aimed this at ages 5–12, with younger kids welcome alongside an adult.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-turn-up-for-tech-2026-12-30",
+   "kind": "event",
+   "name": "Turn Up for Tech – Beaches Branch",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "time": "4:00–5:00 pm",
+   "desc": "Family robotics and coding challenges during winter break (the library pitches Turn Up for Tech at ages 5 and up with families).",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
    "source": "sweep"
   }
  ],
