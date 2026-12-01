@@ -117,6 +117,11 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
       <h2 id="todoh">To do</h2>
       <div class="todo" id="todo"></div>
     </section>
+    <section class="sticker box" aria-labelledby="aph">
+      <div class="sectionhead"><h2 id="aph">Autopilot</h2><button class="btn ghost small" type="button" id="apRun">Run now</button></div>
+      <p class="note" id="apMsg">New events are researched on Mondays and Thursdays. The site imports them at 6:40 am and 6:40 pm, marks cancellations, pins addresses and clears past events. Everything it does shows here.</p>
+      <div class="live" id="apLog"><p class="note">Loading…</p></div>
+    </section>
     <section class="sticker box" aria-labelledby="glh">
       <div class="sectionhead"><h2 id="glh">Last 7 days</h2><button type="button" class="btn ghost small" data-jump="traffic">Full traffic report</button></div>
       <div class="kpis" id="miniKpis"><p class="note">Loading…</p></div>
@@ -210,7 +215,7 @@ async function start(){
   if(!isAdmin){$("#adminSql").textContent=`insert into public.admins (user_id) values ('${session.user.id}');`;show("notAdmin");return}
   show("panel");
   setTab(localStorage.getItem("fcf-admin-tab")||"overview");
-  await Promise.all([loadPending(),loadLive(),loadNews(),loadInquiries(),loadLights(),loadTraffic(7,true)]);
+  await Promise.all([loadPending(),loadLive(),loadNews(),loadInquiries(),loadLights(),loadTraffic(7,true),loadAutopilot()]);
   renderTodo();
 }
 
@@ -249,6 +254,26 @@ function renderTodo(){
   $("#todo").innerHTML=items.map(([n,label,tab,focus])=>`<button type="button" class="${n?"":"done"}" data-jump="${tab}" data-focus="${focus}"><span>${n?"":"✓ "}${n?label.charAt(0).toUpperCase()+label.slice(1):"No "+label.replace(/^(new |current )/,"")}</span><b>${n||""}</b></button>`).join("");
   $("#bdgReview").textContent=PENDING.length||"";$("#bdgAds").textContent=INQ.filter(i=>!i.handled).length||"";
 }
+
+/* ---------- autopilot ---------- */
+const AP_LABEL={run:"Ran",added:"Added",updated:"Updated",queued:"Sent to review",cancelled:"Marked canceled",pinned:"Pinned on map",removed:"Cleared",error:"Problem"};
+async function loadAutopilot(){
+  const {data,error}=await sb.from("autopilot_log").select("*").order("at",{ascending:false}).limit(40);
+  if(error){$("#apLog").innerHTML=`<p class="note">Autopilot isn't set up yet. Run <code>supabase/autopilot.sql</code> in the Supabase SQL editor.</p>`;return}
+  const last=data.find(r=>r.action==="run");
+  $("#apMsg").textContent=last?`Last run ${new Date(last.at).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}: ${last.detail}.`:"No runs yet. Tap Run now to try it.";
+  const rows=data.filter(r=>r.action!=="run").slice(0,25);
+  $("#apLog").innerHTML=rows.length?rows.map(r=>`<div class="lrow"><div><b>${esc(AP_LABEL[r.action]||r.action)}${r.name?": "+esc(r.name):""}</b><span class="note">${esc(new Date(r.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}))}${r.detail?" · "+esc(r.detail):""}</span></div></div>`).join(""):`<p class="note">Nothing to report yet.</p>`;
+  const err=data.find(r=>r.action==="error"&&Date.now()-new Date(r.at)<2*864e5);
+  if(err){$("#apMsg").className="err";$("#apMsg").textContent="Autopilot hit a problem: "+err.detail}
+}
+$("#apRun").addEventListener("click",async()=>{
+  const b=$("#apRun");b.disabled=true;b.textContent="Running…";
+  const {data,error}=await sb.rpc("fcf_autopilot");
+  b.disabled=false;b.textContent="Run now";
+  if(error){$("#apMsg").className="err";$("#apMsg").textContent="Couldn't run: "+error.message;return}
+  $("#apMsg").className="ok";await Promise.all([loadAutopilot(),loadPending(),loadLive()]);renderTodo();
+});
 
 /* ---------- traffic ---------- */
 let RANGE=30,TRAFFIC_LOADED=false;

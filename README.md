@@ -64,3 +64,21 @@ Paused for now. The tab, map and form are removed from the site. `data/trucks.js
 - **Photos:** admin → Live listings (or Christmas lights) → **Add photo**, paste an https link to the venue's own photo or one you took. Cards without a photo show category art.
 - **Locations:** admin → **Needs a location** lists upcoming listings with no real address. Type it and tap Save; approving a submission also looks up its address now.
 - **Sign-in:** the Saved tab offers an emailed sign-in link so saves sync across devices. Supabase's built-in email only reaches your own team's addresses, so set up custom SMTP (Authentication → Emails → SMTP settings; Resend's free plan works) before families can sign in.
+
+## Autopilot (Dec 2026)
+
+The site keeps itself current:
+
+1. **Mondays and Thursdays**, a scheduled Claude task researches Northeast Florida family events, re-checks upcoming ones for cancellations or changes, and commits `data/sweep.json` to `main`.
+2. **6:40 am and 6:40 pm Eastern**, Supabase (`fcf_autopilot()` in `supabase/autopilot.sql`) reads that file and:
+   - publishes items marked `"auto": true` (verified on the host's own page) and queues the rest in Review
+   - updates dates, times, prices and places on listings it published (never ones you edited)
+   - marks `cancellations` (cards show "Canceled" until the date passes)
+   - pins new addresses on the map
+   - removes events two days after they end
+3. Admin → Overview → **Autopilot** shows every action; **Run now** runs it on demand.
+
+### sweep.json item fields
+`id` (lowercase-dashes, stable), `kind` (event|concert|place), `name`, `county`, `area` (jax|beaches|pv|wgv|sa|amelia|clay), `venue` (full street address), `lat`/`lng` (optional), `price` (number, 0 = free), `priceNote`, `priceDetail`, `ages` (tot|little|big|teen), `io` (in|out), `start`/`end` (YYYY-MM-DD), `days` (weekly repeats, 0 = Sunday … 6 = Saturday), `time`, `desc` (original wording), `tags` (≤4), `url` (host's page), `image` (https), `auto` (true only when checked on the host's own page), `changeNote`.
+
+`cancellations`: `[{"id": "...", "note": "Canceled for weather"}]`

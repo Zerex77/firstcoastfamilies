@@ -313,14 +313,17 @@
    "io": "in",
    "start": "2026-12-13",
    "end": "2026-12-27",
-   "time": "Sundays 10:00–11:30 am",
+   "time": "10:00–11:30 am",
    "desc": "Lower music and lights, fewer jumpers. Built for kids who need a calmer play space.",
    "tags": [
     "Sensory-friendly",
     "Indoor play"
    ],
    "url": "https://voltparks.com/f4k-sensory",
-   "source": "sweep"
+   "source": "sweep",
+   "days": [
+    0
+   ]
   },
   {
    "id": "volt-toddler-time-2026-12",
@@ -340,14 +343,17 @@
    "io": "in",
    "start": "2026-12-05",
    "end": "2026-12-26",
-   "time": "Saturdays 9:30–11:00 am",
+   "time": "9:30–11:00 am",
    "desc": "A toddler-only jump session with a character meet-and-greet.",
    "tags": [
     "Toddlers",
     "Indoor play"
    ],
    "url": "https://voltparks.com/f4k-toddler",
-   "source": "sweep"
+   "source": "sweep",
+   "days": [
+    6
+   ]
   },
   {
    "id": "amelia-river-cruises-cumberland-2026-12",
@@ -426,14 +432,17 @@
    "io": "in",
    "start": "2026-12-05",
    "end": "2026-12-26",
-   "time": "Saturdays 9:00–10:00 am",
+   "time": "9:00–10:00 am",
    "desc": "A free weekly craft class for ages 5–12. Spots are limited, so sign up ahead.",
    "tags": [
     "Crafts",
     "Free"
    ],
    "url": "https://hearttoartjax.net",
-   "source": "sweep"
+   "source": "sweep",
+   "days": [
+    6
+   ]
   },
   {
    "id": "planet-bicycle-luminaria-ride-2026",
@@ -512,14 +521,21 @@
    "io": "in",
    "start": "2026-12-01",
    "end": "2026-12-31",
-   "time": "Weekdays 11:00 am–1:00 pm",
+   "time": "11:00 am–1:00 pm",
    "desc": "Weekday open-jump time for homeschool families.",
    "tags": [
     "Homeschool",
     "Indoor play"
    ],
    "url": "https://voltparks.com/f4k-homeschool",
-   "source": "sweep"
+   "source": "sweep",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
   },
   {
    "id": "glowing-gardens-arboretum-2026",
@@ -581,5 +597,6 @@
    "url": "https://www.jacksonvillezoo.org/zoolights",
    "source": "sweep"
   }
- ]
+ ],
+ "cancellations": []
 }

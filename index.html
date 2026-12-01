@@ -139,6 +139,7 @@
 </section>
 
 <main class="wrap">
+  <div class="topicrow" id="topicRow" role="group" aria-label="Quick topics"></div>
   <section id="wkView" class="wk" aria-labelledby="wkh" hidden>
     <div class="wkhead"><h2 id="wkh">This weekend</h2><button type="button" class="linkbtn" id="wkAll">See all</button></div>
     <div class="wkrow" id="wkRow"></div>
@@ -167,7 +168,7 @@
     <div class="searchrow"><input type="search" id="q" placeholder="Search events and places" aria-label="Search events and places" autocomplete="off" enterkeyhint="search"></div>
     <div class="resbar">
       <h2 id="count">Loading listings…</h2>
-      <p class="note" id="listNote">New events are added twice a month. Confirm times with the host before you go.</p>
+      <p class="note" id="listNote">New events are added twice a week. Confirm times with the host before you go.</p>
     </div>
     <div class="grid" id="grid"></div>
   </section>
@@ -310,15 +311,15 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"";
 
-const DEFAULTS={q:"",view:"cal",kind:"all",ages:[],areas:[],when:"any",price:99999,origin:"any",dist:30,sort:"date",io:"any"};
-const fresh=()=>({...DEFAULTS,ages:new Set(),areas:new Set()});
+const DEFAULTS={topics:[],q:"",view:"cal",kind:"all",ages:[],areas:[],when:"any",price:99999,origin:"any",dist:30,sort:"date",io:"any"};
+const fresh=()=>({...DEFAULTS,ages:new Set(),areas:new Set(),topics:new Set()});
 const state=fresh();
 let LISTINGS=[], loaded=false;
 const isEditor=false;
 const openDays=new Set();
 const saved=new Set();
 try{(JSON.parse(localStorage.getItem("fcf-saved")||"[]")).forEach(n=>saved.add(n))}catch(e){}
-try{const f=JSON.parse(localStorage.getItem("fcf-filters-v2")||"null");if(f){Object.assign(state,f,{q:""},{ages:new Set(f.ages||[]),areas:new Set((f.areas||[]).filter(a=>AREAS[a]))})}}catch(e){}
+try{const f=JSON.parse(localStorage.getItem("fcf-filters-v2")||"null");if(f){Object.assign(state,f,{q:""},{ages:new Set(f.ages||[]),areas:new Set((f.areas||[]).filter(a=>AREAS[a])),topics:new Set((f.topics||[]).filter(k=>TOPICS[k]))})}}catch(e){}
 if(state.origin!=="any"&&!TOWNS[state.origin])state.origin="any"; // "me" needs a fresh location each visit
 if(!["cal","list","places","saved"].includes(state.view))state.view="cal";
 if(!["all","event","concert"].includes(state.kind))state.kind="all";
@@ -367,7 +368,22 @@ const priceText=x=>x.price===0?"Free":(typeof x.price==="number"?"$"+x.price:(x.
 const spanDays=x=>{if(x.days)return 1;const s=parse(x.start),e=parse(x.end)||s;return Math.round((e-s)/864e5)+1};
 
 /* ---------- filtering ---------- */
+const TOPICS={
+  holiday:{n:"Holiday",re:/christmas|holiday|santa|hanukkah|menorah|new year|nutcracker|carol|lights|elf|grinch|kwanzaa/},
+  free:{n:"Free",fn:x=>x.price===0},
+  sensory:{n:"Sensory-friendly",re:/sensory|special needs|autism|quiet (hour|jump|time)|calm/},
+  toddler:{n:"Toddlers",re:/toddler|baby|babies|preschool|tots?\b|little ones/},
+  library:{n:"Library & storytime",re:/library|storytime|story time|books?\b/},
+  nature:{n:"Nature & outdoors",re:/nature|beach|trail|park|garden|preserve|reserve|hike|kayak|boat|cruise|wildlife|arboretum/},
+  animals:{n:"Animals",re:/zoo|animal|farm|alligator|aquarium|horse|pony|petting|wildlife/},
+  shows:{n:"Shows & music",re:/concert|theat|show|musical|ballet|symphony|puppet|circus|performance/},
+  classes:{n:"Classes & crafts",re:/class|craft|workshop|camp|lesson|cooking|art\b|stem|science/},
+  races:{n:"Races & sports",re:/5k|\brun\b|race|dash|sports?|game day|soccer|baseball|football|hockey|skating|bike/},
+  rainy:{n:"Rainy-day ideas",fn:x=>x.io==="in"}
+};
+function hasTopic(x,k){const T=TOPICS[k];if(!T)return false;if(T.fn)return T.fn(x);return T.re.test(((x.tags||[]).join(" ")+" "+x.name+" "+(x.desc||"")+" "+(x.venue||"")).toLowerCase())}
 function baseFilter(x){
+  if(state.topics&&state.topics.size&&![...state.topics].every(k=>hasTopic(x,k)))return false;
   if(state.areas.size&&!state.areas.has(areaOf(x)))return false;
   if(state.ages.size&&!(x.ages||[]).some(a=>state.ages.has(a)))return false;
   if(state.price<99999){if(typeof x.price!=="number"||x.price>state.price)return false}
@@ -416,6 +432,9 @@ function icsFor(x){
   let when;
   if(m&&iso(s)===iso(e)){let h=+m[1]%12+(m[3].toLowerCase()==="pm"?12:0);const st=d8(s)+"T"+pad(h)+(m[2]||"00")+"00";const en=d8(s)+"T"+pad(Math.min(h+2,23))+(m[2]||"00")+"00";when=`DTSTART:${st}\r\nDTEND:${en}`}
   else when=`DTSTART;VALUE=DATE:${d8(s)}\r\nDTEND;VALUE=DATE:${d8(addDays(e,1))}`;
+  if(x.days){const first=nextOn(x,parse(x.start),null)||s,BY=["SU","MO","TU","WE","TH","FR","SA"];let st=d8(first),en=d8(addDays(first,1)),vd=";VALUE=DATE";
+    if(m){let h=+m[1]%12+(m[3].toLowerCase()==="pm"?12:0);st=d8(first)+"T"+pad(h)+(m[2]||"00")+"00";en=d8(first)+"T"+pad(Math.min(h+2,23))+(m[2]||"00")+"00";vd=""}
+    when=`DTSTART${vd}:${st}\r\nDTEND${vd}:${en}\r\nRRULE:FREQ=WEEKLY;BYDAY=${x.days.map(i=>BY.at(i)).join(",")};UNTIL=${d8(e)}T235959`}
   const clean=v=>String(v||"").replace(/[\\;,]/g,c=>"\\"+c).replace(/\n/g," ");
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//First Coast Families//EN","BEGIN:VEVENT","UID:"+x.id+"@firstcoastfamilies.com","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",when,
     "SUMMARY:"+clean(x.name),"LOCATION:"+clean(x.venue),"DESCRIPTION:"+clean((x.desc||"")+(x.url?" "+x.url:"")),"END:VEVENT","END:VCALENDAR"].join("\r\n");
@@ -464,6 +483,7 @@ function cardHTML(x,opts){
   const photo=photoHTML(x);
   const body=`
     ${place?(x.sponsored?'<div class="ctop"><span class="spons">★ Featured</span></div>':""):`<div class="ctop"><span class="kind ${esc(x.kind)}">${KIND_LABEL[x.kind]||"Event"}</span><span class="carea">${esc(areaName)}</span>${x.sponsored?'<span class="spons">★ Featured</span>':""}</div>`}
+    ${x.status?`<div class="xstatus ${x.status==="cancelled"?"cx":"upd"}" role="status">${x.status==="cancelled"?"Canceled":"Updated"}${x.statusNote?": "+esc(x.statusNote):""}</div>`:""}
     <h3>${esc(x.name)}</h3>
     ${!place?`<div class="when">${esc(whenText(x))}</div>`:(x.hours?`<div class="venue">${esc(x.hours)}</div>`:"")}
     ${x.venue&&!place?`<div class="venue">${esc(x.venue)}</div>`:""}
@@ -485,9 +505,9 @@ function cardHTML(x,opts){
       <div class="cbody">${body}</div></article>`;
   }
   if(opts.tile){
-    const t=today();let d=parse(x.start);if(d<t)d=t;
+    const t=today();let d=parse(x.start);if(d<t)d=t;if(x.days)d=nextOn(x,t,null)||d;
     const ongoing=parse(x.start)<t;
-    return `<article data-card="${esc(x.id)}" class="card sticker has-tile${photo?" has-photo":""}${x.sponsored?" sponsored":""}">${photo?`<div class="ephoto">${photo}</div>`:""}
+    return `<article data-card="${esc(x.id)}" class="card sticker has-tile${isCancelled(x)?" cancelled":""}${photo?" has-photo":""}${x.sponsored?" sponsored":""}">${photo?`<div class="ephoto">${photo}</div>`:""}
       <div class="datetile ${esc(x.kind)}" aria-hidden="true"><span class="m">${ongoing?"Now":d.toLocaleDateString("en-US",{month:"short"})}</span><span class="d">${d.getDate()}</span><span class="w">${d.toLocaleDateString("en-US",{weekday:"short"})}</span></div>
       <div class="cbody">${body}</div></article>`;
   }
@@ -557,7 +577,7 @@ function renderList(){
   if(placesMode&&state.sort==="date")sorter=state.origin==="any"?byName:((a,b)=>(a.mi??999)-(b.mi??999)||byName(a,b));
   else if(placesMode&&state.sort==="dist"&&state.origin==="any")sorter=byName;
   rows.sort((a,b)=>(b.sponsored?1:0)-(a.sponsored?1:0)||sorter(a,b));
-  $("#listNote").textContent=placesMode?"Good any day. Check hours before you go; some places close one or two days a week.":"New events are added twice a month. Confirm times with the host before you go.";
+  $("#listNote").textContent=placesMode?"Good any day. Check hours before you go; some places close one or two days a week.":"New events are added twice a week. Confirm times with the host before you go.";
   const noun=placesMode?(rows.length===1?" place":" places"):(rows.length===1?" upcoming event":" upcoming events");
   $("#count").textContent=rows.length+noun+(nearName()?" within "+state.dist+" mi of "+nearName():" in "+scopeText());
   if(state.q)$("#count").textContent=rows.length+noun+` matching "${state.q}"`;
@@ -567,15 +587,24 @@ function renderList(){
   $("#grid").innerHTML=html;
 }
 
+/* ---------- quick topics ---------- */
+const TOPIC_ORDER=["free","holiday","rainy","toddler","sensory","nature","animals","library","shows","classes","races"];
+function renderTopics(){
+  const row=$("#topicRow");row.hidden=state.view==="saved";if(row.hidden)return;
+  row.innerHTML=TOPIC_ORDER.filter(k=>k!=="holiday"||[10,11,0].includes(today().getMonth())).map(k=>`<button type="button" data-topic="${k}" aria-pressed="${state.topics.has(k)}">${TOPICS[k].n}</button>`).join("");
+}
+$("#topicRow").addEventListener("click",e=>{const b=e.target.closest("[data-topic]");if(!b)return;const k=b.dataset.topic;state.topics.has(k)?state.topics.delete(k):state.topics.add(k);update()});
+
 /* ---------- this weekend ---------- */
 function renderWeekend(){
   const [a,b]=windowFor("weekend");
-  const rows=withDistance(LISTINGS.filter(x=>x.kind!=="place"&&x.start&&notPast(x)&&(state.kind==="all"||x.kind===state.kind)&&baseFilter(x)&&(()=>{const s=parse(x.start),e=parse(x.end)||s;return s<=b&&e>=a})()));
+  const t0=today(),from=a<t0?t0:a;
+  const rows=withDistance(LISTINGS.filter(x=>x.kind!=="place"&&x.start&&!isCancelled(x)&&notPast(x)&&(state.kind==="all"||x.kind===state.kind)&&baseFilter(x)&&!!nextOn(x,from,b)));
   rows.sort((p,q)=>(q.sponsored?1:0)-(p.sponsored?1:0)||(spanDays(p)>=4)-(spanDays(q)>=4)||(p.price===0?0:1)-(q.price===0?0:1)||(p.mi??999)-(q.mi??999)||parse(p.start)-parse(q.start));
   const pick=rows.slice(0,10);
   const t=today(), lab=d=>iso(d)===iso(t)?"Today":d.toLocaleDateString("en-US",{weekday:"short"});
   $("#wkAll").hidden=!pick.length;
-  $("#wkRow").innerHTML=pick.length?pick.map(x=>{const s=parse(x.start);const d=s<a?a:s;const multi=spanDays(x)>1;
+  $("#wkRow").innerHTML=pick.length?pick.map(x=>{const d=nextOn(x,from,b)||from;const multi=spanDays(x)>1;
     return `<button type="button" class="wkcard sticker${x.sponsored?" sponsored":""}" data-open="${esc(x.id)}" data-day="${iso(d)}">
       <span class="wkday">${multi?"Fri–Sun":esc(lab(d))}${x.time&&!multi?" · "+esc(x.time):""}</span>
       <b>${x.sponsored?"★ ":""}${esc(x.name)}</b>
@@ -675,15 +704,16 @@ function render(){
   $("#sort").querySelector('option[value="date"]').hidden=state.view==="places";
   $(".searchrow").hidden=state.view==="saved"&&!saved.size;
   if($("#q").value!==state.q)$("#q").value=state.q;
-  renderAcct();
+  renderAcct();renderTopics();
   if(listMode)renderList();else{renderWeekend();renderCal()}
 }
-function persistFilters(){try{localStorage.setItem("fcf-filters-v2",JSON.stringify({...state,q:"",origin:state.origin==="me"?"any":state.origin,ages:[...state.ages],areas:[...state.areas]}))}catch(e){}}
+function persistFilters(){try{localStorage.setItem("fcf-filters-v2",JSON.stringify({...state,q:"",origin:state.origin==="me"?"any":state.origin,ages:[...state.ages],areas:[...state.areas],topics:[...(state.topics||[])]}))}catch(e){}}
 function activePills(){
   const p=[];
   if(state.kind!=="all"&&state.view!=="places")p.push(["kind",{event:"Events only",concert:"Concerts only"}[state.kind]]);
   state.areas.forEach(a=>p.push(["area:"+a,AREAS[a].n]));
   state.ages.forEach(a=>p.push(["age:"+a,"Ages "+AGE_LABEL[a]]));
+  (state.topics||new Set()).forEach(k=>p.push(["topic:"+k,TOPICS[k].n]));
   if(state.view==="list"&&state.when!=="any")p.push(["when",{weekend:"This weekend","7":"Next 7 days","30":"Next 30 days"}[state.when]]);
   if(state.price!==99999)p.push(["price",state.price===0?"Free only":"Under $"+state.price]);
   if(originC())p.push(["origin",state.origin==="me"?"Within "+state.dist+" mi of you":"Within "+state.dist+" mi of "+originName()]);
@@ -713,7 +743,7 @@ $("#areaSeg").addEventListener("click",e=>{const b=e.target.closest("button");if
 $("#activeBar").addEventListener("click",e=>{
   if(e.target.closest("#clearAll")){const v=state.view;Object.assign(state,fresh(),{view:v});update();return}
   const b=e.target.closest("[data-unset]");if(!b)return;const k=b.dataset.unset;
-  if(k.startsWith("area:"))state.areas.delete(k.slice(5));else if(k.startsWith("age:"))state.ages.delete(k.slice(4));
+  if(k.startsWith("topic:"))state.topics.delete(k.slice(6));else if(k.startsWith("area:"))state.areas.delete(k.slice(5));else if(k.startsWith("age:"))state.ages.delete(k.slice(4));
   else if(k==="kind")state.kind="all";else if(k==="when")state.when="any";else if(k==="price")state.price=99999;else if(k==="origin")state.origin="any";else if(k==="io")state.io="any";
   update();
 });
