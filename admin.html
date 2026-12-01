@@ -593,6 +593,15 @@ $("#pinBtn").addEventListener("click",async()=>{
   const btn=$("#pinBtn"),msg=$("#pinMsg"),todo=LIGHTS.filter(r=>typeof r.lat!=="number"&&r.address);
   if(!todo.length){msg.textContent="Every display already has a map pin.";return}
   btn.disabled=true;let ok=0,miss=[];
+  // Server-side lookup first (U.S. Census addresses, then OpenStreetMap); browser lookup is the fallback.
+  msg.className="note";msg.textContent=`Looking up ${todo.length} ${todo.length===1?"address":"addresses"}… (about a minute)`;
+  const rpc=await sb.rpc("fcf_pin_lights");
+  if(!rpc.error&&rpc.data){
+    const {data}=await sb.from("light_displays").select("*").limit(1000);if(data)LIGHTS=data;
+    btn.disabled=false;renderLights();const m=rpc.data.missing||[];
+    msg.className=m.length?"err":"ok";msg.textContent=`Pinned ${rpc.data.pinned}.`+(m.length?` Couldn't find: ${m.join(", ")}. Fix the address in Supabase (Table editor → light_displays) or remove it.`:" Every display is on the map.");
+    return;
+  }
   for(let i=0;i<todo.length;i++){
     const r=todo[i];msg.className="note";msg.textContent=`Pinning ${i+1} of ${todo.length}: ${r.name}…`;
     const g=await geocode(r.address);
