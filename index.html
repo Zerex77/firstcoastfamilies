@@ -595,6 +595,33 @@ function startMin(x){
   let ap=m[3];if(!ap){const n=/(am|pm)/.exec(t.slice(m.index));ap=n?n[1]:(+m[1]>=7&&+m[1]<=11?"am":"pm")}
   return minsOf(m[1],m[2],ap);
 }
+// Every clock time in the text ("11 am & 3 pm" → [660, 900]); range = "10 am–5 pm" style
+function timesOf(x){
+  const t=(x.time||"").toLowerCase().replace(/\bnoon\b/g,"12 pm").replace(/\bmidnight\b/g,"11:59 pm");
+  const ms=[...t.matchAll(/(\d{1,2})(?::(\d\d))?\s*(am|pm|a\.m\.|p\.m\.)?/g)].filter(m=>+m[1]>=1&&+m[1]<=12);
+  const mins=ms.map((m,i)=>{let ap=m[3];if(!ap){const n=ms.slice(i+1).find(q=>q[3]);ap=n?n[3]:(+m[1]>=7&&+m[1]<=11?"am":"pm")}return minsOf(m[1],m[2],ap)});
+  return {mins,range:mins.length>1&&/[–—-]|\bto\b|\buntil\b|\btill\b/.test(t)};
+}
+// When something is over: the end of a range ("10 am–5 pm" → 5 pm), else an hour after the last listed time
+function endMin(x){
+  const s=startMin(x);if(s==null)return null;
+  const {mins,range}=timesOf(x);
+  if(!mins.length)return s+150; // "Dusk"
+  const e=Math.max(...mins)+(range?0:60);
+  return e<=s?s+60:e;
+}
+// Today: the time that still matters (next session of "9:30, 11:30 & 1:30", or the start of something already under way)
+function nextMin(x,nowMin){
+  const s=startMin(x);if(s==null)return null;
+  const {mins,range}=timesOf(x);if(range||mins.length<2)return s;
+  const up=mins.filter(m=>m>=nowMin).sort((a,b)=>a-b);return up.length?up[0]:Math.max(...mins);
+}
+// Label for today: "1:30 pm", or "Until 5 pm" for something already under way
+function timeLabel(x,isToday,nowMin){
+  if(x._m==null)return "";
+  if(isToday&&x._m<nowMin){const e=endMin(x);if(e!=null&&e>nowMin&&timesOf(x).range)return "Until "+fmtMin(e)}
+  return fmtMin(x._m);
+}
 const fmtMin=n=>{let h=Math.floor(n/60),m=n%60,ap=h>=12?"pm":"am";h=h%12||12;return h+(m?":"+pad(m):"")+" "+ap};
 const venueKey=x=>(x.venue||"").split(",")[0].trim().toLowerCase().replace(/^the\s+/,"").replace(/\s*\(.*?\)/,"");
 const isStory=x=>/storytime|story time|lapsit/i.test(x.name+" "+(x.tags||[]).join(" "));
@@ -647,7 +674,7 @@ function renderDay(){
 
   const A=agendaHTML(d),total=A.total;
   $("#dayTitle").textContent=isToday?"Today":d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
-  $("#daySub").textContent=`${isToday?d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" · ":""}${total} ${total===1?"thing":"things"} to do${state.ages.size?` for ${[...state.ages].map(a=>AGE_LABEL[a]).join(", ")}`:""}${nearName()?` near ${nearName()}`:""}`;
+  $("#daySub").textContent=`${isToday?d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" · ":""}${total} ${total===1?"thing":"things"} ${isToday&&A.done?"still ":""}to do${state.ages.size?` for ${[...state.ages].map(a=>AGE_LABEL[a]).join(", ")}`:""}${nearName()?` near ${nearName()}`:""}`;
   const nc=LISTINGS.filter(x=>x.kind!=="place"&&x.start&&isCamp(x)&&x.status!=="cancelled"&&(x.end||x.start)>=DAY&&x.start<=iso(addDays(d,21))).length;
   const campLink=nc?`<a class="camplink" href="camps.html">🏕️ ${nc} ${nc===1?"camp":"camps"} coming up for school breaks <span aria-hidden="true">→</span></a>`:"";
   $("#dayBody").innerHTML=sponsorHTML(sponsorFor("home"),"Today is brought to you by")+A.html+campLink;
@@ -655,15 +682,19 @@ function renderDay(){
 function agendaHTML(d,opt){
   opt=opt||{};const t=today(),isToday=iso(d)===iso(t),now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
   const w=WX[iso(d)],wet=w&&(w.pop>=50||/rain|shower|storm/i.test(w.txt));
-  const evs=dayEvents(d).filter(x=>!isCancelled(x)||saved.has(x.id));
+  const all=dayEvents(d).filter(x=>!isCancelled(x)||saved.has(x.id));
+  all.forEach(x=>{x._m=isToday?nextMin(x,nowMin):startMin(x)});
+  // today: anything already over drops out of the plan (venue cards included) and waits in "Already over" at the bottom
+  const done=isToday?all.filter(x=>{if(x._m==null)return false;const e=endMin(x);return e!=null&&e<=nowMin}):[];
+  const evs=all.filter(x=>!done.includes(x));
   // slots
   const slots={morning:[],afternoon:[],evening:[],anytime:[]};
-  evs.forEach(x=>{const m=startMin(x);x._m=m;const k=m==null?"anytime":m<720?"morning":m<1020?"afternoon":"evening";slots[k].push(x)});
+  evs.forEach(x=>{const m=x._m;const k=m==null?"anytime":m<720?"morning":m<1020?"afternoon":"evening";slots[k].push(x)});
   // one card per venue for the whole day (placed at its first time); storytimes (3+) grouped per slot
   const dayV={},anchor={};
   evs.forEach(x=>{if(isStory(x))return;const v=venueKey(x);if(v.length>3)(dayV[v]=dayV[v]||[]).push(x)});
   Object.values(dayV).forEach(g=>{if(g.length<2)return;g.sort((a,b)=>(a._m??9999)-(b._m??9999));
-    let ai=isToday?g.findIndex(x=>x._m!=null&&x._m>=nowMin):0;if(ai<0)ai=0;const a0=g[ai];anchor[a0.id]=g;
+    const a0=g[0];anchor[a0.id]=g;
     Object.keys(slots).forEach(k=>{slots[k]=slots[k].filter(x=>x===a0||!g.includes(x))})});
   const blocks={};
   Object.entries(slots).forEach(([k,arr])=>{
@@ -679,25 +710,26 @@ function agendaHTML(d,opt){
   const total=evs.length;
 
   const blockHTML=b=>{
-    if(b.type==="one"){const x=b.items[0];return rowHTML(x,x._m!=null?fmtMin(x._m):"Any time",subOf(x,true)+(x.io==="in"&&wet?" · Indoors":""))}
+    if(b.type==="one"){const x=b.items[0];return rowHTML(x,x._m!=null?timeLabel(x,isToday,nowMin):"Any time",subOf(x,true)+(x.io==="in"&&wet?" · Indoors":""))}
     if(b.type==="venue"){const x0=b.items[0],src=thumbSrc(x0);
       return `<div class="vgroup"><div class="vhead">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div><b>${esc(shortVenue(x0))}</b><small>${b.items.length} things on the schedule${x0.mi!=null?" · "+x0.mi.toFixed(0)+" mi":""}</small></div></div>
-        ${(()=>{const r=x=>rowHTML(x,x._m!=null?fmtMin(x._m):"",[ageChips(x),priceText(x)==="See site"?"":priceText(x)].filter(Boolean).join(" · "),true),n=b.items.length,keep=n>3?2:n;
-          return b.items.slice(0,keep).map(r).join("")+(n>keep?`<details class="vmore"><summary>${n-keep} more at ${esc(shortVenue(x0).replace(/\s*\(.*?\)/,""))}: ${esc(b.items.slice(keep).map(x=>x._m!=null?fmtMin(x._m):"").filter(Boolean).join(", "))}</summary>${b.items.slice(keep).map(r).join("")}</details>`:"")})()}</div>`}
+        ${(()=>{const r=x=>rowHTML(x,x._m!=null?timeLabel(x,isToday,nowMin):"",[ageChips(x),priceText(x)==="See site"?"":priceText(x)].filter(Boolean).join(" · "),true),n=b.items.length,keep=n>3?2:n;
+          return b.items.slice(0,keep).map(r).join("")+(n>keep?`<details class="vmore"><summary>${n-keep} more at ${esc(shortVenue(x0).replace(/\s*\(.*?\)/,""))}: ${esc(b.items.slice(keep).map(x=>x._m!=null?timeLabel(x,isToday,nowMin):"").filter(Boolean).join(", "))}</summary>${b.items.slice(keep).map(r).join("")}</details>`:"")})()}</div>`}
     const shown=b.items.slice(0,4),more=b.items.length-shown.length;
     return `<div class="vgroup story"><div class="vhead"><span class="vico" aria-hidden="true">📚</span><div><b>Storytimes · ${b.items.length} libraries</b><small>Free · nearest first</small></div></div>
-      ${shown.map(x=>rowHTML(x,x._m!=null?fmtMin(x._m):"",[shortVenue(x).replace(/ (branch|regional)? ?library$/i,""),ageChips(x),x.mi!=null?x.mi.toFixed(0)+" mi":""].filter(Boolean).join(" · "))).join("")}
-      ${more>0?`<details class="vmore"><summary>${more} more ${more===1?"library":"libraries"}</summary>${b.items.slice(4).map(x=>rowHTML(x,x._m!=null?fmtMin(x._m):"",[shortVenue(x),ageChips(x),x.mi!=null?x.mi.toFixed(0)+" mi":""].filter(Boolean).join(" · "))).join("")}</details>`:""}</div>`;
+      ${shown.map(x=>rowHTML(x,x._m!=null?timeLabel(x,isToday,nowMin):"",[shortVenue(x).replace(/ (branch|regional)? ?library$/i,""),ageChips(x),x.mi!=null?x.mi.toFixed(0)+" mi":""].filter(Boolean).join(" · "))).join("")}
+      ${more>0?`<details class="vmore"><summary>${more} more ${more===1?"library":"libraries"}</summary>${b.items.slice(4).map(x=>rowHTML(x,x._m!=null?timeLabel(x,isToday,nowMin):"",[shortVenue(x),ageChips(x),x.mi!=null?x.mi.toFixed(0)+" mi":""].filter(Boolean).join(" · "))).join("")}</details>`:""}</div>`;
   };
   const LBL={morning:["Morning","🌅"],afternoon:["Afternoon","☀️"],evening:["Evening","🌙"],anytime:["Any time","🕒"]};
   const past=k=>isToday&&((k==="morning"&&nowMin>=720)||(k==="afternoon"&&nowMin>=1020));
   let html="";
   ["morning","afternoon","evening","anytime"].forEach(k=>{const bl=blocks[k];if(!bl.length)return;
     const CAP=7,inner=bl.slice(0,CAP).map(blockHTML).join("")+(bl.length>CAP?`<details class="vmore slotmore"><summary>Show ${bl.slice(CAP).reduce((n,b)=>n+b.items.length,0)} more ${LBL[k][0].toLowerCase()} picks</summary><div class="slotbody">${bl.slice(CAP).map(blockHTML).join("")}</div></details>`:"");
-    html+=past(k)?`<details class="slot past"><summary><span>${LBL[k][1]}</span> Earlier today · ${bl.reduce((n,b)=>n+b.items.length,0)}</summary><div class="slotbody">${inner}</div></details>`
-                 :`<section class="slot"><h3><span aria-hidden="true">${LBL[k][1]}</span> ${LBL[k][0]} <small>${bl.reduce((n,b)=>n+b.items.length,0)}</small></h3><div class="slotbody">${inner}</div></section>`;
+    html+=`<section class="slot"><h3><span aria-hidden="true">${past(k)?"⏳":LBL[k][1]}</span> ${past(k)?"Still going":LBL[k][0]} <small>${bl.reduce((n,b)=>n+b.items.length,0)}</small></h3><div class="slotbody">${inner}</div></section>`;
   });
-  if(!total){
+  if(done.length){done.sort((a,b)=>a._m-b._m);
+    html+=`<details class="slot past"><summary><span aria-hidden="true">✓</span> Already over today · ${done.length}</summary><div class="slotbody">${done.map(x=>rowHTML(x,fmtMin(startMin(x)),subOf(x,true))).join("")}</div></details>`}
+  if(!all.length){
     const nexts=[];for(let i=1;i<60&&nexts.length<4;i++){const dd=addDays(d,i);if(dayEvents(dd).some(x=>!isCancelled(x)))nexts.push(dd)}
     html=`<div class="empty"><h3>Nothing ${state.q?`matching “${esc(state.q)}”`:"scheduled"}${state.ages.size||activePills().length?" with these filters":""} on this day</h3>${nexts.length?`<p>Try ${nexts.map(dd=>`<button type="button" class="linkbtn" data-dayk="${iso(dd)}">${dd.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}</button>`).join(", ")}.</p>`:""}${opt.noPlaces?"":"<p>Places below are open and good any day.</p>"}</div>`;
   }
@@ -707,7 +739,7 @@ function agendaHTML(d,opt){
   if(ps.length)html+=`<section class="slot"><h3><span aria-hidden="true">📍</span> Good places to go ${isToday?"today":"that day"} <small>${ps.length}</small></h3>
     <div class="prow">${ps.slice(0,12).map(x=>{const src=thumbSrc(x);return `<button type="button" class="pmini" data-sheet="${esc(x.id)}"><span class="pmi" aria-hidden="true">${PMI[placeType(x)]||"📍"}${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span><b>${esc(x.name)}</b><small>${esc([AREAS[areaOf(x)].n,priceText(x)==="See site"?"":priceText(x),x.io==="in"?"Indoors":""].filter(Boolean).join(" · "))}</small></button>`}).join("")}</div>
     ${ps.length>12?`<button type="button" class="linkbtn" data-goview="places">See all ${ps.length} places</button>`:""}</section>`;
-  return {html,total};
+  return {html,total,done:done.length};
 }
 $("#dayStrip").addEventListener("click",e=>{const b=e.target.closest("[data-dayk]");if(!b)return;DAY=b.dataset.dayk;renderDay();toViewTop()});
 document.addEventListener("click",e=>{const b=e.target.closest("#dayBody [data-dayk], #cal [data-dayk]");if(!b)return;const k=b.dataset.dayk;
