@@ -84,6 +84,9 @@ The site keeps itself current:
 
 `cancellations`: `[{"id": "...", "note": "Canceled for weather"}]`
 
+### Seasonal markets and festivals
+From November through December, each run also looks for family-friendly holiday and Christmas markets (good sources: visitstaugustine.com's Christmas markets article, oldcity.com, floridashistoriccoast.com, fun4firstcoastkids.com holiday shopping and holiday events pages, kidsoutandabout Jacksonville's holiday list). Multi-week markets are one item spanning the season, with `days` for markets open only some days of the week. Tag them `Holiday` and `Market`, plus `Santa` when Santa visits.
+
 ### Camps (for the camp guide at /camps.html)
 Each research run also adds **day camps open to the public** for school breaks: winter break (late Dec–early Jan), spring break (March) and summer (June–early August). Look for spring break and summer camps on every run from January 1; before January, winter break camps only. Good sources: city and county parks and recreation, YMCA of Florida's First Coast, Jacksonville Zoo, MOSH, Alligator Farm, GTM Reserve, Cummer, MOCA, St. Augustine Lighthouse, Tree Hill, Jacksonville Arboretum, libraries, art studios, theater companies, sports clubs.
 
