@@ -830,105 +830,6 @@
    "source": "sweep"
   },
   {
-   "id": "mosh-planetarium-shows-2026-12",
-   "kind": "event",
-   "name": "MOSH Planetarium Shows",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "Museum of Science & History (MOSH), 1025 Museum Circle, Jacksonville, FL 32207",
-   "price": 5.95,
-   "priceDetail": "$5.95 per program on top of admission (kids 3–12 $16.95)",
-   "ages": [
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "in",
-   "start": "2026-12-01",
-   "end": "2027-01-31",
-   "days": [
-    0,
-    1,
-    3,
-    4,
-    5,
-    6
-   ],
-   "time": "Shows hourly about 12–4 pm (Sun from 1 pm)",
-   "desc": "The Bryan-Gooding Planetarium runs short shows like Skies Over Jacksonville, Earth, Moon & Sun and a laser show, with Zula Patrol for younger kids on Saturdays at 11 am. Buy show tickets at the front desk; MOSH is closed Tuesdays, Dec 24–25 and Jan 1.",
-   "tags": [
-    "Museum",
-    "Show"
-   ],
-   "url": "https://themosh.org/visit/reopening",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
-   "id": "mosh-animal-touch-tank-encounters-2026-12",
-   "kind": "event",
-   "name": "MOSH Animal Encounters & Touch Tank",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "Museum of Science & History (MOSH), 1025 Museum Circle, Jacksonville, FL 32207",
-   "price": 5.95,
-   "priceDetail": "$5.95 per program on top of admission",
-   "ages": [
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "in",
-   "start": "2026-12-01",
-   "end": "2027-01-31",
-   "days": [
-    0,
-    1,
-    3,
-    4,
-    5,
-    6
-   ],
-   "time": "Animal Encounter 1:35 pm; touch tank 11 am & 2:35 pm",
-   "desc": "Meet one of the museum's live animals up close, then visit the intertidal touch tank to handle invertebrates (touch tank not offered Wednesdays, afternoon only on Sundays). Closed Tuesdays and on Dec 24–25 and Jan 1.",
-   "tags": [
-    "Museum",
-    "Animals"
-   ],
-   "url": "https://themosh.org/visit/reopening",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
-   "id": "mosh-science-live-saturdays-2026-12",
-   "kind": "event",
-   "name": "Science Live! Saturdays at MOSH",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "Museum of Science & History (MOSH), 1025 Museum Circle, Jacksonville, FL 32207",
-   "priceNote": "See site",
-   "ages": [
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "in",
-   "start": "2026-12-05",
-   "end": "2027-01-30",
-   "days": [
-    6
-   ],
-   "time": "12:30 pm & 2:30 pm",
-   "desc": "Saturday science demonstrations add a bit of live-experiment excitement to a museum visit. MOSH stays open until 6 pm on Saturdays.",
-   "tags": [
-    "Museum",
-    "Show"
-   ],
-   "url": "https://themosh.org/visit/reopening",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
    "id": "gator-farm-realm-of-the-alligator-2026-12",
    "kind": "event",
    "name": "Realm of the Alligator Show at the Alligator Farm",
@@ -1752,32 +1653,6 @@
    ],
    "url": "https://ameliamuseum.org/our-tours/",
    "auto": true,
-   "source": "sweep"
-  },
-  {
-   "id": "place-mosh",
-   "kind": "place",
-   "name": "Museum of Science & History (MOSH)",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "1025 Museum Circle, Jacksonville, FL 32207",
-   "price": 16.95,
-   "priceDetail": "Kids 3–12 $16.95; under 3 free; daily programs $5.95 each",
-   "ages": [
-    "tot",
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "in",
-   "hours": "Mon, Wed–Fri 10 am–5 pm; Sat 10 am–6 pm; Sun noon–5 pm; closed Tue, Dec 24–25, Jan 1, Easter, Thanksgiving",
-   "desc": "A hands-on science and history museum on the Southbank Riverwalk with a planetarium, live animals and a touch tank. Plan a visit around the planetarium shows and animal encounters.",
-   "tags": [
-    "Museum",
-    "Animals"
-   ],
-   "url": "https://themosh.org/visit/reopening",
-   "auto": false,
    "source": "sweep"
   },
   {

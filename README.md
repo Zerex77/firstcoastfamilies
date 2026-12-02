@@ -84,11 +84,15 @@ The site keeps itself current:
 
 `cancellations`: `[{"id": "...", "note": "Canceled for weather"}]`
 
+### Closed venues: never add these
+- **MOSH (Museum of Science & History)**, 1025 Museum Circle: closed Sept 1, 2025, building demolished; the new Northbank museum isn't due until about 2028. Skip MOSH events unless it's a pop-up at another venue with its own date and address.
+- Before adding any venue's regular programs (shows, feedings, storytimes), check that the venue is open now, not just that an old program page still exists.
+
 ### Seasonal markets and festivals
 From November through December, each run also looks for family-friendly holiday and Christmas markets (good sources: visitstaugustine.com's Christmas markets article, oldcity.com, floridashistoriccoast.com, fun4firstcoastkids.com holiday shopping and holiday events pages, kidsoutandabout Jacksonville's holiday list). Multi-week markets are one item spanning the season, with `days` for markets open only some days of the week. Tag them `Holiday` and `Market`, plus `Santa` when Santa visits.
 
 ### Camps (for the camp guide at /camps.html)
-Each research run also adds **day camps open to the public** for school breaks: winter break (late Dec–early Jan), spring break (March) and summer (June–early August). Look for spring break and summer camps on every run from January 1; before January, winter break camps only. Good sources: city and county parks and recreation, YMCA of Florida's First Coast, Jacksonville Zoo, MOSH, Alligator Farm, GTM Reserve, Cummer, MOCA, St. Augustine Lighthouse, Tree Hill, Jacksonville Arboretum, libraries, art studios, theater companies, sports clubs.
+Each research run also adds **day camps open to the public** for school breaks: winter break (late Dec–early Jan), spring break (March) and summer (June–early August). Look for spring break and summer camps on every run from January 1; before January, winter break camps only. Good sources: city and county parks and recreation, YMCA of Florida's First Coast, Jacksonville Zoo, Alligator Farm, GTM Reserve, Cummer, MOCA, St. Augustine Lighthouse, Tree Hill, Jacksonville Arboretum, libraries, art studios, theater companies, sports clubs.
 
 - One item per camp session: `"kind": "event"`, `tags` include `"Camp"` (plus a topic tag), `start`/`end` for the session, `time` ("9 am–3 pm"), `price` per child as a number with the unit in `priceNote` ("per week"), before/after care or member pricing in `priceDetail`, `ages` plus `ageNote` (grades or exact ages), `url` to the registration page, full street address in `venue`. Ids like `camp-mosh-summer-science-2027`.
 - A program that repeats many weeks can be one item spanning the season, with the weeks listed in `desc`.
