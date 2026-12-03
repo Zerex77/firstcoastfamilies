@@ -30,6 +30,12 @@ alter table public.autopilot_log enable row level security;
 drop policy if exists "admin log" on public.autopilot_log;
 create policy "admin log" on public.autopilot_log for select to authenticated using (public.is_admin());
 
+-- Name used to spot duplicate places: lower case, letters and digits only, "the" and "and" dropped.
+create or replace function public.fcf_norm_name(t text) returns text
+language sql immutable as $$
+  select regexp_replace(regexp_replace(lower(coalesce(t, '')), '\m(the|and)\M', '', 'g'), '[^a-z0-9]', '', 'g')
+$$;
+
 create or replace function public.fcf_autopilot()
 returns json
 language plpgsql security definer set search_path = public, extensions as $$
@@ -59,6 +65,25 @@ begin
     v_start := nullif(it->>'start', '')::date;
     v_end   := coalesce(nullif(it->>'end', '')::date, v_start);
     continue when v_end is not null and v_end < today;
+
+    -- A new place whose name matches a place already on the site (same name, or one name starts with the other,
+    -- e.g. "St. Augustine Alligator Farm" / "St. Augustine Alligator Farm Zoological Park") is a duplicate: skip it.
+    if it->>'kind' = 'place' and not exists (select 1 from listings where id = lid) then
+      select l.id, l.name into r from listings l
+       where l.kind = 'place'
+         and (fcf_norm_name(l.name) = fcf_norm_name(it->>'name')
+              or (least(length(fcf_norm_name(l.name)), length(fcf_norm_name(it->>'name'))) >= 10
+                  and (fcf_norm_name(it->>'name') like fcf_norm_name(l.name) || '%'
+                       or fcf_norm_name(l.name) like fcf_norm_name(it->>'name') || '%')))
+       limit 1;
+      if found then
+        if not exists (select 1 from autopilot_log where action = 'skipped' and listing_id = lid) then
+          insert into autopilot_log(action, listing_id, name, detail) values ('skipped', lid, it->>'name', 'Already on the site as ' || r.name);
+        end if;
+        continue;
+      end if;
+    end if;
+
     v_days := case when jsonb_typeof(it->'days') = 'array'
                    then (select array_agg(d::smallint) from jsonb_array_elements_text(it->'days') d where d ~ '^[0-6]$') end;
     v_url := case when it->>'url' ~* '^https?://' then it->>'url' end;

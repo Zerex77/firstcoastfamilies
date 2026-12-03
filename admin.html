@@ -326,7 +326,7 @@ function renderTodo(){
 }
 
 /* ---------- autopilot ---------- */
-const AP_LABEL={run:"Ran",added:"Added",updated:"Updated",queued:"Sent to review",cancelled:"Marked canceled",pinned:"Pinned on map",removed:"Cleared",error:"Problem",photo:"Found a photo"};
+const AP_LABEL={run:"Ran",added:"Added",updated:"Updated",queued:"Sent to review",cancelled:"Marked canceled",pinned:"Pinned on map",removed:"Cleared",error:"Problem",photo:"Found a photo",skipped:"Skipped duplicate"};
 async function loadAutopilot(){
   const {data,error}=await sb.from("autopilot_log").select("*").order("at",{ascending:false}).limit(40);
   if(error){$("#apLog").innerHTML=`<p class="note">Autopilot isn't set up yet. Run <code>supabase/autopilot.sql</code> in the Supabase SQL editor.</p>`;return}

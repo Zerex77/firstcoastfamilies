@@ -84,6 +84,9 @@ The site keeps itself current:
 
 `cancellations`: `[{"id": "...", "note": "Canceled for weather"}]`
 
+### Places already on the site: don't add them again
+Many places were loaded before the sweep existed (`supabase/seed.sql`, ids without the `place-` prefix, e.g. `jax-zoo`, `alligator-farm`, `castillo`, `hanna-park`). Before adding a place, check its name against `seed.sql` and the other `supabase/*.sql` files as well as `data/sweep.json`. Autopilot also skips a new place whose name matches an existing place (same name, or one name starts with the other) and logs it as "Skipped duplicate".
+
 ### Closed venues: never add these
 - **MOSH (Museum of Science & History)**, 1025 Museum Circle: closed Sept 1, 2025, building demolished; the new Northbank museum isn't due until about 2028. Skip MOSH events unless it's a pop-up at another venue with its own date and address.
 - Before adding any venue's regular programs (shows, feedings, storytimes), check that the venue is open now, not just that an old program page still exists.
