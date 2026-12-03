@@ -141,7 +141,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
 
     <div class="pane" data-pane="review">
     <section class="sticker box" aria-labelledby="qh">
-      <div class="sectionhead"><h2 id="qh">Review queue</h2><button class="btn small" type="button" id="importBtn">Import new finds</button></div>
+      <div class="sectionhead"><h2 id="qh">Review queue</h2><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" type="button" id="approveAllBtn" hidden>Approve all</button><button class="btn small" type="button" id="importBtn">Import new finds</button></span></div>
       <p class="note" id="importMsg">New finds from the twice-a-month sweep land in the site's sweep file. Import pulls in anything you haven't seen.</p>
       <div class="qlist" id="qlist"><p class="note">Loading…</p></div>
     </section>
@@ -424,7 +424,7 @@ async function loadPending(){
 }
 function whenText(x){if(x.kind==="lights")return [x.starts,x.ends].filter(Boolean).join(" → ")+(x.hours?" · "+x.hours:"");if(x.kind==="lights-remove")return x.what==="remove"?"Owner asks to remove this display":"Owner asks to fix the details";if(x.kind==="truck")return (x.date||"")+(x.time?" · "+x.time:"");if(!x.start)return x.hours||"";let t=x.start+(x.end&&x.end!==x.start?" → "+x.end:"");if(x.time)t+=" · "+x.time;return t}
 function renderPending(){
-  $("#stPending").textContent=PENDING.length;if(typeof renderTodo==="function"&&LIVE)setTimeout(renderTodo,0);
+  $("#stPending").textContent=PENDING.length;if(typeof renderTodo==="function"&&LIVE)setTimeout(renderTodo,0);renderBulk();
   if(!PENDING.length){$("#qlist").innerHTML=`<p class="note">Nothing waiting. Tap Import new finds after the sweep runs on the 1st and 15th.</p>`;return}
   $("#qlist").innerHTML=PENDING.map(s=>{const x=s.item||{},url=safeUrl(x.url);const d0=x.kind==="truck"?x.date:x.start;const past=d0&&(x.kind==="truck"?x.date:(x.end||x.start))<todayIso();
     return `<div class="qitem"><div>
@@ -445,19 +445,46 @@ $("#qlist").addEventListener("click",async e=>{
   const b=e.target.closest("[data-approve],[data-reject]");if(!b)return;
   const id=b.dataset.approve||b.dataset.reject, approve=!!b.dataset.approve, s=PENDING.find(p=>p.id===id);if(!s)return;
   b.closest(".qact").querySelectorAll("button").forEach(x=>x.disabled=true);
+  const err=await decide(s,approve);
+  if(err){alertRow(b,err);return}
+  PENDING=PENDING.filter(p=>p.id!==id);renderPending();if(approve)loadLive();
+});
+/* Approve all: publishes every ordinary new find in one go. Closures, lights removal requests and
+   finds whose date has already passed are left in the queue to decide one by one. */
+function bulkOk(s){const x=s.item||{};if(x.closure||x.kind==="lights-remove")return false;
+  const last=x.kind==="truck"?x.date:(x.end||x.start);return !(last&&last<todayIso())}
+function renderBulk(){const n=PENDING.filter(bulkOk).length,b=$("#approveAllBtn");if(!b)return;
+  b.hidden=!n;b.textContent=`Approve all (${n})`}
+$("#approveAllBtn").addEventListener("click",async()=>{
+  const list=PENDING.filter(bulkOk);if(!list.length)return;
+  const left=PENDING.length-list.length;
+  if(!confirm(`Publish all ${list.length} ${list.length===1?"find":"finds"} now?`+(left?`\n\n${left} closure, removal or past-date ${left===1?"item stays":"items stay"} in the queue for you to decide.`:"")))return;
+  const btn=$("#approveAllBtn"),imp=$("#importBtn"),msg=$("#importMsg");btn.disabled=imp.disabled=true;
+  let ok=0;const fails=[];
+  for(const s of list){
+    msg.className="note";msg.textContent=`Publishing ${ok+fails.length+1} of ${list.length}…`;
+    const err=await decide(s,true);
+    if(err)fails.push(`${(s.item&&s.item.name)||"Untitled"}: ${err}`);
+    else{ok++;PENDING=PENDING.filter(p=>p.id!==s.id)}
+  }
+  btn.disabled=imp.disabled=false;renderPending();loadLive();
+  msg.className=fails.length?"err":"ok";
+  msg.textContent=`Published ${ok} of ${list.length}.`+(fails.length?` ${fails.length} couldn't be published and are still in the queue: `+fails.slice(0,5).join("; ")+(fails.length>5?"; …":""):"");
+});
+async function decide(s,approve){
   if(approve&&s.item&&s.item.closure&&s.item.listingId){
     const {error}=await sb.from("listings").delete().eq("id",s.item.listingId);
-    if(error){alertRow(b,"Couldn't unpublish: "+error.message);return}
+    if(error)return "Couldn't unpublish: "+error.message;
   }else if(approve&&s.item&&s.item.kind==="lights"){
     const x=s.item;const g=await geocode(x.address);
     const kinds=["house","street","walk","ticketed"];
     const {error}=await sb.from("light_displays").insert({name:x.name,kind:kinds.includes(x.lightKind)?x.lightKind:"house",address:x.address||null,area:x.area||null,
       lat:g?g[0]:x.lat??null,lng:g?g[1]:x.lng??null,starts:x.starts||null,ends:x.ends||null,hours:x.hours||null,radio:x.radio||null,
       description:x.desc||null,url:/^https?:\/\//i.test(x.url||"")?x.url:null,source:"community"});
-    if(error){alertRow(b,"Couldn't publish: "+error.message+(/light_displays/.test(error.message)?" (run supabase/lights.sql first)":""));return}
+    if(error)return "Couldn't publish: "+error.message+(/light_displays/.test(error.message)?" (run supabase/lights.sql first)":"");
     loadLights();
   }else if(approve&&s.item&&s.item.kind==="lights-remove"){
-    if(s.item.what==="remove"){const {error}=await sb.from("light_displays").delete().eq("id",s.item.displayId);if(error){alertRow(b,"Couldn't remove: "+error.message);return}loadLights()}
+    if(s.item.what==="remove"){const {error}=await sb.from("light_displays").delete().eq("id",s.item.displayId);if(error)return "Couldn't remove: "+error.message;loadLights()}
   }else if(approve&&s.item&&s.item.kind==="truck"){
     const x=s.item;let lat=x.lat,lng=x.lng;
     try{
@@ -466,17 +493,17 @@ $("#qlist").addEventListener("click",async e=>{
       if(g[0]&&Math.abs(+g[0].lat-30.2)<1.2&&Math.abs(+g[0].lon+81.5)<1.2){lat=+g[0].lat;lng=+g[0].lon}
     }catch(err){}
     const {error}=await sb.from("truck_stops").insert({truck:x.truck,cuisine:x.cuisine||null,date:x.date,time_text:x.time||null,venue:x.venue||null,address:x.address||null,area:x.area||null,lat,lng,url:/^https?:\/\//i.test(x.url||"")?x.url:null,description:x.desc||null});
-    if(error){alertRow(b,"Couldn't publish: "+error.message+(/truck_stops/.test(error.message)?" (run supabase/trucks.sql first)":""));return}
+    if(error)return "Couldn't publish: "+error.message+(/truck_stops/.test(error.message)?" (run supabase/trucks.sql first)":"");
   }else if(approve){
     const x={...(s.item||{})}, lid=s.sweep_key||x.id||slug(x.name);
     if(x.venue&&!/to confirm/i.test(x.venue)){const g=await geocode(x.venue);if(g){x.lat=g[0];x.lng=g[1]}}
     const {error}=await sb.from("listings").upsert(FCF.toRow({...x,source:s.source},lid));
-    if(error){alertRow(b,"Couldn't publish: "+error.message);return}
+    if(error)return "Couldn't publish: "+error.message;
   }
-  const {error}=await sb.from("submissions").update({status:approve?"approved":"rejected"}).eq("id",id);
-  if(error){alertRow(b,"Couldn't update: "+error.message);return}
-  PENDING=PENDING.filter(p=>p.id!==id);renderPending();if(approve)loadLive();
-});
+  const {error}=await sb.from("submissions").update({status:approve?"approved":"rejected"}).eq("id",s.id);
+  if(error)return "Couldn't update: "+error.message;
+  return "";
+}
 function censusJsonp(addr){
   // U.S. Census address lookup through a script tag (it doesn't allow normal cross-site requests)
   return new Promise(res=>{const cb="fcfgeo"+Math.random().toString(36).slice(2),sc=document.createElement("script");
