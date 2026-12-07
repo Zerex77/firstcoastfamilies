@@ -1,67 +1,6 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-07",
  "items": [
-  {
-   "id": "breakfast-with-santa-new-mount-zion-2026",
-   "kind": "event",
-   "name": "Breakfast with Santa at New Mount Zion",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "New Mount Zion Church at Lonestar, 1238 Ballard Ridge Rd, Jacksonville, FL 32211",
-   "lat": 30.33,
-   "lng": -81.66,
-   "price": 15,
-   "priceNote": null,
-   "priceDetail": "$15",
-   "ages": [
-    "tot",
-    "little",
-    "big"
-   ],
-   "io": "in",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "8:00–10:30 am",
-   "desc": "A holiday breakfast with a visit from Santa. Bring a camera for photos.",
-   "tags": [
-    "Holiday",
-    "Santa"
-   ],
-   "url": "https://givebutter.com/breakfast_with_santa",
-   "source": "sweep",
-   "changeNote": "Ends 10:30 am",
-   "auto": false
-  },
-  {
-   "id": "ritz-amelia-breakfast-santa-2026-12-05",
-   "kind": "event",
-   "name": "Holiday Breakfast with Santa at the Ritz-Carlton",
-   "county": "Nassau",
-   "area": "amelia",
-   "venue": "The Ritz-Carlton Amelia Island, 4750 Amelia Island Pkwy, Amelia Island, FL 32034",
-   "lat": 30.67,
-   "lng": -81.46,
-   "price": 79,
-   "priceNote": null,
-   "priceDetail": "$89 ages 10+, $79 ages 4–9, 3 and under free",
-   "ages": [
-    "tot",
-    "little",
-    "big"
-   ],
-   "io": "in",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "8:30–10:30 am",
-   "desc": "A dressed-up holiday breakfast buffet with Santa at the Ritz-Carlton. Reserve ahead.",
-   "tags": [
-    "Holiday",
-    "Santa"
-   ],
-   "url": "https://www.ritzcarlton.com/en/hotels/jaxam-the-ritz-carlton-amelia-island/experiences/holidays",
-   "source": "sweep",
-   "auto": true
-  },
   {
    "id": "ritz-amelia-breakfast-santa-2026-12-19",
    "kind": "event",
@@ -89,67 +28,6 @@
     "Santa"
    ],
    "url": "https://www.ritzcarlton.com/en/hotels/jaxam-the-ritz-carlton-amelia-island/experiences/holidays",
-   "source": "sweep",
-   "auto": true
-  },
-  {
-   "id": "camdens-corner-sunday-with-santa-2026",
-   "kind": "event",
-   "name": "Sunday with Santa at Camden's Corner",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "Camden's Corner, 3901 Monument Rd, Jacksonville, FL 32225",
-   "lat": 30.34,
-   "lng": -81.59,
-   "price": null,
-   "priceNote": "Check host",
-   "priceDetail": null,
-   "ages": [
-    "tot",
-    "little",
-    "big"
-   ],
-   "io": "in",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "time": "10:00 am–1:00 pm",
-   "desc": "Santa stops by Camden's Corner's new location for visits and photos.",
-   "tags": [
-    "Holiday",
-    "Santa"
-   ],
-   "url": "https://www.facebook.com/events/1178180134867880",
-   "source": "sweep",
-   "auto": false
-  },
-  {
-   "id": "jax-zoo-wildlife-conservation-day-2026",
-   "kind": "event",
-   "name": "Wildlife Conservation Day at the Jacksonville Zoo",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "Jacksonville Zoo and Gardens, 370 Zoo Pkwy, Jacksonville, FL 32218",
-   "lat": 30.33,
-   "lng": -81.66,
-   "price": null,
-   "priceNote": "With zoo admission",
-   "priceDetail": null,
-   "ages": [
-    "tot",
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "time": "10:00 am–2:00 pm",
-   "desc": "Hands-on stations and keeper talks about protecting wildlife, included with a regular zoo visit.",
-   "tags": [
-    "Animals",
-    "Learning"
-   ],
-   "url": "https://www.jacksonvillezoo.org/events/event/6521165",
    "source": "sweep",
    "auto": true
   },
@@ -1158,30 +1036,6 @@
    ],
    "url": "https://gtmnerr.org/calendars/month/2026-12/",
    "image": "https://gtmnerr.org/wp-content/uploads/2024/04/Family-Seining-CA.png",
-   "auto": true,
-   "source": "sweep"
-  },
-  {
-   "id": "gtm-guided-exploration-hike-2026-12",
-   "kind": "event",
-   "name": "Guided Exploration Hike at GTM Research Reserve",
-   "county": "St. Johns",
-   "area": "pv",
-   "venue": "GTM Research Reserve Trailhead Pavilion, 505 Guana River Rd, Ponte Vedra Beach, FL 32082",
-   "priceNote": "See site",
-   "ages": [
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "9:00–11:00 am",
-   "desc": "A docent-led walk on the Guana Peninsula covering wildlife, cultural history and the estuary. Meet at the trailhead pavilion west of the Guana Dam and wear closed-toe shoes.",
-   "tags": [
-    "Nature"
-   ],
-   "url": "https://gtmnerr.org/calendars/month/2026-12/",
    "auto": true,
    "source": "sweep"
   },
@@ -3124,31 +2978,6 @@
    "source": "sweep"
   },
   {
-   "id": "jpl-beaches-play-dough-2026-12-04",
-   "kind": "event",
-   "name": "Play Dough Play Time – Beaches Branch",
-   "county": "Duval",
-   "area": "beaches",
-   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little"
-   ],
-   "io": "in",
-   "start": "2026-12-04",
-   "end": "2026-12-04",
-   "time": "10:30–11:30 am",
-   "desc": "Squishy, hands-on play dough time for ages 1–5 with a caregiver.",
-   "tags": [
-    "Toddlers",
-    "Free"
-   ],
-   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
    "id": "jpl-beaches-video-game-night-2026-12-08",
    "kind": "event",
    "name": "Video Game Night – Beaches Branch",
@@ -3274,34 +3103,6 @@
    "source": "sweep"
   },
   {
-   "id": "st-augustine-christmas-parade-2026",
-   "kind": "event",
-   "name": "St. Augustine Christmas Parade",
-   "county": "St. Johns",
-   "area": "sa",
-   "venue": "Starts at Mission Nombre de Dios, 27 Ocean Ave, St. Augustine, FL 32084; ends near 10 W Castillo Dr",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "9:00–10:30 am",
-   "desc": "The 68th annual morning parade of floats, bands and costumed marchers rolls south through downtown; afterward Santa poses for photos with kids at Plaza de la Constitución. Roads close from 8:15 am, so arrive early.",
-   "tags": [
-    "Holiday",
-    "Free",
-    "Show"
-   ],
-   "url": "https://www.visitstaugustine.com/event/christmas-parade",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
    "id": "orange-park-hometown-holiday-in-the-park-2026",
    "kind": "event",
    "name": "Hometown Holiday in the Park",
@@ -3352,34 +3153,6 @@
     "Show"
    ],
    "url": "https://www.townoforangepark.com/events/2026/christmas-in-motion",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
-   "id": "fernandina-lighted-christmas-parade-2026",
-   "kind": "event",
-   "name": "Fernandina Beach Lighted Christmas Parade",
-   "county": "Nassau",
-   "area": "amelia",
-   "venue": "Starts at Central Park, Fernandina Beach, FL 32034 (S. 3rd St. between Centre and Ash)",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "4:00–6:00 pm",
-   "desc": "Lighted floats, bands and dancers parade from Central Park through downtown Fernandina. Listings give different start times (one says 6 pm), so check before you go.",
-   "tags": [
-    "Holiday",
-    "Free",
-    "Show"
-   ],
-   "url": "https://www.ameliaisland.com/activity/lighted-christmas-parade/",
    "auto": false,
    "source": "sweep"
   },
@@ -3490,32 +3263,6 @@
    "source": "sweep"
   },
   {
-   "id": "north-florida-school-holiday-on-the-farm-2026",
-   "kind": "event",
-   "name": "Holiday on the Farm",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "North Florida School of Special Education, 223 Mill Creek Rd, Jacksonville, FL 32211",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big"
-   ],
-   "io": "out",
-   "start": "2026-12-04",
-   "end": "2026-12-05",
-   "time": "Fri 4:00–7:00 pm; Sat 10:00 am–1:00 pm",
-   "desc": "Visit therapy horses, see Santa, hear student carolers and shop student-run businesses at the school's equestrian center. Saturday adds a pancake breakfast you can buy when you arrive.",
-   "tags": [
-    "Holiday",
-    "Animals"
-   ],
-   "url": "https://northfloridaschool.org/holidayonthefarm/",
-   "auto": true,
-   "source": "sweep"
-  },
-  {
    "id": "congaree-and-penn-santa-brunch-2026",
    "kind": "event",
    "name": "Santa Brunch at Congaree and Penn",
@@ -3544,113 +3291,6 @@
    "source": "sweep"
   },
   {
-   "id": "mandarin-community-tree-lighting-2026",
-   "kind": "event",
-   "name": "Mandarin Community Christmas Tree Lighting",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "Mandarin Community Club, 12447 Mandarin Rd, Jacksonville, FL 32223",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-04",
-   "end": "2026-12-04",
-   "time": "5:00–8:00 pm",
-   "desc": "Mandarin's tree lighting has live music, Santa visits and food trucks at the historic community club.",
-   "tags": [
-    "Holiday",
-    "Free"
-   ],
-   "url": "https://www.visitjacksonville.com/events/mandarin-community-christmas-tree-lighting",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
-   "id": "springfield-tree-lighting-lantern-parade-2026",
-   "kind": "event",
-   "name": "Historic Springfield Tree Lighting & Lantern Parade",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "Sesquicentennial Park, 1527 N Main St, Jacksonville, FL 32206",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "4:00–8:00 pm",
-   "desc": "Families walk with lanterns through Springfield, then watch the tree lighting and a visit from the North Pole. There is also live music, food trucks, an artists' market and kids' activities.",
-   "tags": [
-    "Holiday",
-    "Free"
-   ],
-   "url": "https://fun4firstcoastkids.com/calendar/eventdetail/463541/-/historic-springfield-tree-lighting-ceremony-and-lantern-parade",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
-   "id": "beaches-town-center-tree-lighting-2026",
-   "kind": "event",
-   "name": "Beaches Town Center Holiday Celebration & Tree Lighting",
-   "county": "Duval",
-   "area": "beaches",
-   "venue": "Beaches Town Center, 117 Atlantic Blvd, Neptune Beach, FL 32266",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "3:00–7:00 pm",
-   "desc": "At the beach end of Atlantic Blvd there are hayrides, make-and-take crafts and local performers, then the mayors light the tree and kids can meet Santa.",
-   "tags": [
-    "Holiday",
-    "Free"
-   ],
-   "url": "https://fun4firstcoastkids.com/calendar/eventdetail/462626/-/beaches-town-center-holiday-celebration-and-tree-lighting",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
-   "id": "neptune-beach-christmas-in-the-park-2026",
-   "kind": "event",
-   "name": "Neptune Beach Christmas in the Park",
-   "county": "Duval",
-   "area": "beaches",
-   "venue": "510 Florida Blvd, Neptune Beach, FL 32266",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big"
-   ],
-   "io": "out",
-   "start": "2026-12-04",
-   "end": "2026-12-04",
-   "time": "6:00–8:00 pm",
-   "desc": "A free evening holiday gathering in the park by Neptune Beach City Hall. Only a third-party listing confirms it, so check the city's channels before you go.",
-   "tags": [
-    "Holiday",
-    "Free"
-   ],
-   "url": "https://fun4firstcoastkids.com/Whats-Happening/Holiday-Lights-and-Displays/",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
    "id": "fernandina-christmas-in-the-park-2026",
    "kind": "event",
    "name": "Christmas in the Park (Fernandina)",
@@ -3674,89 +3314,6 @@
    ],
    "url": "https://fun4firstcoastkids.com/calendar/eventdetail/481636/-/christmas-in-the-park",
    "auto": false,
-   "source": "sweep"
-  },
-  {
-   "id": "green-cove-christmas-on-walnut-parade-2026",
-   "kind": "event",
-   "name": "Christmas on Walnut Street & Green Cove Springs Christmas Parade",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Spring Park, 200 Spring St, Green Cove Springs, FL 32043 (Walnut St village; parade on US 17)",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "10:00 am–9:00 pm (parade 6 pm, tree lighting 8 pm)",
-   "desc": "The day includes a free fun run at 11 am, Santa visits from 3 to 5:30 pm at the Spring Park pool pavilion, a holiday village, live music and a nighttime parade on US 17, ending with the city tree lighting. US 17 closes at 5 pm, and it is an alcohol-free event.",
-   "tags": [
-    "Holiday",
-    "Free",
-    "Show"
-   ],
-   "url": "https://www.greencovesprings.com/285/Christmas-on-Walnut-Street",
-   "image": "https://exploreclay.com/wp-content/uploads/2023/07/Christmas-on-Walnut-e1694550296195.jpg",
-   "auto": true,
-   "source": "sweep"
-  },
-  {
-   "id": "camp-chowenwaw-big-cabin-holiday-open-house-2026",
-   "kind": "event",
-   "name": "Big Cabin Holiday Open House",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Camp Chowenwaw Park, 1517 Ball Rd, Green Cove Springs, FL 32043",
-   "priceNote": "See site",
-   "ages": [
-    "tot",
-    "little",
-    "big"
-   ],
-   "io": "in",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "10:00 am–2:00 pm",
-   "desc": "The park's historic Big Cabin is decorated for the holidays, with crafts, treats and family photos. Photos need advance registration.",
-   "tags": [
-    "Holiday",
-    "Nature"
-   ],
-   "url": "https://exploreclay.com/event/big-cabin-holiday-open-house-2026/",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
-   "id": "callahan-christmas-parade-craft-fair-2026",
-   "kind": "event",
-   "name": "Callahan Christmas Parade & Craft Fair",
-   "county": "Nassau",
-   "area": "amelia",
-   "venue": "Historic Callahan Depot grounds, 45383 Dixie Ave, Callahan, FL 32011",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "Craft fair 9:00 am–3:00 pm; parade 10:45 am",
-   "desc": "West Nassau Historical Society's 53rd parade heads south on US 1 from Dixie Ave, and a craft fair runs at the depot grounds. This year's theme is Christmas recipes.",
-   "tags": [
-    "Holiday",
-    "Free",
-    "Show"
-   ],
-   "url": "https://www.zeffy.com/en-US/ticketing/2026-christmas-parade-and-craft-fair",
-   "auto": true,
    "source": "sweep"
   },
   {
@@ -3843,33 +3400,6 @@
    "source": "sweep"
   },
   {
-   "id": "st-augustine-colonial-night-watch-2026",
-   "kind": "event",
-   "name": "Colonial Night Watch & Encampment",
-   "county": "St. Johns",
-   "area": "sa",
-   "venue": "Oldest House Museum, 14 St. Francis St, St. Augustine, FL 32084 (parade from Visitor Information Center)",
-   "price": 0,
-   "ages": [
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-04",
-   "end": "2026-12-05",
-   "time": "Encampment 10:00 am–4:00 pm; torch-lit parade Sat 7:00 pm",
-   "desc": "Reenactors set up a colonial camp with demonstrations, and on Saturday night a torch-lit procession goes through the City Gate to the Plaza for musket volleys and a carol sing. The Oldest House Museum is free both days.",
-   "tags": [
-    "Holiday",
-    "Free",
-    "Museum"
-   ],
-   "url": "https://www.visitstaugustine.com/event/colonial-night-watch",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
    "id": "st-augustine-beach-nye-fireworks-2026",
    "kind": "event",
    "name": "Light Up the Night! New Year's Eve Beach Fireworks",
@@ -3895,59 +3425,6 @@
    ],
    "url": "https://www.visitstaugustine.com/event/light-night-new-years-eve-fireworks-show",
    "auto": false,
-   "source": "sweep"
-  },
-  {
-   "id": "jumbo-shrimp-very-shrimpy-christmas-2026",
-   "kind": "event",
-   "name": "A Very Shrimpy Christmas",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "VyStar Ballpark, 301 A. Philip Randolph Blvd, Jacksonville, FL 32202",
-   "price": 1,
-   "ages": [
-    "tot",
-    "little",
-    "big"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "4:00–7:00 pm",
-   "desc": "For $1 a person, kids get free Santa photos (first come, first served), write letters to Santa, decorate cookies and watch a Christmas movie on the videoboard at 5 pm. Parking in Lot P is free; no outside food.",
-   "tags": [
-    "Holiday"
-   ],
-   "url": "https://www.milb.com/jacksonville/news/very-shrimpy-christmas-features-opportunity-for-photo-with-santa-christmas-movie-cookie-decorating-station-letter-workshop",
-   "image": "https://img.mlbstatic.com/milb-images/image/upload/t_2x1/t_w1536/milb/p7dzdxhtuusnpi2ehp44.jpg",
-   "auto": true,
-   "source": "sweep"
-  },
-  {
-   "id": "avenues-mall-caring-santa-2026",
-   "kind": "event",
-   "name": "Caring Santa at The Avenues",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "The Avenues, Center Court, 10300 Southside Blvd, Jacksonville, FL 32256",
-   "priceNote": "Photos for purchase",
-   "ages": [
-    "tot",
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "in",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "time": "8:30–10:30 am",
-   "desc": "A calm, sensory-friendly Santa visit before the mall opens, for children with special needs and their families. Reservations are required.",
-   "tags": [
-    "Holiday",
-    "Sensory-friendly"
-   ],
-   "url": "https://www.simon.com/mall/the-avenues/stores/santa-photo-experience/stream/a-special-visit-with-caring-santa-6289483",
-   "auto": true,
    "source": "sweep"
   },
   {
@@ -5268,82 +4745,6 @@
    "source": "sweep"
   },
   {
-   "id": "fort-clinch-candlelight-tour-2026-12-05",
-   "kind": "event",
-   "name": "Candlelight Tour at Fort Clinch",
-   "county": "Nassau",
-   "area": "amelia",
-   "venue": "Fort Clinch State Park, 2601 Atlantic Ave, Fernandina Beach, FL 32034",
-   "priceNote": "Tour fee paid at the Visitor Center plus park entry; call to reserve",
-   "ages": [
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "Begins 30 minutes after sunset",
-   "desc": "On garrison Saturdays, a guide leads small groups through the fort lit only by candles and lanterns while reenactors stay in character. Reservations are taken by phone (904-277-7221), opening about a week ahead; confirm before you go.",
-   "tags": [
-    "Tour",
-    "Holiday"
-   ],
-   "url": "https://friendsoffortclinch.wildapricot.org/Programs",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
-   "id": "gtm-nature-journaling-2026-12",
-   "kind": "event",
-   "name": "Nature Journaling at GTM Research Reserve",
-   "county": "St. Johns",
-   "area": "pv",
-   "venue": "GTM Research Reserve Visitor Center, 505 Guana River Rd, Ponte Vedra Beach, FL 32082",
-   "priceNote": "Parking $3 per vehicle; register online",
-   "ages": [
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "time": "9:50 am–12:00 pm",
-   "desc": "A monthly first-Thursday session where an instructor shows how to record what you see outdoors with sketches, notes and numbers; the reserve tags it as family-friendly. Meet in the Visitor Center lobby, bring layers, water, bug spray and binoculars; no dogs.",
-   "tags": [
-    "Nature",
-    "Class"
-   ],
-   "url": "https://gtmnerr.org/calendar/nature-journaling-19/",
-   "image": "https://gtmnerr.org/wp-content/uploads/2024/04/Nature-Journaling-2025-CA.png",
-   "auto": true,
-   "source": "sweep"
-  },
-  {
-   "id": "fort-mose-militia-muster-2026-12",
-   "kind": "event",
-   "name": "First Saturday Militia Muster at Fort Mose",
-   "county": "St. Johns",
-   "area": "sa",
-   "venue": "Fort Mose Historic State Park, 15 Fort Mose Trail, St. Augustine, FL 32084",
-   "priceNote": "See site",
-   "ages": [
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "9:30–11:30 am",
-   "desc": "Living historians muster and drill as the Fort Mose militia, the free Black settlement's defenders, on the first Saturday of most months. A short, outdoor history program that works well before a walk on the marsh boardwalk.",
-   "tags": [
-    "Tour"
-   ],
-   "url": "https://www.visitstaugustine.com/event/first-saturday-militia-muster-and-training-fort-mose",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
    "id": "place-sunshine-play-learn",
    "kind": "place",
    "name": "Sunshine Play + Learn",
@@ -6527,32 +5928,6 @@
    "source": "sweep"
   },
   {
-   "id": "jax-symphony-holiday-pops-2026",
-   "name": "Jacksonville Symphony Holiday Pops",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "Jacoby Symphony Hall, 300 Water St, Jacksonville, FL 32202",
-   "priceNote": "See site",
-   "ages": [
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "in",
-   "start": "2026-12-03",
-   "end": "2026-12-06",
-   "time": "Several shows Dec 3–6, including a Fri Dec 4 11 am Coffee Concert; see site for times",
-   "desc": "The Symphony's holiday concert brings guest vocalists, the Symphony Chorus and dancers from Douglas Anderson School of the Arts together for classic seasonal music.",
-   "tags": [
-    "Holiday",
-    "Show"
-   ],
-   "url": "https://www.jaxsymphony.org/26-27-season/",
-   "auto": false,
-   "kind": "event",
-   "source": "sweep"
-  },
-  {
    "id": "ram-holiday-market-2026",
    "name": "RAM Holiday Market at Riverside Arts Market",
    "county": "Duval",
@@ -6670,33 +6045,6 @@
    "source": "sweep"
   },
   {
-   "id": "fosaa-holiday-celebration-movie-night-2026",
-   "name": "Holiday Celebration & Movie Night at the St. Augustine Amphitheatre",
-   "county": "St. Johns",
-   "area": "sa",
-   "venue": "St. Augustine Amphitheatre, 1340C A1A South, St. Augustine, FL 32080",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "4–8 pm; movie at 6 pm",
-   "desc": "A free family night with Santa and Mrs. Claus photos, face painting, crafts and an outdoor showing of The Grinch (2018). The first 300 kids 12 and under get popcorn and hot chocolate; bring a toy or canned goods for a raffle entry.",
-   "tags": [
-    "Holiday",
-    "Santa",
-    "Free"
-   ],
-   "url": "https://www.visitstaugustine.com/event/fosaa-annual-holiday-celebration",
-   "auto": false,
-   "kind": "event",
-   "source": "sweep"
-  },
-  {
    "id": "santa-suits-on-the-loose-5k-2026",
    "name": "Santa Suits on the Loose 5K",
    "county": "St. Johns",
@@ -6718,31 +6066,6 @@
     "Race"
    ],
    "url": "https://www.visitstaugustine.com/event/santa-suits-loose-5k-walkjogrun",
-   "auto": false,
-   "kind": "event",
-   "source": "sweep"
-  },
-  {
-   "id": "oakleaf-christmas-parade-2026",
-   "name": "Oakleaf Christmas Parade",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Oakleaf Plantation, 845 Oakleaf Plantation Pkwy, Orange Park, FL 32065",
-   "ages": [
-    "tot",
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "4–8 pm; parade at 6:30 pm",
-   "desc": "Oakleaf's fourth annual evening Christmas parade, with festivities starting in the late afternoon before the 6:30 step-off.",
-   "tags": [
-    "Holiday"
-   ],
-   "url": "https://exploreclay.com/event-directory/category/christmas/",
    "auto": false,
    "kind": "event",
    "source": "sweep"
@@ -6825,34 +6148,6 @@
    "source": "sweep"
   },
   {
-   "id": "thrasher-horne-holiday-market-in-the-south-2026",
-   "name": "Holiday Market in the South",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Thrasher-Horne Center, 283 College Dr, Orange Park, FL 32065",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big",
-    "teen"
-   ],
-   "io": "in",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "11 am–3 pm",
-   "desc": "The 13th annual indoor holiday market at the Thrasher-Horne Center. Admission is free, and it's a good rainy-day shopping stop.",
-   "tags": [
-    "Holiday",
-    "Market",
-    "Free"
-   ],
-   "url": "https://exploreclay.com/event-directory/category/christmas/",
-   "auto": false,
-   "kind": "event",
-   "source": "sweep"
-  },
-  {
    "id": "clay-fairgrounds-christmas-in-the-village-2026",
    "name": "Christmas in the Village at the Clay County Fairgrounds",
    "county": "Clay",
@@ -6904,61 +6199,6 @@
     "Free"
    ],
    "url": "https://exploreclay.com/event-directory/category/christmas/",
-   "auto": false,
-   "kind": "event",
-   "source": "sweep"
-  },
-  {
-   "id": "uf-health-card-evening-with-santa-2026",
-   "name": "UF Health CARD Evening with Santa",
-   "county": "Duval",
-   "area": "jax",
-   "venue": "UF Health Center for Autism and Related Disabilities, 6271 St. Augustine Rd, Suite 1, Jacksonville, FL 32217",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big"
-   ],
-   "io": "in",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "time": "5:30–8 pm",
-   "desc": "A free Santa evening hosted by UF Health's autism center, a calmer setting for kids who find crowded mall visits hard. Check whether registration is needed.",
-   "tags": [
-    "Holiday",
-    "Santa",
-    "Free",
-    "Sensory-friendly"
-   ],
-   "url": "https://fun4firstcoastkids.com/Whats-Happening/Winter-Fun/Santa-Sightings/Visit",
-   "auto": false,
-   "kind": "event",
-   "source": "sweep"
-  },
-  {
-   "id": "sawgrass-village-santa-meet-greet-2026",
-   "name": "Santa Meet and Greet at Sawgrass Village",
-   "county": "St. Johns",
-   "area": "pv",
-   "venue": "Sawgrass Village, 215 Tourside Dr, Ponte Vedra Beach, FL 32082",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little",
-    "big"
-   ],
-   "io": "out",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "time": "3:30–5:30 pm",
-   "desc": "A free afternoon visit with Santa at the Ponte Vedra shopping village. Bring your own camera.",
-   "tags": [
-    "Holiday",
-    "Santa",
-    "Free"
-   ],
-   "url": "https://fun4firstcoastkids.com/Whats-Happening/Winter-Fun/Santa-Sightings/Visit",
    "auto": false,
    "kind": "event",
    "source": "sweep"
@@ -7031,31 +6271,6 @@
    "end": "2026-12-18",
    "time": "5–7 pm",
    "desc": "An evening Santa visit at a Fernandina Beach kids' play space.",
-   "tags": [
-    "Holiday",
-    "Santa"
-   ],
-   "url": "https://fun4firstcoastkids.com/Whats-Happening/Winter-Fun/Santa-Sightings/Visit",
-   "auto": false,
-   "kind": "event",
-   "source": "sweep"
-  },
-  {
-   "id": "mocama-coffee-santas-workshop-2026",
-   "name": "Santa's Workshop at Mocama Coffee",
-   "county": "Nassau",
-   "area": "amelia",
-   "venue": "Mocama Coffee, 629 S 8th St, Fernandina Beach, FL 32034",
-   "ages": [
-    "tot",
-    "little",
-    "big"
-   ],
-   "io": "in",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "time": "2–5 pm",
-   "desc": "A Sunday afternoon Santa's workshop at a Fernandina coffee shop, which fits easily into a downtown holiday outing.",
    "tags": [
     "Holiday",
     "Santa"
@@ -7228,57 +6443,6 @@
    "source": "sweep"
   },
   {
-   "id": "ccpl-orange-park-family-storytime-2026-12-03",
-   "kind": "event",
-   "name": "Family Storytime: Monkeys – Orange Park Library",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Orange Park Library, 2054 Plainfield Ave, Orange Park, FL 32073",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little"
-   ],
-   "io": "in",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "time": "10:30–11:30 am",
-   "desc": "Monkey-themed storytime with picture books, rhymes and songs for kids 5 and under; older brothers and sisters can come along. Held in Meeting Room A.",
-   "tags": [
-    "Storytime",
-    "Toddlers",
-    "Free"
-   ],
-   "url": "https://claycountygov.libcal.com/event/13555386",
-   "auto": true,
-   "source": "sweep"
-  },
-  {
-   "id": "ccpl-orange-park-paws-for-reading-2026-12-03",
-   "kind": "event",
-   "name": "Paws for Reading – Orange Park Library",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Orange Park Library, 2054 Plainfield Ave, Orange Park, FL 32073",
-   "price": 0,
-   "ages": [
-    "little",
-    "big"
-   ],
-   "io": "in",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "time": "4–5 pm",
-   "desc": "School-age kids practice reading aloud to a calm Clay Humane therapy dog. First come, first served in the Storytime Room.",
-   "tags": [
-    "Animals",
-    "Free"
-   ],
-   "url": "https://claycountygov.libcal.com/event/14327296",
-   "auto": true,
-   "source": "sweep"
-  },
-  {
    "id": "ccpl-fleming-island-baby-storytime-2026-12-08",
    "kind": "event",
    "name": "Baby Storytime – Fleming Island Library",
@@ -7329,31 +6493,6 @@
    ],
    "url": "https://claycountygov.libcal.com/calendar/LibraryCalendar",
    "auto": false,
-   "source": "sweep"
-  },
-  {
-   "id": "ccpl-fleming-island-kaleidoscope-play-learn-2026-12-03",
-   "kind": "event",
-   "name": "Kaleidoscope Play & Learn – Fleming Island Library",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Fleming Island Library, 1895 Town Center Blvd, Fleming Island, FL 32003",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little"
-   ],
-   "io": "in",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "time": "10:30 am–12 pm",
-   "desc": "Help Me Grow runs this hands-on playgroup for children from birth to age 5 and their caregivers in the Children's Activity Room. Questions: 904-278-3720.",
-   "tags": [
-    "Toddlers",
-    "Free"
-   ],
-   "url": "https://claycountygov.libcal.com/event/16590618",
-   "auto": true,
    "source": "sweep"
   },
   {
@@ -7486,57 +6625,6 @@
    "source": "sweep"
   },
   {
-   "id": "ccpl-middleburg-exploration-lab-snowman-2026-12-03",
-   "kind": "event",
-   "name": "Exploration Lab: Snowman Poppers – Middleburg-Clay Hill Library",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Middleburg-Clay Hill Library, 2245 Aster Ave, Middleburg, FL 32068",
-   "price": 0,
-   "ages": [
-    "little",
-    "big"
-   ],
-   "io": "in",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "time": "4–5 pm",
-   "desc": "Hands-on winter STEM project for kids 5–11: build a popping snowman launcher in the meeting room. Free.",
-   "tags": [
-    "Class",
-    "Holiday",
-    "Free"
-   ],
-   "url": "https://claycountygov.libcal.com/",
-   "auto": true,
-   "source": "sweep"
-  },
-  {
-   "id": "ccpl-middleburg-homeschool-adventures-2026-12-04",
-   "kind": "event",
-   "name": "Homeschool Adventures: Winter – Middleburg-Clay Hill Library",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Middleburg-Clay Hill Library, 2245 Aster Ave, Middleburg, FL 32068",
-   "price": 0,
-   "ages": [
-    "little",
-    "big"
-   ],
-   "io": "in",
-   "start": "2026-12-04",
-   "end": "2026-12-04",
-   "time": "10:30–11:30 am",
-   "desc": "Winter-themed, self-paced learning stations for homeschoolers ages 5–11, with time to socialize and use library resources. Families welcome.",
-   "tags": [
-    "Class",
-    "Free"
-   ],
-   "url": "https://claycountygov.libcal.com/event/14628955",
-   "auto": true,
-   "source": "sweep"
-  },
-  {
    "id": "ccpl-green-cove-springs-family-storytime-2026-12",
    "kind": "event",
    "name": "Family Storytime – Green Cove Springs Library",
@@ -7566,57 +6654,6 @@
    "source": "sweep"
   },
   {
-   "id": "ccpl-green-cove-springs-preschool-storytime-2026-12-03",
-   "kind": "event",
-   "name": "Preschool Storytime: Jingle Bells – Green Cove Springs Library",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Green Cove Springs Library, 403 Ferris St, Green Cove Springs, FL 32043",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little"
-   ],
-   "io": "in",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "time": "10:30–11:30 am",
-   "desc": "Jingle-bell-themed storytime for ages 3–5 with stories, songs, rhymes and a craft in the Children's Department.",
-   "tags": [
-    "Storytime",
-    "Holiday",
-    "Free"
-   ],
-   "url": "https://claycountygov.libcal.com/event/14654479",
-   "auto": true,
-   "source": "sweep"
-  },
-  {
-   "id": "ccpl-green-cove-springs-little-creators-2026-12-04",
-   "kind": "event",
-   "name": "Little Creators – Green Cove Springs Library",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Green Cove Springs Library, 403 Ferris St, Green Cove Springs, FL 32043",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little"
-   ],
-   "io": "in",
-   "start": "2026-12-04",
-   "end": "2026-12-04",
-   "time": "10:30–11:30 am",
-   "desc": "Friday-morning art and making time for young children. Free.",
-   "tags": [
-    "Class",
-    "Free"
-   ],
-   "url": "https://claycountygov.libcal.com/calendar/LibraryCalendar",
-   "auto": false,
-   "source": "sweep"
-  },
-  {
    "id": "ccpl-green-cove-springs-creation-lab-2026-12-26",
    "kind": "event",
    "name": "Creation Lab – Green Cove Springs Library",
@@ -7639,56 +6676,6 @@
    ],
    "url": "https://claycountygov.libcal.com/calendar/LibraryCalendar",
    "auto": false,
-   "source": "sweep"
-  },
-  {
-   "id": "ccpl-keystone-heights-family-storytime-santa-2026-12-03",
-   "kind": "event",
-   "name": "Family Storytime: Santa Claus – Keystone Heights Library",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Keystone Heights Library, 175 Oriole St, Keystone Heights, FL 32656",
-   "price": 0,
-   "ages": [
-    "tot",
-    "little"
-   ],
-   "io": "in",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "time": "11 am–12 pm",
-   "desc": "America 250 storytime about Santa's visits to kids across the country, with rhymes and songs for ages 5 and under; siblings welcome.",
-   "tags": [
-    "Storytime",
-    "Holiday",
-    "Free"
-   ],
-   "url": "https://claycountygov.libcal.com/event/14635918",
-   "auto": true,
-   "source": "sweep"
-  },
-  {
-   "id": "ccpl-keystone-heights-teen-holiday-coloring-2026-12-03",
-   "kind": "event",
-   "name": "Teen Holiday Coloring – Keystone Heights Library",
-   "county": "Clay",
-   "area": "clay",
-   "venue": "Keystone Heights Library, 175 Oriole St, Keystone Heights, FL 32656",
-   "price": 0,
-   "ages": [
-    "teen"
-   ],
-   "io": "in",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "time": "3–4 pm",
-   "desc": "Relaxed after-school coloring hangout for ages 12–18 with holiday pages and supplies provided; no art skills needed.",
-   "tags": [
-    "Holiday",
-    "Free"
-   ],
-   "url": "https://claycountygov.libcal.com/event/18074637",
-   "auto": true,
    "source": "sweep"
   },
   {
@@ -8005,6 +6992,3444 @@
    ],
    "url": "https://nassaureads.com/locations/",
    "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "place-sjcpl-anastasia-island",
+   "kind": "place",
+   "name": "Anastasia Island Branch Library (St. Johns County Public Library)",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Anastasia Island Branch Library, 124 Seagrove Main St, St. Augustine Beach, FL 32080",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Check sjcpls.org for current hours (Monday hours added in 2024)",
+   "desc": "Beach-side branch in the Seagrove shopping area, freshly renovated in fall 2025, with a children's area and weekly baby and little-ones storytimes.",
+   "tags": [
+    "Free",
+    "Storytime"
+   ],
+   "url": "https://sjcpls.org/branches/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "place-sjcpl-bartram-trail",
+   "kind": "place",
+   "name": "Bartram Trail Branch Library (St. Johns County Public Library)",
+   "county": "St. Johns",
+   "area": "wgv",
+   "venue": "Bartram Trail Branch Library, 60 Davis Pond Blvd, St. Johns, FL 32259",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Check sjcpls.org for current hours (open seven days, including Sundays)",
+   "desc": "Large Fruit Cove/St. Johns branch near Bartram Trail High with a busy children's library, drop-in Stay & Play and registration-based Romp & Rhyme storytimes.",
+   "tags": [
+    "Free",
+    "Storytime"
+   ],
+   "url": "https://sjcpls.org/branches/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "place-sjcpl-hastings",
+   "kind": "place",
+   "name": "Hastings Branch Library (St. Johns County Public Library)",
+   "county": "St. Johns",
+   "area": "wgv",
+   "venue": "Hastings Community Center and Library, 401 N Main St, Hastings, FL 32145",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Mon, Wed–Fri 10 am–6 pm; Tue 10 am–7 pm; Sat 10 am–5 pm; closed Sun",
+   "desc": "Brand-new Hastings library and community center (ribbon-cut Nov 2026) with a dedicated children's room and a Library of Things for borrowing games and kits.",
+   "tags": [
+    "Free",
+    "Storytime"
+   ],
+   "url": "https://jaxtoday.org/2026/11/13/new-hastings-library-branch/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "place-sjcpl-main",
+   "kind": "place",
+   "name": "Main Branch Library (St. Johns County Public Library)",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Main Branch Library, 1960 N Ponce de Leon Blvd, St. Augustine, FL 32084",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Check sjcpls.org for current hours (open seven days, including Sundays)",
+   "desc": "The system's flagship library on North Ponce de Leon Blvd in St. Augustine, with family storytimes, babytime and a children's department.",
+   "tags": [
+    "Free",
+    "Storytime"
+   ],
+   "url": "https://sjcpls.org/branches/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "place-sjcpl-southeast",
+   "kind": "place",
+   "name": "Southeast Branch Library (St. Johns County Public Library)",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Southeast Branch Library, 6670 US Hwy 1 S, St. Augustine, FL 32086",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "hours": "Check sjcpls.org for current hours (open seven days, including Sundays)",
+   "desc": "South St. Augustine branch (home base for the county bookmobiles) with a dedicated children's library that hosts baby storytimes and weekend craft afternoons.",
+   "tags": [
+    "Free",
+    "Storytime"
+   ],
+   "url": "https://sjcpls.org/branches/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-orange-park-family-storytime-2026-12",
+   "kind": "event",
+   "name": "Family Storytime – Orange Park Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Orange Park Library, 2054 Plainfield Ave, Orange Park, FL 32073",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-10",
+   "end": "2026-12-31",
+   "days": [
+    4
+   ],
+   "time": "10:30–11:30 am (Dec 31: 11:30 am–12:30 pm)",
+   "desc": "Thursday storytime for kids 5 and under with books, songs and rhymes, plus siblings; Dec 31 has a Happy New Year theme and starts an hour later. No session Dec 24 (library closed).",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/13555388",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-orange-park-creation-lab-2026-12-10",
+   "kind": "event",
+   "name": "Creation Lab: Mr. Roboto – Orange Park Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Orange Park Library, 2054 Plainfield Ave, Orange Park, FL 32073",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-10",
+   "end": "2026-12-10",
+   "time": "4–5 pm",
+   "desc": "After-school make-and-take session for school-age kids built around a robot theme. Free and held in Meeting Room A.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/14327237",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-orange-park-lego-2026-12-17",
+   "kind": "event",
+   "name": "LEGO at the Library: Marble Maze Mania – Orange Park Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Orange Park Library, 2054 Plainfield Ave, Orange Park, FL 32073",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "time": "4–5 pm",
+   "desc": "Kids 6–11 build marble mazes from the library's LEGO bricks; DUPLO is out for younger siblings. Free, no registration listed.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/14327247",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-orange-park-paws-for-reading-2026-12-16",
+   "kind": "event",
+   "name": "Paws for Reading – Orange Park Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Orange Park Library, 2054 Plainfield Ave, Orange Park, FL 32073",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-16",
+   "end": "2026-12-16",
+   "time": "4–5 pm",
+   "desc": "Young readers practice reading aloud to a friendly therapy dog in a relaxed setting. Another session is on the calendar for Jan 7.",
+   "tags": [
+    "Animals",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/15302262",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-orange-park-little-creators-2026-12-19",
+   "kind": "event",
+   "name": "Little Creators: Winter Wonderland – Orange Park Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Orange Park Library, 2054 Plainfield Ave, Orange Park, FL 32073",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "10:30–11:30 am",
+   "desc": "Saturday-morning winter-themed craft time for little ones and their grown-ups. Free.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/16421199",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-orange-park-rocket-launch-2026-12-30",
+   "kind": "event",
+   "name": "Rocket Launch STEM Challenge – Orange Park Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Orange Park Library, 2054 Plainfield Ave, Orange Park, FL 32073",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "time": "2–3 pm",
+   "desc": "A winter-break Exploration Lab where kids 6–11 design and launch rockets in a hands-on science challenge. Free.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/14327282",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-fleming-island-family-storytime-2026-12-12",
+   "kind": "event",
+   "name": "Family Storytime: Pajama Party – Fleming Island Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Fleming Island Library, 1895 Town Center Blvd, Fleming Island, FL 32003",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "10:30–11 am",
+   "desc": "Saturday storytime for kids 5 and under (older siblings welcome) — come in pajamas for a bedtime-themed session. The next Saturday family storytime after the holidays is Jan 9.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/16590735",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-fleming-island-paws-for-reading-2026-12-08",
+   "kind": "event",
+   "name": "Paws for Reading – Fleming Island Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Fleming Island Library, 1895 Town Center Blvd, Fleming Island, FL 32003",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-08",
+   "end": "2026-12-08",
+   "time": "4–5 pm",
+   "desc": "Kids build reading confidence by reading to a calm therapy dog in the Children's Activity Room. Repeats Dec 22.",
+   "tags": [
+    "Animals",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/16909527",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-fleming-island-lego-2026-12-14",
+   "kind": "event",
+   "name": "LEGO at the Library: Snow Fun! – Fleming Island Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Fleming Island Library, 1895 Town Center Blvd, Fleming Island, FL 32003",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-14",
+   "end": "2026-12-14",
+   "time": "4–5 pm",
+   "desc": "Snow-themed LEGO building challenge for school-age kids after school. Free; bricks provided.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/17021125",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-fleming-island-half-day-hangout-2026-12-18",
+   "kind": "event",
+   "name": "Half-Day Hangout: Winter Fun! – Fleming Island Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Fleming Island Library, 1895 Town Center Blvd, Fleming Island, FL 32003",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "time": "1–3 pm",
+   "desc": "Drop-in winter games, activities and crafts for kids 5–11 and families on the Clay County schools early-release day. Free.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/17623174",
+   "image": "https://d68g328n4ug0e.cloudfront.net/misc/4591/events/10392/2026_09_10_16_13_17.png",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-fleming-island-creation-lab-2026-12-21",
+   "kind": "event",
+   "name": "Creation Lab: M.C. Escher – Fleming Island Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Fleming Island Library, 1895 Town Center Blvd, Fleming Island, FL 32003",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "time": "4–5 pm",
+   "desc": "Winter-break art session where school-age kids try Escher-inspired patterns and illusions. Free.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/17066962",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-middleburg-baby-storytime-2026-12",
+   "kind": "event",
+   "name": "Baby Storytime – Middleburg-Clay Hill Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Middleburg-Clay Hill Library, 2245 Aster Ave, Middleburg, FL 32068",
+   "price": 0,
+   "ages": [
+    "tot"
+   ],
+   "io": "in",
+   "start": "2026-12-08",
+   "end": "2027-01-12",
+   "days": [
+    2
+   ],
+   "time": "10:30–11:30 am",
+   "desc": "Tuesday lap-sit for babies up to age 2 and their caregivers, with songs, bounces and play on a weekly theme (Hanukkah, cookies, colors). Free, drop in.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/14627810",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-middleburg-lego-2026-12-09",
+   "kind": "event",
+   "name": "LEGO at the Library: Florida – Middleburg-Clay Hill Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Middleburg-Clay Hill Library, 2245 Aster Ave, Middleburg, FL 32068",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-09",
+   "end": "2026-12-09",
+   "time": "4–5 pm",
+   "desc": "Monthly after-school LEGO build with a Florida theme for school-age kids; the next one (Winter Palace) is Jan 13. Free.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/14629574",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-middleburg-paws-for-reading-2026-12-10",
+   "kind": "event",
+   "name": "Paws for Reading – Middleburg-Clay Hill Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Middleburg-Clay Hill Library, 2245 Aster Ave, Middleburg, FL 32068",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-10",
+   "end": "2026-12-10",
+   "time": "4–5 pm",
+   "desc": "Kids read aloud to a therapy dog — a low-pressure way to practice. Next session Jan 14.",
+   "tags": [
+    "Animals",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/15635087",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-middleburg-santa-2026-12-12",
+   "kind": "event",
+   "name": "Santa Visits the Library – Middleburg-Clay Hill Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Middleburg-Clay Hill Library, 2245 Aster Ave, Middleburg, FL 32068",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "10 am–1 pm",
+   "desc": "Santa drops by the Middleburg-Clay Hill Library to hear wishes and pose for photos — bring your own camera or phone. Free, walk-in.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/16980384",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-middleburg-teen-tuesdays-2026-12",
+   "kind": "event",
+   "name": "Teen Tuesday Nights – Middleburg-Clay Hill Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Middleburg-Clay Hill Library, 2245 Aster Ave, Middleburg, FL 32068",
+   "price": 0,
+   "ages": [
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-15",
+   "end": "2027-01-19",
+   "days": [
+    2
+   ],
+   "time": "5–6 pm (Jan 5: 5–6:30 pm)",
+   "desc": "Tuesday evening hangouts for ages 12–17 that rotate between Anime & Art (Dec 15, Jan 19), patriotic painting (Dec 22), Mario Kart night (Dec 29) and a beginner D&D session (Jan 5). Drop-in; nothing listed Jan 12.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/14629581",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-middleburg-creation-lab-2026-12-17",
+   "kind": "event",
+   "name": "Creation Lab: Salt & Watercolor Snowflakes – Middleburg-Clay Hill Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Middleburg-Clay Hill Library, 2245 Aster Ave, Middleburg, FL 32068",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "time": "4–5 pm",
+   "desc": "After-school art lab where kids make snowflake paintings using salt and watercolors. Free.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/14628412",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-middleburg-little-explorers-2026-12-19",
+   "kind": "event",
+   "name": "Little Explorers: Magic Snowflakes – Middleburg-Clay Hill Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Middleburg-Clay Hill Library, 2245 Aster Ave, Middleburg, FL 32068",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "10:30–11:30 am",
+   "desc": "Saturday-morning hands-on discovery activity with a snowflake theme for young children. Free.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/16658045",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-middleburg-sensory-bin-day-2027-01-02",
+   "kind": "event",
+   "name": "Sensory Bin Day – Middleburg-Clay Hill Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Middleburg-Clay Hill Library, 2245 Aster Ave, Middleburg, FL 32068",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "time": "10:30–11:30 am",
+   "desc": "Monthly drop-in play session with sensory bins for kids 5 and under, aimed at fine-motor skills and imaginative play. Families explore at their own pace; free.",
+   "tags": [
+    "Sensory-friendly",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/15633539",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-middleburg-homeschool-adventures-2027-01-08",
+   "kind": "event",
+   "name": "Homeschool Adventures: Weather – Middleburg-Clay Hill Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Middleburg-Clay Hill Library, 2245 Aster Ave, Middleburg, FL 32068",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2027-01-08",
+   "end": "2027-01-08",
+   "time": "10:30–11:30 am",
+   "desc": "Monthly self-paced station program for homeschooled kids 5–11 (families welcome), this time exploring weather, with time to socialize. Free.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/17574213",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-green-cove-springs-preschool-storytime-2026-12",
+   "kind": "event",
+   "name": "Preschool Storytime – Green Cove Springs Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Green Cove Springs Library, 403 Ferris St, Green Cove Springs, FL 32043",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-10",
+   "end": "2027-01-14",
+   "days": [
+    4
+   ],
+   "time": "10:30–11:30 am",
+   "desc": "Thursday school-readiness storytime for ages 3–5 in the Children's Department, with themes like reindeer, New Year's Eve and bundling up. No session Dec 24 (library closed). Free.",
+   "tags": [
+    "Storytime",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/14654508",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-green-cove-springs-lego-2026-12-08",
+   "kind": "event",
+   "name": "LEGO at the Library: Welcome to the North Pole – Green Cove Springs Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Green Cove Springs Library, 403 Ferris St, Green Cove Springs, FL 32043",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-08",
+   "end": "2026-12-08",
+   "time": "4–5 pm",
+   "desc": "North Pole-themed LEGO build for school-age kids; the next session (Winter Wonderland) is Jan 12. Free.",
+   "tags": [
+    "Class",
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/17553186",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-green-cove-springs-exploration-lab-2026-12-12",
+   "kind": "event",
+   "name": "Exploration Lab: Building Bridges – Green Cove Springs Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Green Cove Springs Library, 403 Ferris St, Green Cove Springs, FL 32043",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "10:30–11:30 am",
+   "desc": "Saturday STEM lab where kids test bridge designs; the January lab (Jan 9) is \"The Floor Is Lava.\" Free.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/14654695",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-green-cove-springs-belle-ornaments-2026-12-12",
+   "kind": "event",
+   "name": "Belle's Holiday Ornament Extravaganza – Green Cove Springs Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Green Cove Springs Library, 403 Ferris St, Green Cove Springs, FL 32043",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "2–3 pm",
+   "desc": "Meet Belle, make ornaments at craft stations, decorate cookies and sip cocoa at this Friends of the Library-sponsored holiday party for kids 5–11 and families. Free.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/17500654",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-green-cove-springs-chess-club-2026-12-15",
+   "kind": "event",
+   "name": "Chess Club – Green Cove Springs Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Green Cove Springs Library, 403 Ferris St, Green Cove Springs, FL 32043",
+   "price": 0,
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-15",
+   "end": "2026-12-15",
+   "time": "5–7 pm",
+   "desc": "All-ages, all-levels chess meetup in the library's Teen Gaming Center — a good evening outing for older kids who play. Free.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/16692400",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-green-cove-springs-polar-express-2026-12-18",
+   "kind": "event",
+   "name": "Holiday Movie Night: The Polar Express – Green Cove Springs Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Historic Triangle, 915 Walnut Street, Green Cove Springs, FL 32043",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "time": "5–8 pm (movie at 6)",
+   "desc": "Free outdoor screening at the Historic Triangle, with early tours of the caboose, history museum, old depot and old jail from 5–6 pm. Bring chairs and blankets; concessions cost extra.",
+   "tags": [
+    "Holiday",
+    "Show",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/18053956",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-keystone-heights-preschool-storytime-2026-12",
+   "kind": "event",
+   "name": "Preschool Storytime – Keystone Heights Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Keystone Heights Library, 175 Oriole St, Keystone Heights, FL 32656",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-09",
+   "end": "2027-01-20",
+   "days": [
+    3
+   ],
+   "time": "11 am–noon",
+   "desc": "Wednesday storytime for preschoolers with weekly themes (snow, ornaments, Winnie the Pooh), songs and an activity. Free, drop in.",
+   "tags": [
+    "Storytime",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/17546325",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-keystone-heights-baby-storytime-2027-01",
+   "kind": "event",
+   "name": "Baby Storytime – Keystone Heights Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Keystone Heights Library, 175 Oriole St, Keystone Heights, FL 32656",
+   "price": 0,
+   "ages": [
+    "tot"
+   ],
+   "io": "in",
+   "start": "2027-01-05",
+   "end": "2027-01-26",
+   "days": [
+    2
+   ],
+   "time": "11–11:30 am",
+   "desc": "New Tuesday baby storytime starting in January, with short themed sessions (firsts, bath time, farm animals) for babies and caregivers. Free.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/17794625",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-keystone-heights-creation-lab-2026-12-08",
+   "kind": "event",
+   "name": "Creation Lab: Ornament Craft – Keystone Heights Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Keystone Heights Library, 175 Oriole St, Keystone Heights, FL 32656",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-08",
+   "end": "2026-12-08",
+   "time": "3:30–4:30 pm",
+   "desc": "After-school craft lab where kids make holiday ornaments. Free.",
+   "tags": [
+    "Holiday",
+    "Class",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/16774982",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-keystone-heights-little-creators-2026-12-21",
+   "kind": "event",
+   "name": "Little Creators: Ornament Crafts – Keystone Heights Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Keystone Heights Library, 175 Oriole St, Keystone Heights, FL 32656",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "time": "11 am–noon",
+   "desc": "Winter-break ornament crafting for little ones with a grown-up. Free.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/16775018",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-keystone-heights-exploration-lab-2026-12-22",
+   "kind": "event",
+   "name": "Exploration Lab: Fireworks in a Jar – Keystone Heights Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Keystone Heights Library, 175 Oriole St, Keystone Heights, FL 32656",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "time": "3:30–4:30 pm",
+   "desc": "Kids mix up a colorful \"fireworks in a jar\" science experiment during winter break. Free.",
+   "tags": [
+    "Class",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/16775319",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-keystone-heights-little-explorers-2026-12-28",
+   "kind": "event",
+   "name": "Little Explorers: Fireworks in a Jar – Keystone Heights Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Keystone Heights Library, 175 Oriole St, Keystone Heights, FL 32656",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "time": "11 am–noon",
+   "desc": "A younger-kid version of the fireworks-in-a-jar experiment, timed for New Year's week. Free.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/16775293",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-keystone-heights-music-movement-2027-01-04",
+   "kind": "event",
+   "name": "Music & Movement – Keystone Heights Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Keystone Heights Library, 175 Oriole St, Keystone Heights, FL 32656",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2027-01-04",
+   "end": "2027-01-04",
+   "time": "11 am–noon",
+   "desc": "Morning of songs, dancing and wiggles for young children and caregivers to kick off the new year. Free.",
+   "tags": [
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/17722236",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-therapy-dog-reading-2026-12",
+   "kind": "event",
+   "name": "Read to a Therapy Dog – Beaches Branch",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-15",
+   "end": "2026-12-16",
+   "time": "3:30–4:30 pm",
+   "desc": "Kids 12 and under can read aloud to therapy dogs Kasper (Dec 15) and Ozzie (Dec 16); first come, first served. Confirm the Dec 16 time with the branch.",
+   "tags": [
+    "Animals",
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-board-games-2026-12-21",
+   "kind": "event",
+   "name": "Winter Break Board Games – Beaches Branch",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "time": "2–3:30 pm",
+   "desc": "Drop-in board game afternoon at the Beaches Branch during winter break. Free.",
+   "tags": [
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jpl-beaches-new-years-eve-craft-2026-12-31",
+   "kind": "event",
+   "name": "New Year's Eve Craft – Beaches Branch",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Branch, 600 3rd Street, Neptune Beach, FL 32266",
+   "price": 0,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "time": "2–4 pm",
+   "desc": "Drop-in New Year's Eve craft afternoon at the Beaches Branch — make something festive before the countdown. Free.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fobbljax.org/2026/11/30/december-2026-events-beaches-branch-library/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "st-aug-lighthouse-dark-of-the-moon-2026-12",
+   "kind": "event",
+   "name": "Dark of the Moon Ghost Experience at the St. Augustine Lighthouse",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "St. Augustine Lighthouse & Maritime Museum, 100 Red Cox Drive, St. Augustine, FL 32080",
+   "price": 24.95,
+   "priceDetail": "Adults about $31.95, seniors $29.95, kids 7–12 $24.95",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-11",
+   "end": "2027-01-31",
+   "days": [
+    0,
+    5,
+    6
+   ],
+   "time": "Evenings, start times vary (about 90 min)",
+   "desc": "After-dark lighthouse ghost-and-history tour on winter Fridays through Sundays, with a tower climb when the weather allows and a walk through the Keepers' House by glow stick. Kids must be at least 7, at least 44 inches tall, and able to climb the stairs on their own; book ahead.",
+   "tags": [
+    "Tour"
+   ],
+   "url": "https://www.staugustinelighthouse.org/visit/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "sa-aquarium-toddler-time-2026-12",
+   "kind": "event",
+   "name": "Toddler Time at the St. Augustine Aquarium",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "St. Augustine Aquarium, 2045 State Road 16, St. Augustine, FL 32084",
+   "priceNote": "See site",
+   "priceDetail": "Kids 2 and under free",
+   "ages": [
+    "tot"
+   ],
+   "io": "out",
+   "start": "2026-12-08",
+   "end": "2027-01-26",
+   "days": [
+    2
+   ],
+   "time": "Opens 8:30 am",
+   "desc": "On Tuesday mornings the aquarium opens early for toddlers and their grown-ups. It's an unguided visit with a short educational program, and children 2 and under get in free.",
+   "tags": [
+    "Toddlers",
+    "Animals"
+   ],
+   "url": "https://www.saaquarium.com/pages/visitor-info",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "fernandina-fossils-shark-tooth-eco-tour-2026-12",
+   "kind": "event",
+   "name": "Guided Shark Tooth Eco-Tour with Fernandina Fossils",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Fernandina Fossils, 508 Ash Street, Fernandina Beach, FL 32034",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-09",
+   "end": "2027-01-02",
+   "days": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "time": "9–10 am",
+   "desc": "A small-group guide (2 to 8 people) shows families how to spot shark teeth and pecten shells on the beach, then everyone heads back to the fossil shop to identify what they found. Dress for sand and wind.",
+   "tags": [
+    "Nature",
+    "Tour"
+   ],
+   "url": "https://www.ameliaisland.com/partners/fernandina-fossils/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "limelight-christmas-carol-musical-2026",
+   "kind": "event",
+   "name": "A Christmas Carol: The Musical at Limelight Theatre",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Limelight Theatre, 11 Old Mission Avenue, St. Augustine, FL 32084",
+   "price": 40,
+   "priceDetail": "Tickets $40",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-10",
+   "end": "2026-12-20",
+   "days": [
+    0,
+    4,
+    5,
+    6
+   ],
+   "time": "Thu–Sat 7:30 pm; Sun 2 pm",
+   "desc": "Limelight's holiday musical of Dickens' story, in which Scrooge gets three ghostly visits on Christmas Eve. The Sunday matinees are the easiest pick for younger kids.",
+   "tags": [
+    "Show",
+    "Holiday"
+   ],
+   "url": "https://www.limelight-theatre.org/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-city-ballet-nutcracker-2026",
+   "kind": "event",
+   "name": "Jax City Ballet School's The Nutcracker",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Betsy Lovett Arts Center at The Bolles School, 2264 Bartram Road, Jacksonville, FL 32207",
+   "priceNote": "See site",
+   "priceDetail": "Listed at about $57",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "time": "Sat 4 pm; Sun 2 pm",
+   "desc": "Local ballet students dance a full family Nutcracker with costumes and orchestral music. Event listings disagree on the showtimes, so check them when you buy tickets.",
+   "tags": [
+    "Show",
+    "Holiday"
+   ],
+   "url": "https://www.facebook.com/events/1742488593680735",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "ms-felicias-christ-church-nutcracker-2026-12-12",
+   "kind": "event",
+   "name": "Ms Felicia's Dance & Christ Church Nutcracker Ballet",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "University of North Florida, 1 UNF Drive, Jacksonville, FL 32224",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "6 pm",
+   "desc": "A community Nutcracker on the UNF campus with dancers from a local studio and church. It's a budget-friendly first ballet for young kids.",
+   "tags": [
+    "Show",
+    "Holiday"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/monthcalendar/2026/12/22",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "ballet-of-lights-sleeping-beauty-jax-2026-12-12",
+   "kind": "event",
+   "name": "Ballet of Lights: Sleeping Beauty",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "2445 San Diego Road, Jacksonville, FL 32207",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "4 pm & 6 pm",
+   "desc": "A short, kid-friendly version of Sleeping Beauty in which the dancers' costumes light up. Two shows in one afternoon make it easy to fit around naps.",
+   "tags": [
+    "Show"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/monthcalendar/2026/12/22",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "fscj-artist-series-sound-of-music-2027-01",
+   "kind": "event",
+   "name": "The Sound of Music (FSCJ Artist Series)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Moran Theater, Times-Union Center for the Performing Arts, 300 Water Street, Jacksonville, FL 32202",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2027-01-26",
+   "end": "2027-01-31",
+   "time": "Opens Tue Jan 26 7:30 pm; final show Sun Jan 31 6 pm",
+   "desc": "The touring Broadway production of the Rodgers & Hammerstein classic about Maria and the von Trapp children. The songs are familiar and it's a good first big musical for kids; weekend matinees are the easiest with little ones.",
+   "tags": [
+    "Show"
+   ],
+   "url": "https://www.fscjartistseries.org/tickets/the-sound-of-music",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "icemen-teddy-bear-toss-2026-12-12",
+   "kind": "event",
+   "name": "Jacksonville Icemen Teddy Bear Toss",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "VyStar Veterans Memorial Arena, 300 A. Philip Randolph Blvd, Jacksonville, FL 32202",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "7 pm",
+   "desc": "Bring a new teddy bear to the Icemen game against the Florida Everblades and throw it onto the ice after the first Icemen goal. The bears go to local children's charities.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://jacksonvilleicemen.com/news/2026/08/icemen-announce-2026-27-promo-schedule",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "icemen-ugly-sweater-night-2026-12-11",
+   "kind": "event",
+   "name": "Jacksonville Icemen Ugly Sweater Night",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "VyStar Veterans Memorial Arena, 300 A. Philip Randolph Blvd, Jacksonville, FL 32202",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-11",
+   "end": "2026-12-11",
+   "time": "7 pm",
+   "desc": "A holiday-themed Icemen home game against the Everblades with an ugly-sweater contest and a 'Sing for Santa' moment. Wear your loudest sweater.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://jacksonvilleicemen.com/news/2026/08/icemen-announce-2026-27-promo-schedule",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "icemen-star-wars-scout-night-2027-01-23",
+   "kind": "event",
+   "name": "Jacksonville Icemen Star Wars Night & Scout Night",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "VyStar Veterans Memorial Arena, 300 A. Philip Randolph Blvd, Jacksonville, FL 32202",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "desc": "Star Wars characters come to the Icemen game against the South Carolina Stingrays, with special-edition jerseys and ticket packages that include a lightsaber. Scout troops are invited the same night.",
+   "url": "https://jacksonvilleicemen.com/news/2026/08/icemen-announce-2026-27-promo-schedule",
+   "auto": true,
+   "tags": [],
+   "source": "sweep"
+  },
+  {
+   "id": "florida-theatre-holiday-movie-frozen-2026-12-22",
+   "kind": "event",
+   "name": "Florida Theatre Holiday Movie: Frozen",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Florida Theatre, 128 East Forsyth Street, Jacksonville, FL 32202",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "time": "2 pm",
+   "desc": "The Florida Theatre's yearly holiday-break matinee screens Disney's Frozen on the big screen in the historic theater. It's a short, easy outing for younger kids during winter break.",
+   "tags": [
+    "Holiday",
+    "Show"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/monthcalendar/2026/12/22",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "first-coast-comedy-main-event-2026-12",
+   "kind": "event",
+   "name": "First Coast Comedy: The Main Event (Improv for Everyone)",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "First Coast Comedy, 2292 Mayport Road, Jacksonville, FL 32233",
+   "priceNote": "See site",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-11",
+   "end": "2026-12-26",
+   "days": [
+    5,
+    6
+   ],
+   "time": "7 pm",
+   "desc": "A weekend improv show billed as comedy for everyone, with scenes built from audience suggestions. It works well for school-age kids and teens who like to shout out ideas.",
+   "tags": [
+    "Show"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/monthcalendar/2026/12/22",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "dickens-on-centre-christmas-market-2026",
+   "kind": "event",
+   "name": "Dickens on Centre Christmas Market & Festival",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Centre Street, Historic Downtown Fernandina Beach, Fernandina Beach, FL 32034",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-11",
+   "end": "2026-12-13",
+   "time": "Fri 4–9 pm, Sat 10 am–9 pm, Sun 10 am–3 pm",
+   "desc": "Free Victorian-themed Christmas market on Centre Street with Tiny Tim's Kid Zone, visits and letters to St. Nick, holiday movies and two stages; park free at Central Park (11th St) and ride the free trolley in. A few add-ons like the snow-globe village need tickets.",
+   "tags": [
+    "Holiday",
+    "Market",
+    "Free"
+   ],
+   "url": "https://www.ameliaisland.com/dickens-on-centre/",
+   "image": "https://www.ameliaisland.com/wp-content/uploads/Dickens-on-Centre-Sign.jpg",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "dickens-on-centre-parade-of-paws-2026",
+   "kind": "event",
+   "name": "Parade of Paws at Dickens on Centre",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Centre Street at 4th Street, Fernandina Beach, FL 32034",
+   "price": 0,
+   "priceDetail": "Free to watch; entering a pet has a fee",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "10–11 am",
+   "desc": "Costumed pets parade down Centre Street during Dickens on Centre, sponsored by Nassau Humane Society; free to watch from the sidewalk, and kids love the dressed-up dogs.",
+   "tags": [
+    "Holiday",
+    "Animals",
+    "Free"
+   ],
+   "url": "https://www.ameliaisland.com/activity/parade-of-paws-at-dickens-on-centre/",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "chabad-beaches-squishy-chanukah-2026",
+   "kind": "event",
+   "name": "Squishy Chanukah at the Beaches Museum",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Beaches Museum, 381 Beach Blvd, Jacksonville Beach, FL 32250",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-07",
+   "end": "2026-12-07",
+   "time": "6 pm",
+   "desc": "Chabad at the Beaches hosts a hands-on Chanukah evening at the Beaches Museum centered on making squishy toys, plus a community menorah lighting.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://www.chabadbeaches.com/templates/events.htm",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "chabad-beaches-chanukah-atlantic-beach-2026",
+   "kind": "event",
+   "name": "Chanukah in Atlantic Beach",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Adele Grage Cultural Center, 716 Ocean Blvd, Atlantic Beach, FL 32233",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-09",
+   "end": "2026-12-09",
+   "time": "6 pm",
+   "desc": "Chabad at the Beaches' \"Expect the Unexpected\" Chanukah celebration with a menorah lighting for families near the Atlantic Beach town center.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://www.chabadbeaches.com/templates/events.htm",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "resolution-run-5k-kids-fun-run-2027",
+   "kind": "event",
+   "name": "Resolution Run 5K & Kids' 1-Mile Fun Run",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Orange Park Town Hall Park, 2042 Park Ave, Orange Park, FL 32073",
+   "price": 0,
+   "priceDetail": "Kids' fun run free; 5K about $45–$50 before race day",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "time": "5K 8:30 am; kids' fun run 9:30 am",
+   "desc": "Florida Striders' New Year race starts and finishes on Stowe Ave by Orange Park Town Hall; the 1-mile kids' fun run is free with race-day sign-up, while the 5K needs advance registration.",
+   "tags": [
+    "Race",
+    "Free"
+   ],
+   "url": "https://raceroster.com/events/2027/140867/resolution-run-5k-2027",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "matanzas-5000-2027",
+   "kind": "event",
+   "name": "Matanzas 5000 5K",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Francis Field, 25 W Castillo Dr, St. Augustine, FL 32084",
+   "priceNote": "See site",
+   "priceDetail": "About $45 through Jan 8, higher after",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "time": "8 am",
+   "desc": "Ancient City Road Runners' flat, fast 5K through downtown St. Augustine, starting beside Francis Field; a good first race for older kids and teens running with a parent. Fees rise closer to race day.",
+   "tags": [
+    "Race"
+   ],
+   "url": "https://raceroster.com/events/2027/141129/matanzas-5000",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "st-augustine-mlk-remembrance-march-2027",
+   "kind": "event",
+   "name": "Dr. Martin Luther King Jr. Silent Remembrance March",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "St. Benedict the Moor Catholic Church, 86 Martin Luther King Ave, St. Augustine, FL 32084",
+   "price": 0,
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2027-01-18",
+   "end": "2027-01-18",
+   "time": "9 am",
+   "desc": "The 42nd annual silent march walks from St. Benedict the Moor to the Plaza de la Constitución, followed by remarks and gospel music; free and open to families. The listing mixes 2026 and 2027 dates, so check before you go.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://www.visitstaugustine.com/event/dr-martin-luther-king-jr-commemorative-breakfast-remembrance-march",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "island-theater-annie-2026",
+   "kind": "event",
+   "name": "Annie at The Island Theater",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "The Island Theater, 1860 Town Hall Circle, Suite 54, Fleming Island, FL 32003",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-11",
+   "end": "2026-12-20",
+   "time": "See site for showtimes",
+   "desc": "Community stage production of the family musical Annie, running Dec 11, 12, 13, 15, 17, 18, 19 and 20. Presale tickets are discounted.",
+   "tags": [
+    "Show",
+    "Holiday"
+   ],
+   "url": "https://events.jacksonville.gov/all-events/events/annie",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "town-center-light-up-chanukah-2026",
+   "kind": "event",
+   "name": "Light Up the Town Center Chanukah Celebration",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Park Green, St. Johns Town Center, 4663 River City Dr, Jacksonville, FL 32246",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-07",
+   "end": "2026-12-07",
+   "time": "6–7:30 pm",
+   "desc": "Free Chanukah gathering on the Town Center's Park Green with a grand menorah lighting; past years have included crafts, a DJ, donuts and glow accessories.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "springfield-holiday-bicycle-ride-2026",
+   "kind": "event",
+   "name": "Historic Springfield Holiday Bicycle Ride",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Sesquicentennial Park, 1527 N Main St, Jacksonville, FL 32206",
+   "price": 0,
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-08",
+   "end": "2026-12-08",
+   "time": "5:30–8:30 pm",
+   "desc": "Free evening group bike ride through Historic Springfield to see the holiday lights and decorated homes; bring bike lights and a helmet.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "chick-fil-a-southside-dinner-with-santa-2026",
+   "kind": "event",
+   "name": "Dinner with Santa at Chick-fil-A Southside",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Chick-fil-A Southside, 9980 Southside Blvd, Jacksonville, FL 32256",
+   "price": 0,
+   "priceDetail": "Santa visit free; food purchased separately",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-09",
+   "end": "2026-12-09",
+   "time": "5:30–8 pm",
+   "desc": "Stop by for dinner and a free visit with Santa at the Southside Chick-fil-A; bring your own camera for photos.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "barnes-noble-town-center-polar-express-2026",
+   "kind": "event",
+   "name": "Polar Express Party at Barnes & Noble St. Johns Town Center",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Barnes & Noble, 10280 Midtown Pkwy, Jacksonville, FL 32246",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-10",
+   "end": "2026-12-10",
+   "time": "6 pm",
+   "desc": "Free evening storytime party built around The Polar Express — wear your pajamas and listen to the classic read aloud with holiday activities.",
+   "tags": [
+    "Holiday",
+    "Storytime",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "pack-fitness-coco-with-santa-2026",
+   "kind": "event",
+   "name": "Cocoa with Santa at Pack Fitness",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Pack Fitness, 13370 Beach Blvd #16, Jacksonville, FL 32224",
+   "priceNote": "Call for pricing",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-10",
+   "end": "2026-12-10",
+   "time": "6–7 pm",
+   "desc": "Hot cocoa and a visit with Santa at this Intracoastal-area family gym; call ahead for pricing.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "the-link-polar-express-family-challenge-2026",
+   "kind": "event",
+   "name": "Polar Express Family Challenge at The Link",
+   "county": "St. Johns",
+   "area": "pv",
+   "venue": "The Link, 425 Town Plaza Ave, Ponte Vedra, FL 32081",
+   "priceNote": "See site",
+   "priceDetail": "$115 per family",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-11",
+   "end": "2026-12-11",
+   "time": "6–9 pm",
+   "desc": "Families team up for a Polar Express-themed evening of challenges at Nocatee's community center; priced per family, registration required.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "st-joseph-living-nativity-2026",
+   "kind": "event",
+   "name": "Living Nativity at St. Joseph's Catholic Church",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "St. Joseph's Catholic Church, 11730 Old St. Augustine Rd, Jacksonville, FL 32258",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-11",
+   "end": "2026-12-12",
+   "time": "6:30–8:30 pm",
+   "desc": "Outdoor live nativity scene on the Mandarin church grounds, held two evenings (Fri & Sat). Free; dress for the evening chill.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "our-savior-live-nativity-2026",
+   "kind": "event",
+   "name": "Walk-Through Live Nativity at Episcopal Church of Our Savior",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Episcopal Church of Our Savior, 12236 Mandarin Rd, Jacksonville, FL 32223",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "5:30–8:30 pm",
+   "desc": "Stroll through a live nativity on the church grounds off Mandarin Road; free and stroller-friendly.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "mandarin-umc-journey-through-bethlehem-2026",
+   "kind": "event",
+   "name": "Journey Through Bethlehem at Mandarin United Methodist",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Mandarin United Methodist Church, 11270 San Jose Blvd, Jacksonville, FL 32223",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "4–6:30 pm",
+   "desc": "Free walk-through recreation of Bethlehem with costumed characters, held the afternoon of the Mandarin Christmas Parade.",
+   "tags": [
+    "Holiday",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "pirate-voyages-santa-mrs-claus-2026",
+   "kind": "event",
+   "name": "Pirate Voyage with Santa and Mrs. Claus",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Amelia Island Pirate Voyages, 3 Front St, Fernandina Beach, FL 32034",
+   "price": 30,
+   "priceDetail": "Ages 2 & under $25, 3–12 $30, 13+ $35",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "11:30 am",
+   "desc": "A holiday sailing on the Amelia River pirate ship with Santa and Mrs. Claus aboard; reserve ahead.",
+   "tags": [
+    "Holiday",
+    "Tour"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "vernons-teddy-bear-tea-2026",
+   "kind": "event",
+   "name": "Teddy Bear Tea at Vernon's",
+   "county": "St. Johns",
+   "area": "pv",
+   "venue": "Vernon's, 1000 TPC Blvd, Ponte Vedra Beach, FL 32082",
+   "price": 35,
+   "priceDetail": "Adults $55, children $35",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "1–4 pm",
+   "desc": "Holiday tea party for kids and their favorite stuffed friend at the TPC Sawgrass resort restaurant; reservations required.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "tinsel-twinkle-gems-art-class-2026",
+   "kind": "event",
+   "name": "\"Tinsel, Twinkle and Gems\" Holiday Art Class",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Children's Art Classes, 9802 Baymeadows Rd Ste 14, Jacksonville, FL 32256",
+   "price": 39,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "2–4 pm",
+   "desc": "A two-hour sparkly holiday art project class for kids at a Baymeadows art studio; sign up ahead.",
+   "tags": [
+    "Holiday",
+    "Class"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "champions-gym-polar-express-kids-gym-2026",
+   "kind": "event",
+   "name": "Polar Express Kids Gym at Champions Gymnastics",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Champions Gymnastics Club, 9410 Historic Kings Rd S, Jacksonville, FL 32257",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "4–7 pm",
+   "desc": "Polar Express-themed play night on the gymnastics floor at Champions in Mandarin.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-holiday-night-market-2026",
+   "kind": "event",
+   "name": "Jax Holiday Night Market",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "2315 Beach Blvd, Jacksonville Beach, FL 32250",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "4–10 pm",
+   "desc": "Evening holiday market with local makers and vendors at Jacksonville Beach — good for stocking stuffers.",
+   "tags": [
+    "Holiday",
+    "Market"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "we-rock-the-spectrum-grinchmas-2026",
+   "kind": "event",
+   "name": "Grinchmas Takeover at We Rock the Spectrum",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "We Rock the Spectrum Kid's Gym, 9357 Philips Hwy Ste 3, Jacksonville, FL 32256",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "4–6 pm",
+   "desc": "Grinch-themed play afternoon at the sensory-friendly, all-abilities kids' gym.",
+   "tags": [
+    "Holiday",
+    "Sensory-friendly"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "standard-feed-seed-ho-ho-hoedown-2026",
+   "kind": "event",
+   "name": "Holiday Ho-Ho-Hoedown at Standard Feed and Seed",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Standard Feed and Seed, 1236 Kings Rd, Jacksonville, FL 32204",
+   "priceNote": "See site",
+   "priceDetail": "Bingo $10",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "1–4 pm",
+   "desc": "Holiday afternoon at the historic feed store with festive activities; bingo cards are $10.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "garden-club-budding-gardeners-mini-trees-2026",
+   "kind": "event",
+   "name": "Budding Gardeners: Mini Tree Makers",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Garden Club of Jacksonville, 1005 Riverside Ave, Jacksonville, FL 32204",
+   "price": 25,
+   "priceDetail": "Members $20, non-members $25",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "10 am–12 pm",
+   "desc": "Kids build their own mini holiday trees from natural materials in this hands-on Garden Club workshop; registration required.",
+   "tags": [
+    "Holiday",
+    "Class",
+    "Nature"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "smallcakes-mandarin-cupcakes-with-santa-2026",
+   "kind": "event",
+   "name": "Cupcakes with Santa at Smallcakes Mandarin",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Smallcakes Cupcakery, 10111 San Jose Blvd Ste 01, Jacksonville, FL 32257",
+   "priceNote": "See site",
+   "priceDetail": "$55–$75 per package",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "12–2 pm",
+   "desc": "Decorate cupcakes and visit with Santa at the Mandarin Smallcakes; reserve a spot.",
+   "tags": [
+    "Holiday",
+    "Class"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "doing-dishes-clay-ornaments-2026",
+   "kind": "event",
+   "name": "Clay Ornament Night at Doing Dishes",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Doing Dishes, 5619 San Jose Blvd, Jacksonville, FL 32207",
+   "price": 35,
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "start": "2026-12-07",
+   "end": "2026-12-07",
+   "time": "6–8 pm",
+   "desc": "Shape and paint your own clay holiday ornaments at this San Jose pottery-painting studio; book ahead.",
+   "tags": [
+    "Holiday",
+    "Class"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "doing-dishes-story-time-art-2026-12-12",
+   "kind": "event",
+   "name": "Story Time Art at Doing Dishes",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Doing Dishes, 5619 San Jose Blvd, Jacksonville, FL 32207",
+   "price": 19.35,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "time": "10 am",
+   "desc": "A picture book read-aloud followed by a related painting project for little ones at the pottery studio.",
+   "tags": [
+    "Storytime",
+    "Class"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/eventsbyweek/2026/12/06/-",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "kids-market-holly-jolly-riverside-2026",
+   "kind": "event",
+   "name": "Kids Market at the Jacksonville Holly Jolly Event",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Riverside Artist Square Amphitheater, 729 Riverside Ave, Jacksonville, FL 32204",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "time": "11 am–3 pm",
+   "desc": "A holiday market run by young entrepreneurs selling their own crafts and goods under the Fuller Warren Bridge in Riverside.",
+   "tags": [
+    "Holiday",
+    "Market",
+    "Free"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/monthcalendar/2026/12/263",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "arc-nassau-christmas-on-wheels-2026",
+   "kind": "event",
+   "name": "Christmas on Wheels Touch-a-Truck",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "The Arc of Nassau, 86051 Hamilton St, Yulee, FL 32097",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "time": "1–4 pm",
+   "desc": "Kids climb aboard fire trucks, construction rigs and other big vehicles at The Arc of Nassau's holiday touch-a-truck.",
+   "tags": [
+    "Holiday"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Holiday-Events/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "sensory-towne-grinchmas-pno-2026",
+   "kind": "event",
+   "name": "Grinchmas Parents' Night Out at Sensory Towne",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Sensory Towne, 8380 Baymeadows Rd Suite 6, Jacksonville, FL 32256",
+   "price": 40,
+   "priceDetail": "$40; siblings $20",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-11",
+   "end": "2026-12-11",
+   "time": "6–9 pm",
+   "desc": "Drop-off Grinch-themed play night at the sensory-friendly indoor play town while parents shop or celebrate; sibling discount available.",
+   "tags": [
+    "Holiday",
+    "Sensory-friendly"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Holiday-Events/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "pipers-place-christmas-pj-craft-pno-2026",
+   "kind": "event",
+   "name": "Christmas PJ Craft Party at Piper's Place Discovery Museum",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Piper's Place Discovery Museum, 463711 SR 200 Ste 1, Yulee, FL 32097",
+   "priceNote": "See site",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "time": "5–8 pm",
+   "desc": "Pajama-and-crafts drop-off evening at Yulee's hands-on children's discovery museum.",
+   "tags": [
+    "Holiday",
+    "Museum"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/monthcalendar/2026/12/263",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "code-ninjas-pvb-holiday-pno-2026",
+   "kind": "event",
+   "name": "Happy Holidays Parents' Night Out at Code Ninjas Ponte Vedra",
+   "county": "St. Johns",
+   "area": "pv",
+   "venue": "Code Ninjas, 258 Solana Rd, Ponte Vedra Beach, FL 32082",
+   "price": 59,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "time": "6–9 pm",
+   "desc": "Kids spend a holiday evening coding games and playing with friends at Code Ninjas while parents get a night off.",
+   "tags": [
+    "Holiday",
+    "Class"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/monthcalendar/2026/12/263",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "play-jungle-christmas-event-2026",
+   "kind": "event",
+   "name": "Christmas Event at Play Jungle",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Play Jungle, 11257 Alta Dr #105-107, Jacksonville, FL 32226",
+   "price": 19.99,
+   "priceDetail": "$19.99–$24.99",
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "time": "6–8 pm",
+   "desc": "Holiday evening at the Northside indoor playground with festive play time for little ones.",
+   "tags": [
+    "Holiday",
+    "Toddlers"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Holiday-Events/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "run-santa-run-5k-springfield-2026",
+   "kind": "event",
+   "name": "Run Santa Run 5K",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "204 W 3rd St, Jacksonville, FL 32206",
+   "priceNote": "See site",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "5:30 pm",
+   "desc": "Evening holiday 5K through Historic Springfield — Santa suits and festive costumes encouraged.",
+   "tags": [
+    "Holiday",
+    "Race"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Holiday-Events/",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "florida-theatre-holiday-movie-frozen-2026",
+   "kind": "event",
+   "name": "Florida Theatre Annual Holiday Movie: Frozen",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "The Florida Theatre, 128 E Forsyth St, Jacksonville, FL 32202",
+   "priceNote": "See site",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "time": "2 pm",
+   "desc": "Watch Disney's Frozen on the big screen inside the historic downtown movie palace — a winter-break matinee tradition.",
+   "tags": [
+    "Holiday",
+    "Show"
+   ],
+   "url": "https://fun4firstcoastkids.com/calendar/monthcalendar/2026/12/263",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-cooking-studio-new-years-treats-2026",
+   "kind": "event",
+   "name": "New Year's Treats Cooking Class at Jax Cooking Studio",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jax Cooking Studio, 14035 Beach Blvd, Jacksonville, FL 32224",
+   "priceNote": "See site",
+   "priceDetail": "$75–$155",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "time": "2–4 pm",
+   "desc": "Hands-on kids' cooking class making festive New Year's treats to take home; book ahead.",
+   "tags": [
+    "Holiday",
+    "Class"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Winter-Fun/New-Year-Events/Visit",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "jax-cooking-studio-noon-years-eve-2026",
+   "kind": "event",
+   "name": "Happy Noon Year's Eve Cooking Party at Jax Cooking Studio",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Jax Cooking Studio, 14035 Beach Blvd, Jacksonville, FL 32224",
+   "priceNote": "See site",
+   "priceDetail": "$75–$155",
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "time": "10:30 am–12:30 pm",
+   "desc": "Kids cook party food and count down to a noon \"New Year\" celebration at this Intracoastal-area cooking school.",
+   "tags": [
+    "Holiday",
+    "Class"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Winter-Fun/New-Year-Events/Visit",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "sensory-towne-noon-years-eve-2026",
+   "kind": "event",
+   "name": "Noon Year's Eve Celebration at Sensory Towne",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Sensory Towne, 8380 Baymeadows Rd Suite 6, Jacksonville, FL 32256",
+   "price": 25,
+   "priceDetail": "Non-members $25, members $15",
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "time": "10 am–12 pm",
+   "desc": "A sensory-friendly Noon Year's countdown party for young kids at the indoor play town, ending at noon so naps stay on schedule.",
+   "tags": [
+    "Holiday",
+    "Sensory-friendly",
+    "Toddlers"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Winter-Fun/New-Year-Events/Visit",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "sur-la-table-cozy-holiday-breakfast-family-2026",
+   "kind": "event",
+   "name": "Family Cooking Class: A Cozy Holiday Breakfast at Sur La Table",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Sur La Table, St. Johns Town Center, 4713 River City Dr Suite 109, Jacksonville, FL 32246",
+   "price": 69,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2026-12-13",
+   "end": "2026-12-31",
+   "time": "1 pm",
+   "desc": "Parent-and-child cooking class making a holiday breakfast together; offered Dec 13, 26 and 31.",
+   "tags": [
+    "Holiday",
+    "Class"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Winter-Fun/New-Year-Events/Visit",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "sur-la-table-holiday-pizza-kitchen-family-2027",
+   "kind": "event",
+   "name": "Family Cooking Class: Holiday Pizza Kitchen at Sur La Table",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Sur La Table, St. Johns Town Center, 4713 River City Dr Suite 109, Jacksonville, FL 32246",
+   "price": 69,
+   "ages": [
+    "little",
+    "big"
+   ],
+   "io": "in",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "time": "1 pm",
+   "desc": "A New Year's Day family cooking class making pizzas from scratch together at the Town Center store.",
+   "tags": [
+    "Holiday",
+    "Class"
+   ],
+   "url": "https://fun4firstcoastkids.com/Whats-Happening/Winter-Fun/New-Year-Events/Visit",
+   "auto": false,
+   "source": "sweep"
+  },
+  {
+   "id": "place-lightner-museum",
+   "name": "Lightner Museum",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Lightner Museum, 75 King St, St. Augustine, FL 32084",
+   "hours": "Daily 9 am–5 pm (last admission 4 pm); closed Easter, Thanksgiving, Christmas & New Year's Day",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "price": 0,
+   "priceDetail": "Adults $19, youth 12–17 $12, kids 11 & under free",
+   "desc": "A grand Gilded Age museum in the former Hotel Alcazar, right across from Flagler College. Kids 11 and under get in free, making it an easy add-on to a downtown St. Augustine day.",
+   "tags": [
+    "Museum"
+   ],
+   "url": "https://lightnermuseum.org/?p=632",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-ximenez-fatio-house-museum",
+   "name": "Ximenez-Fatio House Museum",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Ximenez-Fatio House Museum, 20 Aviles St, St. Augustine, FL 32084",
+   "hours": "Mon–Sat 10 am–3:45 pm (self-guided); guided tours 11 am, 1 pm & 3 pm; closed Sundays",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "price": 6,
+   "priceDetail": "Adults $15 guided / $12 audio; kids 7–12 $6; under 6 free",
+   "desc": "A circa-1798 merchant's house turned boarding house on St. Augustine's oldest street, with period rooms and a shady courtyard. Guided tours run three times a day; younger kids may prefer the shorter self-guided route.",
+   "tags": [
+    "Museum",
+    "Tour"
+   ],
+   "url": "https://www.ximenezfatiohouse.org/hours-admission/",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-fountain-of-youth-archaeological-park",
+   "name": "Fountain of Youth Archaeological Park",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Fountain of Youth Archaeological Park, 11 Magnolia Ave, St. Augustine, FL 32084",
+   "hours": "Daily 9 am–6 pm (last ticket 5 pm)",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "price": 9.95,
+   "priceDetail": "Adults $22.95, seniors $20.95, kids 6–12 $9.95, 5 & under free",
+   "desc": "Waterfront archaeological park tied to St. Augustine's 1565 founding, with exhibits, a riverwalk and the famous spring house. Most of it is outdoors, so bring sunscreen; kids 5 and under are free.",
+   "tags": [
+    "Museum",
+    "Animals"
+   ],
+   "url": "https://www.fountainofyouthflorida.com/visit/",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-oldest-house-museum-complex",
+   "name": "Oldest House Museum Complex",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Oldest House Museum Complex, 14 St. Francis St, St. Augustine, FL 32084",
+   "hours": "Daily 10 am–5 pm; tours every half hour, no reservation needed",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "price": 4.95,
+   "priceDetail": "Adults $15.95, kids 4+ $4.95",
+   "desc": "Guided half-hour tours of the González-Alvarez House, run by the St. Augustine Historical Society, plus gardens and small museum galleries on the same grounds. Tours start every 30 minutes, so it's easy to fit in.",
+   "tags": [
+    "Museum",
+    "Tour"
+   ],
+   "url": "https://staughs.com/?p=207",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-st-augustine-wild-reserve",
+   "name": "St. Augustine Wild Reserve",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "St. Augustine Wild Reserve, 5190 Farm Creek Rd, St. Augustine, FL 32092",
+   "hours": "Tours by appointment: Mon, Wed & Sat 2 pm, Sat 11 am; Fri VIP tour noon–1:30 pm",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "price": 35,
+   "priceDetail": "$35 per person; Friday VIP tour $60",
+   "desc": "Guided walking tours of a rescue sanctuary for big cats, wolves and other exotic animals. Reservations are required, and tours are on foot outdoors, so wear walking shoes.",
+   "tags": [
+    "Animals",
+    "Tour"
+   ],
+   "url": "https://www.visitstaugustine.com/thing-to-do/st-augustine-wild-reserve",
+   "auto": false,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-clay-county-historical-museum",
+   "name": "Clay County Historical Museum & Railroad Collection",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Clay County Historical Society Museum, 915 Walnut St, Green Cove Springs, FL 32043",
+   "hours": "Fri 10 am–1 pm; Sun 2–5 pm (except holidays)",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "priceNote": "See site",
+   "desc": "Local history exhibits in the Historic Courthouse Annex, plus a railroad collection with a caboose and depot that train-loving kids enjoy. Open only two short windows a week, so plan around Friday morning or Sunday afternoon.",
+   "tags": [
+    "Museum"
+   ],
+   "url": "https://www.claycountyhistoricalsociety.org/",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-kravitz-regional-park",
+   "name": "Richard H. \"Dick\" Kravitz Regional Park",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Richard H. \"Dick\" Kravitz Regional Park, 10931 Hood Rd S, Jacksonville, FL 32257",
+   "hours": "Park open daily; splash pad seasonal (May–early Oct, 10 am–7 pm)",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "price": 0,
+   "desc": "Mandarin-area regional park with a playground, picnic shelters, restrooms and fields. Its splash pad runs only in the warm season (May through early October), but the playground is open year-round.",
+   "tags": [
+    "Free",
+    "Playground",
+    "Splash pad"
+   ],
+   "url": "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/all-parks/richard-h-dick-kravitz-regional-park",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-lonnie-c-miller-sr-regional-park",
+   "name": "Lonnie C. Miller Sr. Regional Park",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Lonnie C. Miller Sr. Regional Park, 7689 Price Rd, Jacksonville, FL 32208",
+   "hours": "Park open daily; splash pad seasonal (May–early Oct, 10 am–7 pm)",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "price": 0,
+   "desc": "Large Northside park with a playground, hiking trail, fitness stations, picnic shelters and restrooms. The splash pad is a summer-season feature; the rest of the park works year-round.",
+   "tags": [
+    "Free",
+    "Playground",
+    "Splash pad",
+    "Nature"
+   ],
+   "url": "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/all-parks/lonnie-c-miller-sr-regional-park",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-tillie-k-fowler-regional-park",
+   "name": "Tillie K. Fowler Regional Park & Nature Center",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Tillie K. Fowler Regional Park, 7000 Roosevelt Blvd, Jacksonville, FL 32244",
+   "hours": "Park: daylight hours; Nature Center Fri–Sun 1–4 pm (call ahead)",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "price": 0,
+   "desc": "Wooded Westside park on the Ortega River with hiking and off-road bike trails, a scenic overlook, a playground installed in 2024 and a small nature center open weekend afternoons. Call before going if the nature center is your main goal.",
+   "tags": [
+    "Free",
+    "Nature",
+    "Playground"
+   ],
+   "url": "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/all-parks/tillie-k-fowler-regional-park",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-faver-dykes-state-park",
+   "name": "Faver-Dykes State Park",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Faver-Dykes State Park, 1000 Faver Dykes Rd, St. Augustine, FL 32086",
+   "hours": "Daily 8 am–sundown",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "priceNote": "See site",
+   "priceDetail": "$5 per vehicle (up to 8 people); $2 walk-in/bike; honor box, exact change",
+   "desc": "Quiet state park along Pellicer Creek with two half-mile nature trails, covered picnic pavilions, canoe rentals and a family campground. Bring exact change for the honor-box entry fee.",
+   "tags": [
+    "Nature"
+   ],
+   "url": "https://www.floridastateparks.org/parks-and-trails/faver-dykes-state-park/hours-fees",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-amelia-island-lighthouse-tour",
+   "name": "Amelia Island Lighthouse Tour",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Atlantic Recreation Center (tour departure), 2500 Atlantic Ave, Fernandina Beach, FL 32034",
+   "hours": "1st & 3rd Wednesdays of each month; bus departs 10 am (pre-register by phone)",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "price": 5,
+   "priceDetail": "Adults $10, kids 12 & under $5",
+   "desc": "City-run bus tour to Florida's oldest existing lighthouse, which is otherwise closed to the public. Pre-registration by phone is required, and visitors can't climb the tower.",
+   "tags": [
+    "Tour"
+   ],
+   "url": "https://www.fbfl.us/1097/Amelia-Island-Lighthouse",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-ripleys-believe-it-or-not-st-augustine",
+   "name": "Ripley's Believe It or Not! St. Augustine",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Ripley's Believe It or Not!, 19 San Marco Ave, St. Augustine, FL 32084",
+   "hours": "Typically 10 am–9 pm; check site for today's hours",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "priceNote": "See site",
+   "desc": "The St. Augustine Ripley's Odditorium, packed with oddities, illusions and curiosities. A good rainy-day pick on San Marco Avenue at the north end of downtown.",
+   "tags": [
+    "Museum"
+   ],
+   "url": "https://www.ripleys.com/attractions/ripleys-believe-it-or-not-st-augustine",
+   "image": "https://ripleys.directus.app/assets/089c4bca-8bf1-42d4-8c60-9fe8b38c7f51.jpg",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-ripleys-bayfront-mini-golf",
+   "name": "Ripley's Bayfront Mini Golf",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Ripley's Bayfront Mini Golf, 111 Avenida Menendez, St. Augustine, FL 32084",
+   "hours": "Typically 10 am–9 pm; check site for today's hours",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "priceNote": "See site",
+   "desc": "Mini golf on the bayfront along Avenida Menendez, a short walk from the Castillo. Handy for a quick round between downtown sights.",
+   "tags": [],
+   "url": "https://www.ripleys.com/attractions/ripleys-bayfront-mini-golf-st-augustine",
+   "image": "https://ripleys.directus.app/assets/f8a9ce0c-c029-4af9-bd40-abd4dc159af2.jpg",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-camp-blanding-museum",
+   "name": "Camp Blanding Museum",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Camp Blanding Museum, 5629 SR 16 West, Building 3040, Starke, FL 32091",
+   "hours": "Daily noon–4 pm",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "price": 0,
+   "desc": "Military history museum at Camp Blanding near Keystone Heights. Free (donations welcome), and tours outside regular hours can be arranged by appointment.",
+   "tags": [
+    "Free",
+    "Museum"
+   ],
+   "url": "https://campblandingmuseum.org/location",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-military-museum-of-north-florida",
+   "name": "Military Museum of North Florida",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Military Museum of North Florida, 990 Roland Ave, Green Cove Springs, FL 32043",
+   "hours": "Wed–Sat 10 am–3 pm",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "priceNote": "See site",
+   "desc": "Hands-on military history in Green Cove Springs: kids can climb into a fighter jet cockpit and see restored military vehicles, WWII artifacts, naval aviation gear and a MASH medical exhibit.",
+   "tags": [
+    "Museum"
+   ],
+   "url": "https://themilitarymuseumofnorthflorida.com/",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-middleburg-historic-museum",
+   "name": "Middleburg Historic Museum",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Middleburg Historic Museum, 3912 Section St, Middleburg, FL 32068",
+   "hours": "Sundays 2–4 pm",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "price": 0,
+   "desc": "Small volunteer-run local history museum in historic Middleburg, open Sunday afternoons. Free, with donations appreciated.",
+   "tags": [
+    "Free",
+    "Museum"
+   ],
+   "url": "https://exploreclay.com/?p=19941",
+   "auto": false,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-penney-farms-historic-museum",
+   "name": "Penney Farms Historic Museum",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Town of Penney Farms Historic Museum, 4100 Clark Ave, Penney Farms, FL 32079",
+   "hours": "Mon–Fri 9 am–1 pm, plus some 2nd & 4th week afternoons",
+   "ages": [
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "price": 0,
+   "desc": "Small free local-history museum in the town of Penney Farms, with extra afternoon hours on some weeks. Short visit; pairs well with a drive through Clay County.",
+   "tags": [
+    "Free",
+    "Museum"
+   ],
+   "url": "https://exploreclay.com/?p=19941",
+   "auto": false,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-theodore-roosevelt-area",
+   "name": "Theodore Roosevelt Area (Timucuan Preserve)",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Theodore Roosevelt Area, 13175 Mt. Pleasant Rd, Jacksonville, FL 32225",
+   "hours": "Sunrise–sunset; restrooms 9 am–4:30 pm; closed Thanksgiving, Dec 25 & Jan 1",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "priceNote": "See site",
+   "desc": "National Park Service preserve land with miles of shady wooded trails, ancient oyster-shell piles and marsh views. Trails are unpaved, so bring sturdy shoes and bug spray; not stroller-friendly.",
+   "tags": [
+    "Nature"
+   ],
+   "url": "https://www.nps.gov/timu/planyourvisit/directions_theodorerooseveltarea.htm",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-egans-creek-greenway",
+   "name": "Egans Creek Greenway",
+   "county": "Nassau",
+   "area": "amelia",
+   "venue": "Egans Creek Greenway (entrance behind Atlantic Recreation Center), 2500 Atlantic Ave, Fernandina Beach, FL 32034",
+   "hours": "Hours not posted; see city site",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "price": 0,
+   "desc": "Over 300 acres of marsh and wetland with flat grassy trails for walking and biking. Great for spotting birds, marsh rabbits and alligators — keep a safe distance and bring water.",
+   "tags": [
+    "Free",
+    "Nature"
+   ],
+   "url": "https://www.fbfl.us/104/Egans-Creek-Greenway",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-frank-butler-beachfront-park-east",
+   "name": "Frank Butler Beachfront Park East",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Frank Butler Beachfront Park East, 5860 A1A South, St. Augustine, FL 32080",
+   "hours": "Dawn to dusk",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "priceNote": "See site",
+   "desc": "County beach park south of St. Augustine Beach with restrooms, outdoor showers, grills and a reservable pavilion — an easy beach base for families.",
+   "tags": [
+    "Nature"
+   ],
+   "url": "https://www.sjcfl.us/parks_trails/butler-beachfront-park-east/",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-solomon-calhoun-community-center",
+   "name": "Solomon Calhoun Community Center Splash Park",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Solomon Calhoun Community Center, 1300 Duval St, St. Augustine, FL 32084",
+   "hours": "Dawn to dusk (splash park & pool seasonal)",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "priceNote": "See site",
+   "desc": "West Augustine community center with one of St. Johns County's few splash parks, plus a pool, gym and sports fields. Splash and pool features follow a seasonal schedule, so check before heading over in cooler months.",
+   "tags": [
+    "Splash pad"
+   ],
+   "url": "https://www.sjcfl.us/parks_trails/solomon-calhoun-community-center/",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-bowlero-mandarin",
+   "name": "Bowlero Mandarin",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Bowlero Mandarin, 10333 San Jose Blvd, Jacksonville, FL 32257",
+   "hours": "Mon–Wed 5–10 pm; Thu noon–10 pm; Fri 4 pm–midnight; Sat 11 am–midnight; Sun 11 am–10 pm",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "priceNote": "See site",
+   "priceDetail": "Family Unlimited Sat–Sun 11 am–3 pm: $15.99/person with shoes",
+   "desc": "Bowling plus arcade in Mandarin. The weekend Family Unlimited deal (unlimited bowling with shoes, walk-in only) is the best value with kids; arcade play is half off on Wednesdays.",
+   "tags": [],
+   "url": "https://www.bowlero.com/location/bowlero-mandarin",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-bowlero-southside",
+   "name": "Bowlero Southside",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Bowlero Southside, 11141 Beach Blvd, Jacksonville, FL 32216",
+   "hours": "Mon–Wed 5–10 pm; Thu 1–10 pm; Fri 5 pm–midnight; Sat 11 am–midnight; Sun 11 am–10 pm",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "priceNote": "See site",
+   "priceDetail": "Family Unlimited Sat–Sun 11 am–3 pm: $15.99/person with shoes",
+   "desc": "The former Bowl America Southside, now a Bowlero with lanes and an arcade. Go weekend late mornings for the Family Unlimited bowling deal with shoes included.",
+   "tags": [],
+   "url": "https://www.bowlero.com/location/bowlero-southside",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-flight-adventure-park-jacksonville",
+   "name": "Flight Adventure Park – Jacksonville",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Flight Adventure Park, 7022 A C Skinner Pkwy #200, Jacksonville, FL 32256",
+   "hours": "Mon–Thu 9 am–9 pm; Fri–Sat 9 am–10 pm; Sun 9 am–9 pm",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "price": 23.99,
+   "priceDetail": "90-min Standard Pass $23.99; All Day Pass $31.99",
+   "desc": "Indoor trampoline and action park off Gate Parkway with dodgeball, basketball hoops and open jump courts. Waivers and park grip socks are required, and kids under 13 need a parent or guardian on site.",
+   "tags": [],
+   "url": "https://flightadventurepark.com/locations/jacksonville/pricing",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-anastasia-miniature-golf",
+   "name": "Anastasia Miniature Golf",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Anastasia Miniature Golf, 701 Anastasia Blvd, St. Augustine, FL 32080",
+   "hours": "Aug–Feb daily 10 am–10 pm (last round 9 pm); Mar–Jul Mon–Sat 9 am–11 pm, Sun 9 am–10:30 pm",
+   "ages": [
+    "tot",
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "out",
+   "price": 11,
+   "priceDetail": "Adults $14, seniors $13, kids 4–10 $11, 3 & under $3.50; all-day pass $19 (plus tax)",
+   "desc": "Open-every-day mini golf on Anastasia Island, a quick hop over the Bridge of Lions from downtown. The $19 all-day unlimited pass is a deal if your crew wants rematches.",
+   "tags": [],
+   "url": "https://www.anastasiaminigolf.com/admission",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-potters-wax-museum",
+   "name": "Potter's Wax Museum",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "Potter's Wax Museum, 31 Orange St, St. Augustine, FL 32084",
+   "hours": "Daily 9 am–5 pm",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "price": 9,
+   "priceDetail": "Kids under 13 from $9; adults from $17.10",
+   "desc": "Wax figures of historical figures, artists and famous faces inside the Old Drugstore building downtown. Indoors and air-conditioned — a solid break from walking the historic district.",
+   "tags": [
+    "Museum"
+   ],
+   "url": "https://www.potterswaxmuseum.com/st-augustine-kids-attraction-tickets/",
+   "image": "https://www.potterswaxmuseum.com/wp-content/uploads/2026/08/potters-wax-museum-old-jail-museum-1.jpg",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-old-jail-st-augustine",
+   "name": "The Old Jail Museum",
+   "county": "St. Johns",
+   "area": "sa",
+   "venue": "The Old Jail, 167 San Marco Ave, St. Augustine, FL 32084",
+   "hours": "Daily 9 am–4:30 pm (tours every 15 min); closed Dec 25, last tour 3 pm Dec 24",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "price": 9,
+   "priceDetail": "Kids under 13 from $9, under 4 free; adults from $18",
+   "desc": "Guided tours of St. Augustine's historic jailhouse on San Marco Avenue, leaving every 15 minutes. Book online ahead for the best price; may be a little spooky for very young kids.",
+   "tags": [
+    "Museum",
+    "Tour"
+   ],
+   "url": "https://www.potterswaxmuseum.com/old-jail-tickets/",
+   "image": "https://www.potterswaxmuseum.com/wp-content/uploads/2023/01/old-jail-sheriff-perry.jpg",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-main-event-jacksonville",
+   "name": "Main Event Jacksonville",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Main Event, 10370 Philips Hwy, Jacksonville, FL 32256",
+   "hours": "See site for daily hours",
+   "ages": [
+    "little",
+    "big",
+    "teen"
+   ],
+   "io": "in",
+   "priceNote": "See site",
+   "desc": "Big indoor entertainment center with bowling, laser tag, mini golf, a ropes course, arcade and escape rooms under one roof. Good for mixed-age siblings on a rainy day.",
+   "tags": [],
+   "url": "https://www.mainevent.com/locations/florida/jacksonville/",
+   "auto": false,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-jarboe-park",
+   "name": "Jarboe Park",
+   "county": "Duval",
+   "area": "beaches",
+   "venue": "Jarboe Park, 301 Florida Blvd, Neptune Beach, FL 32266",
+   "hours": "See city site",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "price": 0,
+   "desc": "Neptune Beach's central park with several playground areas, a kids' sand area, a lake with walking trail and first-come picnic pavilions. Easy to pair with a beach walk a few blocks east.",
+   "tags": [
+    "Free",
+    "Playground"
+   ],
+   "url": "https://www.nbfl.gov/public-works/pages/jarboe-park",
+   "auto": false,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-johnnie-walker-park-splash-pad",
+   "name": "Johnnie Walker Park Splash Pad",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Johnnie Walker Park, 2500 W 20th St, Jacksonville, FL 32209",
+   "hours": "Seasonal: daily 10 am–7 pm, May through first weekend of Oct (closed off-season)",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "price": 0,
+   "desc": "One of the City of Jacksonville's free neighborhood splash pads. It's off for the season until May, so save it for warm-weather days; may close briefly for maintenance or weather.",
+   "tags": [
+    "Free",
+    "Splash pad"
+   ],
+   "url": "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/specialty-parks",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-wiley-road-playground-splash-pad",
+   "name": "Wiley Road Playground Splash Pad",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Wiley Road Playground, 2150 Lane Ave, Jacksonville, FL 32210",
+   "hours": "Seasonal: daily 10 am–7 pm, May through first weekend of Oct (closed off-season)",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "price": 0,
+   "desc": "One of the City of Jacksonville's free neighborhood splash pads. It's off for the season until May, so save it for warm-weather days; may close briefly for maintenance or weather.",
+   "tags": [
+    "Free",
+    "Splash pad"
+   ],
+   "url": "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/specialty-parks",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-julius-guinyard-park-splash-pad",
+   "name": "Julius Guinyard Park Splash Pad",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Julius Guinyard Park, 1358 Jefferson St, Jacksonville, FL 32209",
+   "hours": "Seasonal: daily 10 am–7 pm, May through first weekend of Oct (closed off-season)",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "price": 0,
+   "desc": "One of the City of Jacksonville's free neighborhood splash pads. It's off for the season until May, so save it for warm-weather days; may close briefly for maintenance or weather.",
+   "tags": [
+    "Free",
+    "Splash pad"
+   ],
+   "url": "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/specialty-parks",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-russell-bill-cook-jr-park-splash-pad",
+   "name": "Russell Bill Cook Jr. Park Splash Pad",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Russell Bill Cook Jr. Park, 3300 Jones St, Jacksonville, FL 32206",
+   "hours": "Seasonal: daily 10 am–7 pm, May through first weekend of Oct (closed off-season)",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "price": 0,
+   "desc": "One of the City of Jacksonville's free neighborhood splash pads. It's off for the season until May, so save it for warm-weather days; may close briefly for maintenance or weather.",
+   "tags": [
+    "Free",
+    "Splash pad"
+   ],
+   "url": "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/specialty-parks",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-beverly-hills-park-splash-pad",
+   "name": "Beverly Hills Park Splash Pad",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Beverly Hills Park, 4511 Portsmouth Ave, Jacksonville, FL 32208",
+   "hours": "Seasonal: daily 10 am–7 pm, May through first weekend of Oct (closed off-season)",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "price": 0,
+   "desc": "One of the City of Jacksonville's free neighborhood splash pads. It's off for the season until May, so save it for warm-weather days; may close briefly for maintenance or weather.",
+   "tags": [
+    "Free",
+    "Splash pad"
+   ],
+   "url": "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/specialty-parks",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "place-glen-myra-park-splash-pad",
+   "name": "Glen Myra Park Splash Pad",
+   "county": "Duval",
+   "area": "jax",
+   "venue": "Glen Myra Park, 1429 Winthrop St, Jacksonville, FL 32206",
+   "hours": "Seasonal: daily 10 am–7 pm, May through first weekend of Oct (closed off-season)",
+   "ages": [
+    "tot",
+    "little",
+    "big"
+   ],
+   "io": "out",
+   "price": 0,
+   "desc": "One of the City of Jacksonville's free neighborhood splash pads. It's off for the season until May, so save it for warm-weather days; may close briefly for maintenance or weather.",
+   "tags": [
+    "Free",
+    "Splash pad"
+   ],
+   "url": "https://www.jacksonville.gov/departments/parks-and-recreation/jaxparks/specialty-parks",
+   "auto": true,
+   "kind": "place",
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-orange-park-family-storytime-2027-01",
+   "kind": "event",
+   "name": "Family Storytime – Orange Park Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Orange Park Library, 2054 Plainfield Ave, Orange Park, FL 32073",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2027-01-06",
+   "end": "2027-01-13",
+   "days": [
+    3
+   ],
+   "time": "10:30–11:30 am",
+   "desc": "In January the Orange Park family storytime moves to Wednesday mornings, with themed stories and songs (winter, little artists) for young kids and their grown-ups. Drop in, free.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/16420896",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-orange-park-preschool-storytime-2027-01",
+   "kind": "event",
+   "name": "Preschool Storytime – Orange Park Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Orange Park Library, 2054 Plainfield Ave, Orange Park, FL 32073",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2027-01-07",
+   "end": "2027-01-14",
+   "days": [
+    4
+   ],
+   "time": "10:30–11:30 am",
+   "desc": "January preschool storytime shifts to Thursdays: stories, songs and an activity geared to 3- to 5-year-olds getting ready for school. Free, no sign-up listed.",
+   "tags": [
+    "Storytime",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/17268321",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-fleming-island-preschool-storytime-2027-01",
+   "kind": "event",
+   "name": "Preschool Storytime – Fleming Island Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Fleming Island Library, 1895 Town Center Blvd, Fleming Island, FL 32003",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2027-01-06",
+   "end": "2027-01-20",
+   "days": [
+    3
+   ],
+   "time": "10:30–11:30 am",
+   "desc": "The Wednesday letter-of-the-week storytime continues into January (letters T, U, V) with books, songs and early-literacy play for 3- to 5-year-olds. Free.",
+   "tags": [
+    "Storytime",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/17336913",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-middleburg-family-storytime-2027-01",
+   "kind": "event",
+   "name": "Family Storytime – Middleburg-Clay Hill Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Middleburg-Clay Hill Library, 2245 Aster Ave, Middleburg, FL 32068",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2027-01-06",
+   "end": "2027-01-13",
+   "days": [
+    3
+   ],
+   "time": "10:30–11:30 am",
+   "desc": "The Wednesday family storytime picks up a letter-of-the-week theme in January (A, then B), with stories and songs for young children. Free.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/15631774",
+   "auto": true,
+   "source": "sweep"
+  },
+  {
+   "id": "ccpl-green-cove-springs-family-storytime-2027-01",
+   "kind": "event",
+   "name": "Family Storytime – Green Cove Springs Library",
+   "county": "Clay",
+   "area": "clay",
+   "venue": "Green Cove Springs Library, 403 Ferris St, Green Cove Springs, FL 32043",
+   "price": 0,
+   "ages": [
+    "tot",
+    "little"
+   ],
+   "io": "in",
+   "start": "2027-01-06",
+   "end": "2027-01-20",
+   "days": [
+    3
+   ],
+   "time": "10:30–11:30 am",
+   "desc": "Wednesday family storytime continues into January with snowmen, polar bears and opposites themes for young children and caregivers. Free.",
+   "tags": [
+    "Storytime",
+    "Toddlers",
+    "Free"
+   ],
+   "url": "https://claycountygov.libcal.com/event/17555880",
+   "auto": true,
    "source": "sweep"
   }
  ],
